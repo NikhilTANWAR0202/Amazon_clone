@@ -6,6 +6,7 @@ import {
   FaUsers,
 } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import styles from './Admin.module.css';
 
 const NAV_ITEMS = [
@@ -18,16 +19,21 @@ const NAV_ITEMS = [
 function Sidebar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   function isActive(item) {
     if (item.exact) return location.pathname === item.to;
     return location.pathname.startsWith(item.to);
   }
 
-  function handleLogout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
+  async function handleLogout() {
+    try {
+      await logout();
+    } finally {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      navigate("/admin/login");
+    }
   }
 
   return (

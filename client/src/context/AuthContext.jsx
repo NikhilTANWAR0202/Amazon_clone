@@ -68,9 +68,12 @@ export const AuthProvider = ({ children }) => {
 
   // Logout
   const logout = async () => {
-    await api.post('/auth/logout')
-    localStorage.removeItem('token')
-    setUser(null)
+    try {
+      await api.post('/auth/logout')
+    } finally {
+      localStorage.removeItem('token')
+      setUser(null)
+    }
   }
 
   return (

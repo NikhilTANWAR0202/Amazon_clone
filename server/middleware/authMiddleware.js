@@ -27,7 +27,11 @@ export const protect = async (req, res, next) => {
   }
 
   if (isTokenExpired(token)) {
-    res.clearCookie('token')
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax'
+    })
     return res.status(401).json({ message: 'Not authorized, token expired' })
   }
 
@@ -39,6 +43,9 @@ export const protect = async (req, res, next) => {
   const user = await User.findById(decoded.id).select('-password')
   if (!user) {
     return res.status(401).json({ message: 'Not authorized, user not found' })
+  }
+  if (user.blocked) {
+    return res.status(403).json({ message: 'Account blocked' })
   }
 
   req.user = user

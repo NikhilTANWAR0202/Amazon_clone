@@ -5,15 +5,27 @@ import crypto from 'crypto'
 // Load environment variables
 dotenv.config()
 
-// Create Razorpay instance
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET
-})
+// Lazily create Razorpay instance so server still boots without payment keys
+const getRazorpay = () => {
+  const keyId = process.env.RAZORPAY_KEY_ID
+  const keySecret = process.env.RAZORPAY_KEY_SECRET
+  if (!keyId || !keySecret || keyId.includes('placeholder') || keySecret.includes('placeholder')) {
+    return null
+  }
+  return new Razorpay({ key_id: keyId, key_secret: keySecret })
+}
 
 // Create Razorpay Order
 export const createOrder = async (req, res) => {
   try {
+    const razorpay = getRazorpay()
+    if (!razorpay) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment gateway is not configured in this demo environment'
+      })
+    }
+
     const { amount } = req.body
 
     // Validate amount
@@ -51,6 +63,13 @@ export const createOrder = async (req, res) => {
 // Verify Razorpay Payment
 export const verifyPayment = async (req, res) => {
   try {
+    if (!process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_SECRET.includes('placeholder')) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment gateway is not configured in this demo environment'
+      })
+    }
+
     const {
       razorpay_order_id,
       razorpay_payment_id,

@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import bcrypt from 'bcryptjs'
 import mongoose from 'mongoose'
 import productsData from './data/products.js'
@@ -37,12 +38,33 @@ const normalizeProduct = (payload) => {
   }
 }
 
+const ensureAdminUser = async ({ label, email, password, firstName, lastName }) => {
+  const normalizedEmail = email?.trim().toLowerCase()
+  if (!normalizedEmail || !password) {
+    console.log(`skipping ${label}: env vars not set`)
+    return false
+  }
+  const existing = await User.findOne({ email: normalizedEmail })
+  if (existing) {
+    console.log(`${label} already exists:`, normalizedEmail)
+    return true
+  }
+  const hashed = await bcrypt.hash(password, 12)
+  await User.create({
+    firstName,
+    lastName,
+    email: normalizedEmail,
+    password: hashed,
+    role: 'admin',
+    emailVerified: true
+  })
+  console.log(`created ${label}:`, normalizedEmail)
+  return true
+}
+
 const run = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/amazon_clone', {
-      useNewUrlParser: true,
-      useUnifiedTopology: true
-    })
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/amazon_clone')
 
     const normalizedProducts = productsData.map(normalizeProduct)
     const titles = normalizedProducts.map((product) => product.title)
@@ -58,17 +80,26 @@ const run = async () => {
       console.log('no missing products inserted')
     }
 
-    // create default admin user if not exists
-    const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@amazonclone.local'
-    const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'Admin@123'
-    const existingAdmin = await User.findOne({ email: adminEmail })
-    if (!existingAdmin) {
-      const hashed = await bcrypt.hash(adminPassword, 10)
-      const adminUser = new User({ firstName: 'Admin', lastName: 'User', email: adminEmail, password: hashed, role: 'admin', emailVerified: true })
-      await adminUser.save()
-      console.log('created admin user', adminEmail)
-    } else {
-      console.log('admin user already exists')
+    // Account 1: Owner / Video demo admin (full access)
+    const seededOwner = await ensureAdminUser({
+      label: 'owner/video admin (SEED_ADMIN_*)',
+      email: process.env.SEED_ADMIN_EMAIL,
+      password: process.env.SEED_ADMIN_PASSWORD,
+      firstName: 'Store',
+      lastName: 'Admin'
+    })
+
+    // Account 2: Dedicated HR admin (full access, separate from owner)
+    const seededHr = await ensureAdminUser({
+      label: 'HR admin (HR_ADMIN_*)',
+      email: process.env.HR_ADMIN_EMAIL,
+      password: process.env.HR_ADMIN_PASSWORD,
+      firstName: 'HR',
+      lastName: 'Reviewer'
+    })
+
+    if (!seededOwner && !seededHr) {
+      console.warn('No admin account created. Set SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD and/or HR_ADMIN_EMAIL/HR_ADMIN_PASSWORD.')
     }
 
     await mongoose.disconnect()

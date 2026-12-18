@@ -1,0 +1,37 @@
+# Render Blueprint — deploys BOTH the full-stack Amazon Clone (same-origin React + Express)
+# and the clean public HR Showcase static page from this repository.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: amazon-clone-app
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+
+  - type: web
+    name: amazon-clone-showcase
+    runtime: static
+    staticPublishPath: ./showcase

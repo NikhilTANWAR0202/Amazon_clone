@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Clone (MERN) — Project Showcase</title>
+  <meta name="description" content="Full-stack MERN e-commerce web application showcase: customer storefront, role-protected admin dashboard, data flow, tech stack, and engineering methods." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span>
+          <strong>Amazon Clone</strong>
+          <small>MERN Project Showcase</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav" id="siteNav" aria-label="Primary">
+        <a href="#portals">Portals</a>
+        <a href="#data-flow">How Data Works</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#methods">Methods</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#video">Video</a>
+        <a href="#access" class="nav-cta">Demo Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-Stack Web Application · MongoDB · Express · React · Node.js</p>
+          <h1>Amazon Clone — Customer Storefront &amp; Admin Dashboard</h1>
+          <p class="lead">
+            An end-to-end e-commerce web application built to demonstrate modern full-stack architecture:
+            a responsive shopping experience for customers paired with a role-protected management panel
+            for store administrators.
+          </p>
+          <div class="hero-actions" id="heroActions"></div>
+          <p class="hero-note">
+            Hosted on Render's free tier (same-origin React + Express) with MongoDB Atlas.
+            First load after 15 minutes of inactivity may take ~30–60 seconds while the server wakes up.
+          </p>
+        </div>
+        <div class="hero-visual">
+          <figure class="browser-frame">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="./images/homepage_customer.png" alt="Amazon Clone customer storefront homepage" loading="eager" />
+          </figure>
+          <figure class="browser-frame browser-frame-inset">
+            <img src="./images/admin_dashboard.png" alt="Amazon Clone admin dashboard overview" loading="eager" />
+          </figure>
+        </div>
+      </div>
+
+      <div class="container stats-strip" aria-label="Project highlights">
+        <div class="stat"><strong>2 Portals</strong><span>Customer Store &amp; Admin Panel</span></div>
+        <div class="stat"><strong>5 Collections</strong><span>MongoDB + Mongoose Schemas</span></div>
+        <div class="stat"><strong>REST API</strong><span>JSON · Full CRUD Endpoints</span></div>
+        <div class="stat"><strong>JWT + bcrypt</strong><span>Hashed Passwords &amp; httpOnly Cookies</span></div>
+        <div class="stat"><strong>RBAC</strong><span>Server-Enforced Admin Protection</span></div>
+      </div>
+    </section>
+
+    <section id="portals" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What You Can See</p>
+          <h2>Two Separate Experiences, One Unified Backend</h2>
+          <p>Customers browse and buy in a clean storefront; administrators sign in at a dedicated login screen to manage the catalog, orders, and users.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="card portal-card">
+            <div class="portal-badge badge-customer">Customer View · /</div>
+            <h3>Online Storefront</h3>
+            <ul class="check-list">
+              <li><strong>Account System:</strong> Register and sign in securely with email and password.</li>
+              <li><strong>Catalog &amp; Search:</strong> Browse seeded products across categories, view product detail pages, and search by keyword.</li>
+              <li><strong>Shopping Cart:</strong> Add items, adjust quantities, remove items, and see live cart updates synced with the database.</li>
+              <li><strong>Orders &amp; Checkout:</strong> Place orders, decrement product stock, view order history, and inspect Razorpay test-mode integration.</li>
+              <li><strong>Profile &amp; Reviews:</strong> Manage user profile details, wishlist, and submit product reviews when logged in.</li>
+            </ul>
+          </article>
+
+          <article class="card portal-card">
+            <div class="portal-badge badge-admin">Admin View · /admin/login</div>
+            <h3>Store Admin Dashboard</h3>
+            <ul class="check-list">
+              <li><strong>Role-Protected Login:</strong> Only accounts with <code>role: "admin"</code> pass <code>POST /api/auth/admin/login</code>; regular users receive <code>403 Forbidden</code>.</li>
+              <li><strong>Dashboard Overview:</strong> View store KPIs (users, products, orders, revenue summary) in one screen.</li>
+              <li><strong>Product Management:</strong> Create new products, edit existing items, update stock, and remove listings.</li>
+              <li><strong>Order Management:</strong> Inspect customer orders and update fulfillment status (e.g., <code>Shipped</code>, <code>Delivered</code>).</li>
+              <li><strong>User Management:</strong> View registered users and manage account access, plus full server-side logout clearing the session cookie.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-flow" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How Data Works</p>
+          <h2>Follow a Request From Click to Database</h2>
+          <p>Select any everyday action below to see how data travels from the browser through Express middleware to MongoDB Atlas and back — in both plain language and exact endpoints.</p>
+        </div>
+
+        <div class="flow-tabs" id="flowTabs" role="tablist" aria-label="Choose a user action"></div>
+
+        <div class="card flow-stage" id="flowStage" role="tabpanel" aria-live="polite">
+          <div class="pipeline" id="pipeline"></div>
+          <div class="flow-detail" id="flowDetail"></div>
+        </div>
+
+        <div class="db-block">
+          <h3>Database Structure — 5 MongoDB Collections</h3>
+          <p class="muted">Managed with Mongoose ODM schemas. Each document uses a unique <code>ObjectId</code> so related records connect cleanly without duplicating data.</p>
+          <div class="db-grid" id="dbGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Technology Stack</p>
+          <h2>Tools Used &amp; Why Each Was Chosen</h2>
+          <p>Built with JavaScript end-to-end (ES Modules) so the frontend and backend share the same language and JSON data format.</p>
+        </div>
+        <div class="tech-grid" id="techGrid"></div>
+      </div>
+    </section>
+
+    <section id="methods" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Engineering Methods</p>
+          <h2>Architecture, Security &amp; Deployment Practices</h2>
+          <p>How requests are organized, how passwords and admin pages are protected, and why the app is hosted as a single origin on Render.</p>
+        </div>
+        <div class="methods-grid" id="methodsGrid"></div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Visual Preview</p>
+          <h2>Live Interface Screenshots</h2>
+          <p>Captured directly from the running application. Click any image to zoom in.</p>
+        </div>
+        <div class="filter-bar" id="shotFilters" role="group" aria-label="Filter screenshots"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="video" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Walkthrough Video</p>
+          <h2>Watch: Customer View &amp; Admin Actions</h2>
+          <p>A guided, captioned screen walkthrough showing the complete shopping journey followed by the admin dashboard in action.</p>
+        </div>
+        <div class="card video-card" id="videoCard"></div>
+      </div>
+    </section>
+
+    <section id="access" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Try It Yourself</p>
+          <h2>Live Demo &amp; HR Reviewer Access</h2>
+          <p>Credentials are never hardcoded on this public page. Dedicated demo admin access is shared privately in my message or email.</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <h3>Testing as a Customer</h3>
+            <ol class="step-list">
+              <li>Open the live store link (<span id="inlineLiveLink">configured in <code>app.js</code></span>).</li>
+              <li>Wait ~30–60 seconds if the Render free-tier instance is waking from sleep.</li>
+              <li>Browse products, or click <strong>Register</strong> to create a fresh test customer account.</li>
+              <li>Add items to the cart, adjust quantities, and place a test order.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Testing as an Administrator</h3>
+            <ol class="step-list">
+              <li>Open the admin login page (<code>/admin/login</code>).</li>
+              <li>Sign in with the dedicated <strong>HR Reviewer Admin</strong> email and password shared privately with you (seeded separately via environment variables).</li>
+              <li>Explore <strong>Dashboard</strong>, <strong>Products</strong>, <strong>Orders</strong>, and <strong>Users</strong> — full admin access is enabled on this separate reviewer account.</li>
+              <li>Use the sidebar <strong>Logout</strong> button when finished (clears both token storage and the <code>httpOnly</code> cookie).</li>
+            </ol>
+          </article>
+        </div>
+        <div class="card scope-note">
+          <h3>Transparent Demo Scope</h3>
+          <ul>
+            <li><strong>Payments:</strong> Razorpay SDK is integrated for test mode only — no real money is charged.</li>
+            <li><strong>Catalog Images:</strong> Seeded sample products use <code>picsum.photos</code> placeholder images for demonstration.</li>
+            <li><strong>File Uploads on Free Tier:</strong> Render's free disk resets after restarts/redeploys; use direct image URLs when adding persistent demo products, or pair with Cloudinary in production.</li>
+            <li><strong>Emails:</strong> Nodemailer is optional and logs safely without crashing when SMTP credentials are omitted.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerAuthor">Nikhil Tanwar</strong> · Amazon Clone (MERN) Project Showcase
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-head">
+      <strong id="lightboxTitle"></strong>
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">✕ Close</button>
+    </div>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-foot">
+      <p id="lightboxCaption"></p>
+      <div class="lightbox-nav">
+        <button type="button" id="lightboxPrev">← Previous</button>
+        <button type="button" id="lightboxNext">Next →</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

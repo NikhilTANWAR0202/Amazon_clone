@@ -11,7 +11,7 @@ import styles from './ProductDetails.module.css'
 
 export default function ProductDetails(){
   const { id } = useParams()
-  const { getProductById } = useContext(ProductContext)
+  const { getProductById, products } = useContext(ProductContext)
   const product = getProductById(id)
   const { addToCart } = useCart()
   const { toggle, isIn } = useWishlist()
@@ -38,7 +38,7 @@ export default function ProductDetails(){
     <div className="container">
       <div className={styles.grid}>
         <div className={styles.images}>
-          <img src={product.images[0]} alt={product.title} />
+          <img src={product.images?.[0] || product.image || ''} alt={product.title} />
         </div>
         <div className={styles.info}>
           <h1>{product.title}</h1>
@@ -111,7 +111,7 @@ export default function ProductDetails(){
 
       <section style={{marginTop:24}}>
         <h3>Related Products</h3>
-        <ProductGrid products={useContext(ProductContext).products.filter(p=>p.category===product.category && p.id!==product.id).slice(0,8)} />
+        <ProductGrid products={(products || []).filter(p=>p.category===product.category && p.id!==product.id).slice(0,8)} />
       </section>
     </div>
   )

@@ -23,4 +23,5 @@ mongoose
   })
   .catch((err) => {
     console.error('MongoDB connect error', err)
+    process.exit(1)
   })
