@@ -3,7 +3,7 @@
 // ============================================================================
 const CONFIG = {
   authorName: "Nikhil Tanwar",
-  liveAppUrl: "",       // Example: "https://amazon-clone-nikhil.onrender.com"
+  liveAppUrl: "https://amazon-clone-nikhil.onrender.com",
   adminLoginUrl: "",    // Leave blank to auto-append "/admin/login" to liveAppUrl
   githubUrl: "https://github.com/NikhilTANWAR0202/Amazon_clone",
   videoUrl: "",         // Optional: unlisted YouTube, Loom, or Google Drive link
