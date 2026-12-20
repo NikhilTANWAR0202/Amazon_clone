@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer/Footer'
 import Navbar from './components/Navbar/Navbar'
@@ -10,6 +10,7 @@ import ProtectedRoute from './routes/ProtectedRoute'
 import Home from './pages/Home/Home'
 
 const Products = lazy(() => import('./pages/Products/Products'))
+const ConceptLab = lazy(() => import('./pages/ConceptLab/ConceptLab'))
 const ProductDetails = lazy(() => import('./pages/ProductDetails/ProductDetails'))
 const SearchResults = lazy(() => import('./pages/SearchResults/SearchResults'))
 const Cart = lazy(() => import('./pages/Cart/Cart'))
@@ -58,14 +59,18 @@ function RouteSkeleton() {
 }
 
 export default function App() {
+  const location = useLocation()
+  const isImmersiveLab = location.pathname.startsWith('/concept-lab')
+
   return (
     <div className="app-shell">
-      <Navbar />
+      {!isImmersiveLab && <Navbar />}
 
       <main id="main-content" className="app-main">
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/concept-lab" element={<ConceptLab />} />
             <Route path="/products" element={<Products />} />
             <Route path="/search" element={<SearchResults />} />
             <Route path="/product/:id" element={<ProductDetails />} />
@@ -115,7 +120,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer />
+      {!isImmersiveLab && <Footer />}
     </div>
   )
 }
