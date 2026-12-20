@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#292622"/>
-  <path d="M16 48V24C16 15.163 23.163 8 32 8C40.837 8 48 15.163 48 24V48" stroke="#B79B76" stroke-width="3" stroke-linecap="round"/>
-  <path d="M23 44V22L41 44V22" stroke="#F4F0E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="16" y1="53" x2="48" y2="53" stroke="#806448" stroke-width="2.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#08090B"/>
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#C5A572" stroke-width="1.8"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Didot, Georgia, serif" font-size="34" font-weight="600" fill="#E8E1D6">N</text>
 </svg>

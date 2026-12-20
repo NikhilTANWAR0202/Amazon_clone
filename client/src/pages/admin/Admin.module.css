@@ -1,16 +1,16 @@
 :root {
-  --admin-bg: #F4F0E8;
-  --admin-panel: #FAF7F2;
-  --admin-surface: #292622;
-  --admin-surface-strong: #292622;
-  --admin-border: #D0C2AF;
-  --admin-text: #292622;
-  --admin-muted: #5C554C;
-  --admin-primary: #292622;
-  --admin-accent: #B79B76;
-  --admin-success: #2F6F4E;
-  --admin-warning: #8C6223;
-  --admin-danger: #9B3A32;
+  --admin-bg: #08090B;
+  --admin-panel: #141518;
+  --admin-surface: #0D0E11;
+  --admin-surface-strong: #08090B;
+  --admin-border: #35312B;
+  --admin-text: #E8E1D6;
+  --admin-muted: #A7A19A;
+  --admin-primary: #C5A572;
+  --admin-accent: #C5A572;
+  --admin-success: #79C79B;
+  --admin-warning: #E0B774;
+  --admin-danger: #E58D86;
 }
 
 .adminShell {
@@ -24,11 +24,11 @@
 .adminSidebar {
   width: 248px;
   min-width: 248px;
-  background: var(--admin-primary);
-  color: #f8fafc;
+  background: var(--admin-surface);
+  color: var(--admin-text);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--admin-border);
 }
 
 .adminBrand {
@@ -213,7 +213,7 @@
 }
 
 .adminTable th {
-  background: #f8fafc;
+  background: #1C1B19;
   color: var(--admin-muted);
   font-size: 0.78rem;
   font-weight: 700;
@@ -222,7 +222,7 @@
 }
 
 .adminTable tbody tr:hover {
-  background: #f8fafc;
+  background: #1B1A18;
 }
 
 .productCell {
@@ -251,11 +251,11 @@
   font-weight: 600;
 }
 
-.badgePrimary { background: #E8DFD1; color: #5A442F; }
-.badgeSuccess { background: #E6F0EA; color: #2F6F4E; }
-.badgeWarning { background: #F3ECDC; color: #8C6223; }
-.badgeDanger  { background: #F5E6E4; color: #9B3A32; }
-.badgeAdmin   { background: #DED5C5; color: #292622; }
+.badgePrimary { background: rgba(197, 165, 114, 0.16); color: #C5A572; }
+.badgeSuccess { background: rgba(47, 111, 78, 0.24); color: #79C79B; }
+.badgeWarning { background: rgba(140, 98, 35, 0.26); color: #E0B774; }
+.badgeDanger  { background: rgba(155, 58, 50, 0.26); color: #E58D86; }
+.badgeAdmin   { background: #292724; color: #E8E1D6; }
 
 .tableActions {
   display: flex;
@@ -284,9 +284,9 @@
   cursor: not-allowed;
 }
 
-.buttonPrimary { background: var(--admin-primary); color: #ffffff; }
-.buttonSecondary { background: #f8fafc; color: var(--admin-text); border: 1px solid var(--admin-border); }
-.buttonDanger { background: var(--admin-danger); color: #ffffff; }
+.buttonPrimary { background: var(--admin-primary); color: #08090B; }
+.buttonSecondary { background: #292724; color: var(--admin-text); border: 1px solid var(--admin-border); }
+.buttonDanger { background: #8E362E; color: #E8E1D6; }
 .buttonOutline { background: transparent; border: 1px solid var(--admin-border); color: var(--admin-text); }
 
 .modalBackdrop {
@@ -353,9 +353,9 @@
 .formGroup select {
   width: 100%;
   padding: 10px 13px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--admin-border);
-  background: #ffffff;
+  background: #1C1B19;
   font-size: 0.92rem;
   color: var(--admin-text);
 }

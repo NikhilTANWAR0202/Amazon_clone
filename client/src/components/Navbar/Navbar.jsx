@@ -141,7 +141,7 @@ export default function Navbar() {
               <span className={styles.brandMark} aria-hidden="true">N</span>
               <span className={styles.brandText}>
                 <strong>NOVORA 3D</strong>
-                <small>Champagne Edition</small>
+                <small>Obsidian Gold</small>
               </span>
             </Link>
           </div>

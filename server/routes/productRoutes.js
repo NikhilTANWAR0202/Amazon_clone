@@ -3,6 +3,7 @@ import { body, param, validationResult } from 'express-validator'
 import {
     addProduct,
     deleteProduct,
+    getFeaturedShowcase,
     getProductById,
     getProducts,
     getProductsByCategory,
@@ -24,6 +25,7 @@ const validate = (req, res, next) => {
 }
 
 router.get('/', getProducts)
+router.get('/featured-showcase', getFeaturedShowcase)
 router.get('/search', searchProducts)
 router.get('/category/:category', getProductsByCategory)
 router.get('/:id', [param('id').isMongoId().withMessage('Invalid product id')], validate, getProductById)

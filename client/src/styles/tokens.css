@@ -1,65 +1,66 @@
-/* hallmark: 1 — NOVORA 3D Champagne Edition Design System (DESIGN.md)
-   Permanent locked color system:
-   - 70% Warm Ivory (#F4F0E8) & Limestone (#DED5C5)
-   - 20% Champagne (#B79B76) & Soft Sand (#E8DFD1)
-   - 10% Brushed Bronze (#806448) & Warm Charcoal (#292622) */
+/* hallmark: 1 — NOVORA 3D Obsidian Gold Design System (DESIGN.md)
+   Permanent locked dark luxury color system:
+   - ~75% Dark Neutral Surfaces (#08090B, #141518)
+   - ~15% Charcoal Architectural Stone (#292724, #1C1B19)
+   - ~10% Restrained Champagne Gold & Brushed Bronze (#C5A572, #806747) */
 
 :root {
-  /* Locked Champagne Edition Core Tokens */
-  --novora-ivory: #F4F0E8;
-  --novora-limestone: #DED5C5;
-  --novora-champagne: #B79B76;
-  --novora-bronze: #806448;
-  --novora-bronze-hover: #6B523A;
-  --novora-bronze-active: #5A442F;
-  --novora-charcoal: #292622;
-  --novora-charcoal-muted: #5C554C;
-  --novora-sand: #E8DFD1;
-  --novora-border: #D0C2AF;
-  --novora-border-strong: #B8A68F;
+  /* Locked Obsidian Gold Core Tokens */
+  --novora-bg: #08090B;
+  --novora-surface: #141518;
+  --novora-surface-elevated: #1C1C1F;
+  --novora-stone: #292724;
+  --novora-gold: #C5A572;
+  --novora-gold-hover: #D4B788;
+  --novora-bronze: #806747;
+  --novora-bronze-hover: #967B57;
+  --novora-ivory: #E8E1D6;
+  --novora-muted: #A7A19A;
+  --novora-border: #35312B;
+  --novora-border-strong: #534A3E;
 
-  /* Semantic App Surface Tokens */
-  --color-nav-bg: #292622;
-  --color-nav-sub: #34302B;
-  --color-nav-elevated: #403B35;
-  --color-nav-ink: #F4F0E8;
-  --color-nav-muted: #D0C2AF;
-  --color-nav-rule: #4A433B;
+  /* Semantic App Surface Tokens (Classic Mode, Cart, Checkout, Account) */
+  --color-nav-bg: #08090B;
+  --color-nav-sub: #141518;
+  --color-nav-elevated: #1F1E1C;
+  --color-nav-ink: #E8E1D6;
+  --color-nav-muted: #A7A19A;
+  --color-nav-rule: #35312B;
 
-  --color-canvas: #F4F0E8;
-  --color-surface: #FAF7F2;
-  --color-surface-subtle: #E8DFD1;
-  --color-surface-hover: #DED5C5;
+  --color-canvas: #08090B;
+  --color-surface: #141518;
+  --color-surface-subtle: #1D1C1A;
+  --color-surface-hover: #292724;
 
-  --color-ink: #292622;
-  --color-ink-secondary: #4D463E;
-  --color-ink-muted: #6B6257;
-  --color-rule: #D0C2AF;
-  --color-rule-strong: #B79B76;
+  --color-ink: #E8E1D6;
+  --color-ink-secondary: #CFC7BC;
+  --color-ink-muted: #A7A19A;
+  --color-rule: #35312B;
+  --color-rule-strong: #806747;
 
-  /* Primary Brand Accent (Brushed Bronze on ivory for >= 5.1:1 WCAG AA contrast) */
-  --color-accent: #806448;
-  --color-accent-hover: #6B523A;
-  --color-accent-active: #5A442F;
-  --color-accent-ink-on: #F4F0E8;
-  --color-accent-soft: #E8DFD1;
-  --color-accent-ink: #5A442F;
+  /* Primary Brand Accent (Champagne Gold with crisp obsidian charcoal ink >= 7.8:1 WCAG AAA) */
+  --color-accent: #C5A572;
+  --color-accent-hover: #D4B788;
+  --color-accent-active: #B2915F;
+  --color-accent-ink-on: #08090B;
+  --color-accent-soft: #292724;
+  --color-accent-ink: #C5A572;
 
-  /* Accessible Functional Semantic Indicators Only */
-  --color-focus: #806448;
-  --color-success: #2F6F4E;
-  --color-success-bg: #E6F0EA;
-  --color-warning: #8C6223;
-  --color-warning-bg: #F3ECDC;
-  --color-danger: #9B3A32;
-  --color-danger-bg: #F5E6E4;
-  --color-info: #806448;
-  --color-info-bg: #E8DFD1;
+  /* Accessible Functional Semantic Indicators on Dark Surfaces */
+  --color-focus: #C5A572;
+  --color-success: #79C79B;
+  --color-success-bg: rgba(47, 111, 78, 0.22);
+  --color-warning: #E0B774;
+  --color-warning-bg: rgba(140, 98, 35, 0.24);
+  --color-danger: #E58D86;
+  --color-danger-bg: rgba(155, 58, 50, 0.24);
+  --color-info: #C5A572;
+  --color-info-bg: rgba(197, 165, 114, 0.16);
 
   /* Legacy Variable Aliases */
   --primary: var(--color-accent);
   --secondary: var(--color-nav-bg);
-  --accent: var(--novora-champagne);
+  --accent: var(--novora-gold);
   --hover: var(--color-accent-hover);
   --background: var(--color-canvas);
   --cards: var(--color-surface);
@@ -99,19 +100,19 @@
 
   /* Radii (Architectural Restraint) */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
   --radius-pill: 999px;
 
-  /* Environmental Shadows */
-  --shadow-sm: 0 2px 8px rgba(41, 38, 34, 0.06);
-  --shadow-md: 0 10px 28px rgba(41, 38, 34, 0.09);
-  --shadow-lg: 0 20px 48px rgba(41, 38, 34, 0.14);
+  /* Dark Luxury Environmental Shadows */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
+  --dur-fast: 160ms;
   --dur-med: 260ms;
   --dur-slow: 420ms;
 

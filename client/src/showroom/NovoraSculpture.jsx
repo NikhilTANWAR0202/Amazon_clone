@@ -1,170 +1,179 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
-import optimerRegularData from 'three/examples/fonts/optimer_regular.typeface.json'
-import helvetikerRegularData from 'three/examples/fonts/helvetiker_regular.typeface.json'
-import BRAND from '../config/brand'
-
-const loader = new FontLoader()
-const WORDMARK_FONT = loader.parse(optimerRegularData)
-const DESCRIPTOR_FONT = loader.parse(helvetikerRegularData)
+import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
+import optimerFontData from 'three/examples/fonts/optimer_regular.typeface.json'
+import helvetikerFontData from 'three/examples/fonts/helvetiker_regular.typeface.json'
 
 /**
- * Refined Sculptural 3D Wordmark — NOVORA / SPATIAL COMMERCE
- * - Individually spaced, wide-tracked architectural serif letters (NOT thick/blocky/dark)
- * - Slender refined depth (0.085m) + delicate chamfered bevels (0.015m)
- * - Luminous brushed satin champagne-metal material (#D6C0A0 front / #B79B76 bevels)
- * - Right-click drag, left-drag, and touch-drag rotational inertia + gentle return to rest
+ * NOVORA 3D Architectural Sculpture — Obsidian Gold Edition
+ * - Individually tracked brushed Champagne Gold (#C5A572 -> #DFC496) 3D wordmark
+ * - Animated grazing specular light gliding across beveled letter faces
+ * - Snappy 150-250ms damped response to right-click drag, left-drag, touch, & pointer parallax
  */
 export default function NovoraSculpture({
-  position = [0, 3.85, 11.4],
-  scale = 1,
+  position = [0, 4.1, 11.45],
+  scale = 0.9,
   dragRotationRef,
   pointerRef,
   reducedMotion = false
 }) {
   const groupRef = useRef()
-  const rotState = useRef({ x: 0, y: 0 })
+  const sheenLightRef = useRef()
+  const curRot = useRef({ x: 0, y: 0 })
 
-  const { letterMeshes, descriptorGeo, lineGeo } = useMemo(() => {
-    const chars = BRAND.wordmark.split('')
-    const spacing = 0.145
-    const raw = chars.map((ch) => {
+  const { letterMeshes, subGeo } = useMemo(() => {
+    const loader = new FontLoader()
+    const displayFont = loader.parse(optimerFontData)
+    const subFont = loader.parse(helvetikerFontData)
+
+    const letters = 'NOVORA'.split('')
+    const tracking = 0.24
+    const built = []
+    let cursorX = 0
+
+    for (const ch of letters) {
       const geo = new TextGeometry(ch, {
-        font: WORDMARK_FONT,
-        size: 0.68,
-        depth: 0.085,
-        curveSegments: 14,
+        font: displayFont,
+        size: 0.80,
+        depth: 0.088,
+        curveSegments: 16,
         bevelEnabled: true,
-        bevelThickness: 0.016,
-        bevelSize: 0.010,
-        bevelOffset: 0,
-        bevelSegments: 5
+        bevelThickness: 0.017,
+        bevelSize: 0.013,
+        bevelSegments: 4
       })
       geo.computeBoundingBox()
       const bb = geo.boundingBox
-      const w = bb.max.x - bb.min.x
-      const h = bb.max.y - bb.min.y
-      // Center each glyph vertically and along Z
-      geo.translate(-bb.min.x, -bb.min.y - h / 2, -(bb.max.z + bb.min.z) / 2)
-      return { ch, geo, w }
-    })
+      const width = bb.max.x - bb.min.x
+      const height = bb.max.y - bb.min.y
+      geo.translate(-bb.min.x, -bb.min.y - height / 2, -0.044)
+      built.push({ ch, geo, x: cursorX + width / 2, width })
+      cursorX += width + tracking
+    }
 
-    const totalW = raw.reduce((s, r) => s + r.w, 0) + spacing * (raw.length - 1)
-    let cursorX = -totalW / 2
-    const positioned = raw.map((item) => {
-      const x = cursorX
-      cursorX += item.w + spacing
-      return { ch: item.ch, geo: item.geo, x }
-    })
+    const totalW = cursorX - tracking
+    const centered = built.map((item) => ({
+      ...item,
+      x: item.x - totalW / 2
+    }))
 
-    // Slender wide-tracked descriptor: SPATIAL COMMERCE
-    const trackedDesc = BRAND.descriptor.split('').join(' ')
-    const desc = new TextGeometry(trackedDesc, {
-      font: DESCRIPTOR_FONT,
-      size: 0.105,
-      depth: 0.024,
+    const sGeo = new TextGeometry('S P A T I A L   C O M M E R C E', {
+      font: subFont,
+      size: 0.145,
+      depth: 0.022,
       curveSegments: 8,
       bevelEnabled: true,
-      bevelThickness: 0.005,
+      bevelThickness: 0.004,
       bevelSize: 0.003,
       bevelSegments: 2
     })
-    desc.computeBoundingBox()
-    desc.center()
+    sGeo.computeBoundingBox()
+    const sbb = sGeo.boundingBox
+    sGeo.translate(-(sbb.max.x + sbb.min.x) / 2, -(sbb.max.y + sbb.min.y) / 2, -0.011)
 
-    const line = new THREE.BoxGeometry(Math.min(4.2, totalW * 0.82), 0.014, 0.032)
-
-    return { letterMeshes: positioned, descriptorGeo: desc, lineGeo: line }
-  }, [])
-
-  const materials = useMemo(() => {
-    // Luminous brushed satin champagne-metal (never dark brown or shiny yellow plastic)
-    const frontFace = new THREE.MeshStandardMaterial({
-      color: '#D5C0A2',
-      metalness: 0.78,
-      roughness: 0.24,
-      envMapIntensity: 1.25
-    })
-    const bevelSide = new THREE.MeshStandardMaterial({
-      color: '#A58863',
-      metalness: 0.84,
-      roughness: 0.28,
-      envMapIntensity: 1.15
-    })
-    const bronze = new THREE.MeshStandardMaterial({
-      color: '#806448',
-      metalness: 0.76,
-      roughness: 0.30,
-      envMapIntensity: 1.1
-    })
-    return { pair: [frontFace, bevelSide], bronze }
+    return { letterMeshes: centered, subGeo: sGeo }
   }, [])
 
   useEffect(() => {
     return () => {
       letterMeshes.forEach((l) => l.geo.dispose())
-      descriptorGeo.dispose()
-      lineGeo.dispose()
-      materials.pair.forEach((m) => m.dispose())
-      materials.bronze.dispose()
+      subGeo.dispose()
     }
-  }, [letterMeshes, descriptorGeo, lineGeo, materials])
+  }, [letterMeshes, subGeo])
 
   useFrame((state, delta) => {
     if (!groupRef.current) return
     const dt = Math.min(delta, 0.05)
-
-    const drag = dragRotationRef?.current || { active: false, targetX: 0, targetY: 0 }
+    const t = state.clock.elapsedTime
+    const drag = dragRotationRef?.current
     const ptr = pointerRef?.current || { x: 0, y: 0 }
 
-    // Smooth gentle spring-return to resting position when released
-    if (!drag.active) {
-      drag.targetX = THREE.MathUtils.lerp(drag.targetX, 0, 1 - Math.exp(-dt * 2.8))
-      drag.targetY = THREE.MathUtils.lerp(drag.targetY, 0, 1 - Math.exp(-dt * 2.8))
+    let targetY = 0
+    let targetX = 0
+
+    if (drag?.active) {
+      targetY = drag.targetY
+      targetX = drag.targetX
+    } else {
+      if (drag) {
+        drag.targetY = THREE.MathUtils.lerp(drag.targetY, 0, 1 - Math.exp(-dt * 4.5))
+        drag.targetX = THREE.MathUtils.lerp(drag.targetX, 0, 1 - Math.exp(-dt * 4.5))
+      }
+      targetY = (drag ? drag.targetY : 0) + ptr.x * 0.14 + (reducedMotion ? 0 : Math.sin(t * 0.6) * 0.03)
+      targetX = (drag ? drag.targetX : 0) + ptr.y * 0.06
     }
 
-    const idleY = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.55) * 0.032
-    const parallaxY = reducedMotion ? 0 : ptr.x * 0.12
-    const parallaxX = reducedMotion ? 0 : -ptr.y * 0.06
+    // Crisp 150-250ms tactile response
+    const damp = 1 - Math.exp(-dt * 14)
+    curRot.current.y = THREE.MathUtils.lerp(curRot.current.y, targetY, damp)
+    curRot.current.x = THREE.MathUtils.lerp(curRot.current.x, targetX, damp)
 
-    const targetY = drag.targetY + parallaxY + idleY
-    const targetX = THREE.MathUtils.clamp(drag.targetX + parallaxX, -0.40, 0.40)
+    groupRef.current.rotation.y = curRot.current.y
+    groupRef.current.rotation.x = curRot.current.x
+    groupRef.current.position.y = position[1] + (reducedMotion ? 0 : Math.sin(t * 1.1) * 0.032)
 
-    rotState.current.y = THREE.MathUtils.lerp(rotState.current.y, targetY, 1 - Math.exp(-dt * 6.5))
-    rotState.current.x = THREE.MathUtils.lerp(rotState.current.x, targetX, 1 - Math.exp(-dt * 6.5))
-
-    groupRef.current.rotation.y = rotState.current.y
-    groupRef.current.rotation.x = rotState.current.x
-    groupRef.current.position.y =
-      position[1] + (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.9) * 0.03)
+    // Animated metallic champagne sheen grazing across the beveled letters
+    if (sheenLightRef.current && !reducedMotion) {
+      sheenLightRef.current.position.x = Math.sin(t * 0.72) * 3.2
+      sheenLightRef.current.intensity = 2.6 + Math.sin(t * 1.44) * 0.55
+    }
   })
 
   return (
     <group ref={groupRef} position={position} scale={scale}>
-      {letterMeshes.map((item, idx) => (
+      {/* Animated specular reflection light sweeping across brushed champagne wordmark */}
+      <pointLight
+        ref={sheenLightRef}
+        position={[0, 0.45, 1.35]}
+        intensity={2.8}
+        distance={8.5}
+        color="#F8E7C8"
+      />
+
+      {letterMeshes.map((item, i) => (
         <mesh
-          key={`${item.ch}-${idx}`}
+          key={`${item.ch}-${i}`}
           geometry={item.geo}
-          material={materials.pair}
-          position={[item.x, 0.06, 0]}
+          position={[item.x - item.width / 2, 0.14, 0]}
           castShadow
-          receiveShadow
-        />
+        >
+          <meshPhysicalMaterial
+            color="#D2B484"
+            emissive="#473720"
+            emissiveIntensity={0.22}
+            metalness={0.94}
+            roughness={0.18}
+            clearcoat={0.55}
+            clearcoatRoughness={0.16}
+            reflectivity={0.95}
+          />
+        </mesh>
       ))}
 
-      {/* Delicate architectural champagne hairline rule */}
-      <mesh geometry={lineGeo} material={materials.bronze} position={[0, -0.44, 0]} castShadow />
+      {/* Razor-thin brushed champagne-gold architectural divider */}
+      <mesh position={[0, -0.44, 0]}>
+        <boxGeometry args={[3.4, 0.018, 0.028]} />
+        <meshStandardMaterial
+          color="#C5A572"
+          emissive="#6A5232"
+          emissiveIntensity={0.28}
+          metalness={0.90}
+          roughness={0.20}
+        />
+      </mesh>
 
-      {/* Slender tracked descriptor */}
-      <mesh
-        geometry={descriptorGeo}
-        material={materials.bronze}
-        position={[0, -0.66, 0]}
-        castShadow
-      />
+      {/* Secondary descriptor in luminous brushed ivory-gold */}
+      <mesh geometry={subGeo} position={[0, -0.76, 0]}>
+        <meshStandardMaterial
+          color="#E8E1D6"
+          emissive="#584934"
+          emissiveIntensity={0.20}
+          metalness={0.72}
+          roughness={0.26}
+        />
+      </mesh>
     </group>
   )
 }

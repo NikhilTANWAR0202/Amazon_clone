@@ -10,19 +10,22 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path("/Users/nikhiltanwar/.gemini/antigravity/scratch/amazon-clone-3d-upgrade")
-OUT_DIR = REPO / "client/public/products"
+OUT_DIR = REPO / "client/public/studio-assets"
 POSTER_DIR = REPO / "client/public/models/posters"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Locked Champagne Edition palette
-IVORY = (244, 240, 232)
-SAND = (232, 223, 209)
-LIMESTONE = (222, 213, 197)
-CHAMPAGNE = (183, 155, 118)
-BRONZE = (128, 100, 72)
-CHARCOAL = (41, 38, 34)
-SLATE = (74, 68, 61)
-BORDER = (208, 194, 175)
+# Locked Obsidian Gold Dark Studio Palette
+OBSIDIAN = (14, 15, 18)
+ARCHITECTURAL = (24, 25, 29)
+STONE = (41, 39, 36)
+IVORY = (232, 225, 214)
+SAND = (180, 170, 155)
+LIMESTONE = (46, 43, 39)
+CHAMPAGNE = (197, 165, 114)
+BRONZE = (128, 103, 71)
+CHARCOAL = (30, 29, 27)
+SLATE = (66, 62, 57)
+BORDER = (62, 56, 48)
 
 
 def slugify(text: str) -> str:
@@ -44,26 +47,34 @@ def load_font(size: int):
 
 
 def make_studio_backdrop(size=800):
-    img = Image.new("RGB", (size, size), IVORY)
+    img = Image.new("RGB", (size, size), OBSIDIAN)
     d = ImageDraw.Draw(img)
-    # Soft studio cyclorama vertical gradient + limestone floor shelf
+    # Dark obsidian architectural gradient + warm studio key-light halo behind product
     for y in range(size):
         t = y / size
-        r = int(IVORY[0] * (1 - t * 0.10) + SAND[0] * (t * 0.10))
-        g = int(IVORY[1] * (1 - t * 0.10) + SAND[1] * (t * 0.10))
-        b = int(IVORY[2] * (1 - t * 0.10) + SAND[2] * (t * 0.10))
+        r = int(OBSIDIAN[0] * (1 - t * 0.45) + ARCHITECTURAL[0] * (t * 0.45))
+        g = int(OBSIDIAN[1] * (1 - t * 0.45) + ARCHITECTURAL[1] * (t * 0.45))
+        b = int(OBSIDIAN[2] * (1 - t * 0.45) + ARCHITECTURAL[2] * (t * 0.45))
         d.line([(0, y), (size, y)], fill=(r, g, b))
-    # Subtle studio horizon plinth plane
-    d.rectangle([0, int(size * 0.72), size, size], fill=LIMESTONE)
-    d.line([(0, int(size * 0.72)), (size, int(size * 0.72))], fill=BORDER, width=2)
+    # Subtle warm spotlight halo behind subject so dark hardware pops cleanly
+    halo = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    hd.ellipse([120, 90, 680, 610], fill=(197, 165, 114, 34))
+    hd.ellipse([210, 170, 590, 530], fill=(232, 225, 214, 24))
+    halo = halo.filter(ImageFilter.GaussianBlur(64))
+    img = Image.alpha_composite(img.convert("RGBA"), halo).convert("RGB")
+    d = ImageDraw.Draw(img)
+    # Dark honed stone horizon shelf
+    d.rectangle([0, int(size * 0.72), size, size], fill=STONE)
+    d.line([(0, int(size * 0.72)), (size, int(size * 0.72))], fill=BRONZE, width=2)
     return img
 
 
-def add_contact_shadow(img, cx, cy, rx, ry, alpha=70):
+def add_contact_shadow(img, cx, cy, rx, ry, alpha=145):
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(sh)
-    sd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(41, 38, 34, alpha))
-    sh = sh.filter(ImageFilter.GaussianBlur(18))
+    sd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(6, 7, 9, alpha))
+    sh = sh.filter(ImageFilter.GaussianBlur(20))
     return Image.alpha_composite(img.convert("RGBA"), sh).convert("RGB")
 
 
@@ -341,7 +352,7 @@ for title in titles:
 
     # Subtle bottom-right studio mark ("NOVORA STUDIO ASSET")
     d = ImageDraw.Draw(canvas)
-    d.text((34, 748), "NOVORA STUDIO · ORIGINAL DEMO ASSET", fill=BRONZE, font=f_tag)
+    d.text((34, 748), "NOVORA STUDIO · ORIGINAL DEMO ASSET", fill=CHAMPAGNE, font=f_tag)
 
     canvas.save(OUT_DIR / f"{slug}.png", optimize=True)
 

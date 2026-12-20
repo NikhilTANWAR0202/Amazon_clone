@@ -1,5 +1,6 @@
 import mongoose from 'mongoose'
 import productsData from '../data/products.js'
+import Order from '../models/Order.js'
 import Product from '../models/Product.js'
 import asyncHandler from '../utils/asyncHandler.js'
 import { escapeRegex } from '../middleware/securityMiddleware.js'
@@ -71,7 +72,7 @@ const normalizeNewProduct = (payload) => {
   const out = {
     name,
     title,
-    brand: (payload.brand || 'Aurelia').trim(),
+    brand: (payload.brand || 'NOVORA').trim(),
     category: (payload.category || '').trim() || inferCategoryFromTitle(title),
     price,
     oldPrice,
@@ -188,6 +189,84 @@ export const getProductById = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id)
   if (!product) return res.status(404).json({ message: 'Product not found' })
   res.json({ product })
+})
+
+export const getFeaturedShowcase = asyncHandler(async (req, res) => {
+  const limit = Math.min(6, Math.max(3, parseInt(req.query.limit, 10) || 4))
+
+  // Aggregate genuine completed/paid orders from MongoDB (never fabricate sales counts)
+  const salesAgg = await Order.aggregate([
+    {
+      $match: {
+        status: { $ne: 'Cancelled' },
+        $or: [{ paymentStatus: 'Paid' }, { status: 'Delivered' }]
+      }
+    },
+    { $unwind: '$items' },
+    {
+      $group: {
+        _id: '$items.productId',
+        unitsSold: { $sum: '$items.quantity' }
+      }
+    },
+    { $sort: { unitsSold: -1 } }
+  ])
+
+  const salesMap = new Map(salesAgg.map((row) => [String(row._id), Number(row.unitsSold || 0)]))
+  const allProducts = await Product.find({}).lean()
+
+  const toEntry = (prod, badge, unitsSold, source) => ({
+    ...prod,
+    id: String(prod._id),
+    showcaseBadge: badge,
+    unitsSold,
+    showcaseSource: source
+  })
+
+  const chosen = []
+  const usedIds = new Set()
+
+  // 1. Prioritize genuine Bestsellers backed by real completed orders
+  const realBestsellers = allProducts
+    .filter((p) => (salesMap.get(String(p._id)) || 0) > 0)
+    .sort((a, b) => (salesMap.get(String(b._id)) || 0) - (salesMap.get(String(a._id)) || 0))
+
+  for (const prod of realBestsellers) {
+    if (chosen.length >= limit) break
+    const id = String(prod._id)
+    chosen.push(toEntry(prod, 'Bestseller', salesMap.get(id), 'orders'))
+    usedIds.add(id)
+  }
+
+  // 2. Fill remaining exhibition slots honestly with admin-curated Featured 3D products
+  // Prefer distinct 3D archetypes (headphones, laptop, smartphone, smartwatch, speaker)
+  const desiredArchetypes = ['headphones', 'laptop', 'smartphone', 'smartwatch', 'speaker']
+  const featuredPool = allProducts.filter((p) => (p.isFeatured || p.featured) && !usedIds.has(String(p._id)))
+
+  for (const kind of desiredArchetypes) {
+    if (chosen.length >= limit) break
+    const match = featuredPool.find(
+      (p) => !usedIds.has(String(p._id)) && p.model3d?.modelUrl?.includes(kind)
+    )
+    if (match) {
+      chosen.push(toEntry(match, 'Featured', 0, 'admin_featured'))
+      usedIds.add(String(match._id))
+    }
+  }
+
+  for (const prod of featuredPool) {
+    if (chosen.length >= limit) break
+    const id = String(prod._id)
+    if (usedIds.has(id)) continue
+    chosen.push(toEntry(prod, 'Featured', 0, 'admin_featured'))
+    usedIds.add(id)
+  }
+
+  res.json({
+    items: chosen,
+    hasVerifiedBestsellers: realBestsellers.length > 0,
+    completedOrderCount: salesAgg.length
+  })
 })
 
 export const getProductsByCategory = asyncHandler(async (req, res) => {

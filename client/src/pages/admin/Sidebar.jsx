@@ -41,7 +41,7 @@ export default function Sidebar() {
     <aside className={styles.adminSidebar} aria-label="Admin navigation">
       <div className={styles.adminBrand}>
         <div className={styles.adminBrandTitle}>NOVORA 3D</div>
-        <div className={styles.adminBrandSubtitle}>Champagne Admin Console</div>
+        <div className={styles.adminBrandSubtitle}>Obsidian Gold Console</div>
       </div>
 
       <nav className={styles.adminNav}>
@@ -54,8 +54,8 @@ export default function Sidebar() {
               to={item.to}
               aria-current={active ? 'page' : undefined}
               style={{
-                color: active ? '#292622' : '#DED5C5',
-                background: active ? '#B79B76' : 'transparent',
+                color: active ? '#08090B' : '#A7A19A',
+                background: active ? '#C5A572' : 'transparent',
                 textDecoration: 'none',
                 display: 'flex',
                 alignItems: 'center',

@@ -1,4 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useProgress } from '@react-three/drei/core/Progress'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import BRAND from '../config/brand'
 import { useAuth } from '../context/AuthContext'
@@ -11,7 +12,8 @@ import ChampagneShowroomCanvas from './ChampagneShowroomCanvas'
 import styles from './NovoraShowroom.module.css'
 
 const EXPLORE_VIEWS = [
-  { id: 'overview', label: 'Atrium Overview', desc: 'Double-height flagship nave' },
+  { id: 'overview', label: 'Atrium Overview', desc: 'Double-height Obsidian Gold nave' },
+  { id: 'exhibition', label: 'Featured Exhibition', desc: 'Animated central showcase islands' },
   { id: 'side', label: 'Colonnade Side View', desc: 'Three-quarter architectural perspective' },
   { id: 'alcove', label: 'Arched Alcoves', desc: 'Electronics & Acoustic Gallery' },
   { id: 'table', label: 'Demonstration Table', desc: 'Laptops & Mobile Flagships' },
@@ -19,11 +21,94 @@ const EXPLORE_VIEWS = [
   { id: 'entrance', label: 'Showroom Entrance', desc: 'Monumental portal & 3D sculpture' }
 ]
 
+const INSPECT_ANGLES = [
+  { id: 'threeQuarter', label: '3/4' },
+  { id: 'side', label: 'Side' },
+  { id: 'lowHero', label: 'Low Hero' },
+  { id: 'macro', label: 'Macro' }
+]
+
 function mapCategoryToView(category = '') {
   const c = category.toLowerCase()
   if (c === 'electronics' || c === 'audio') return 'alcove'
   if (c === 'laptops' || c === 'mobiles') return 'table'
   return 'vitrines'
+}
+
+/**
+ * Dark Metallic Obsidian Gold Loading Experience (§3 0:00-0:02)
+ * Displays genuine Three.js asset progress with animated brushed-gold sheen and zero white flash.
+ */
+function NovoraLoadingOverlay({ productsLoaded, forceDemoBoot = false, instant = false }) {
+  const { progress, active } = useProgress()
+  const [dismissed, setDismissed] = useState(instant)
+  const [fading, setFading] = useState(false)
+  const [displayPct, setDisplayPct] = useState(14)
+
+  // Remove inline HTML #novora-boot seamlessly once React mounts
+  useEffect(() => {
+    const bootEl = document.getElementById('novora-boot')
+    if (bootEl) {
+      bootEl.style.opacity = '0'
+      setTimeout(() => bootEl.remove(), 220)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (instant) {
+      setDismissed(true)
+      return
+    }
+    const realPct = Math.round(Math.max(progress, productsLoaded ? 65 : 22))
+    setDisplayPct((prev) => Math.max(prev, Math.min(100, active ? Math.min(96, realPct) : 100)))
+  }, [progress, active, productsLoaded, instant])
+
+  useEffect(() => {
+    if (instant || dismissed) return
+    if (!active && productsLoaded) {
+      const holdMs = forceDemoBoot ? 2400 : 420
+      const t1 = setTimeout(() => {
+        setDisplayPct(100)
+        setFading(true)
+      }, holdMs)
+      const t2 = setTimeout(() => setDismissed(true), holdMs + 480)
+      return () => {
+        clearTimeout(t1)
+        clearTimeout(t2)
+      }
+    }
+    // Safety fallback so user is never trapped on slow networks
+    const guard = setTimeout(() => {
+      setDisplayPct(100)
+      setFading(true)
+      setTimeout(() => setDismissed(true), 450)
+    }, forceDemoBoot ? 3200 : 2800)
+    return () => clearTimeout(guard)
+  }, [active, productsLoaded, forceDemoBoot, instant, dismissed])
+
+  if (dismissed) return null
+
+  return (
+    <div
+      className={`${styles.loadingOverlay} ${fading ? styles.loadingOverlayFade : ''}`}
+      role="status"
+      aria-label="Loading NOVORA 3D Showroom"
+    >
+      <div className={styles.loadingCard}>
+        <div className={styles.loadingWordmark}>{BRAND.wordmark}</div>
+        <div className={styles.loadingDescriptor}>
+          {BRAND.descriptor} · {BRAND.edition}
+        </div>
+        <div className={styles.loadingTrack}>
+          <div className={styles.loadingFill} style={{ width: `${displayPct}%` }} />
+        </div>
+        <div className={styles.loadingMeta}>
+          <span>Preparing Architectural Showroom</span>
+          <span>{displayPct}%</span>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function NovoraShowroom() {
@@ -48,13 +133,16 @@ export default function NovoraShowroom() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Honor explicit URL view param (?view=...) or skip entrance if user already entered this session
   const requestedView = searchParams.get('view')
   const instantCamera = searchParams.get('snap') === '1'
-  const requestedPanel = searchParams.get('panel')
+  const forceDemoBoot = searchParams.get('boot') === '1'
+  const requestedAngle = searchParams.get('angle')
 
   const [cameraTarget, setCameraTarget] = useState(() => {
-    if (requestedView && ['entrance', 'overview', 'side', 'alcove', 'table', 'vitrines', 'inspect'].includes(requestedView)) {
+    if (
+      requestedView &&
+      ['entrance', 'overview', 'exhibition', 'side', 'alcove', 'table', 'vitrines', 'inspect'].includes(requestedView)
+    ) {
       return requestedView
     }
     try {
@@ -62,25 +150,32 @@ export default function NovoraShowroom() {
         return 'overview'
       }
     } catch {
-      // ignore storage restrictions
+      // ignore storage errors
     }
     return 'entrance'
   })
   const [targetVersion, setTargetVersion] = useState(0)
 
   const [quality, setQuality] = useState(() => (isMobile ? 'medium' : 'high'))
+  const [showcaseItems, setShowcaseItems] = useState([])
   const [inspectProduct, setInspectProduct] = useState(null)
   const [inspectVariant, setInspectVariant] = useState(null)
+  const [inspectAngle, setInspectAngle] = useState(() =>
+    requestedAngle && ['threeQuarter', 'side', 'lowHero', 'macro'].includes(requestedAngle)
+      ? requestedAngle
+      : 'threeQuarter'
+  )
+  const [inspectPanelReady, setInspectPanelReady] = useState(() => instantCamera && requestedView === 'inspect')
   const [hoveredProduct, setHoveredProduct] = useState(null)
   const [zoomOffset, setZoomOffset] = useState(0)
   const [resetInspectSignal, setResetInspectSignal] = useState(0)
   const [qty, setQty] = useState(1)
-  const [activeTab, setActiveTab] = useState(() => (requestedPanel === 'specs' ? 'specs' : 'overview'))
+  const [activeTab, setActiveTab] = useState('overview')
   const [reviews, setReviews] = useState([])
   const [imageZoomOpen, setImageZoomOpen] = useState(false)
 
-  // Minimal dropdowns & overlays
-  const [openMenu, setOpenMenu] = useState(null) // 'explore' | 'departments' | 'search' | 'mobileNav' | null
+  // Dropdowns, Search & Slide-over Bag
+  const [openMenu, setOpenMenu] = useState(null)
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
@@ -95,7 +190,23 @@ export default function NovoraShowroom() {
   const cartCount = cartItems.reduce((sum, item) => sum + Number(item.qty || 1), 0)
   const cartSubtotal = cartItems.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0)
 
-  // Default inspected product if opened directly via ?view=inspect
+  // Fetch real order-backed Bestseller / admin Featured showcase exhibition lineup
+  useEffect(() => {
+    let cancelled = false
+    api
+      .get('/products/featured-showcase', { params: { limit: 4 } })
+      .then((res) => {
+        if (!cancelled && Array.isArray(res.data?.items)) {
+          setShowcaseItems(res.data.items)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Preselect product when arriving directly at ?view=inspect
   useEffect(() => {
     if (cameraTarget === 'inspect' && !inspectProduct && products.length > 0) {
       const requestedProdId = searchParams.get('product')
@@ -107,11 +218,12 @@ export default function NovoraShowroom() {
       if (found) {
         setInspectProduct(found)
         setInspectVariant(found.model3d?.variants?.[0] || null)
+        if (instantCamera) setInspectPanelReady(true)
       }
     }
-  }, [cameraTarget, inspectProduct, products, searchParams])
+  }, [cameraTarget, inspectProduct, products, searchParams, instantCamera])
 
-  // Fetch real MongoDB reviews whenever an inspected product changes
+  // Fetch genuine MongoDB customer reviews for inspected product
   useEffect(() => {
     const pid = inspectProduct?._id || inspectProduct?.id
     if (!pid) {
@@ -132,7 +244,6 @@ export default function NovoraShowroom() {
     }
   }, [inspectProduct?._id, inspectProduct?.id])
 
-  // Close menus on Escape
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -145,7 +256,6 @@ export default function NovoraShowroom() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  // Live backend search for search-to-rack product navigation
   useEffect(() => {
     const trimmed = searchQuery.trim()
     if (trimmed.length < 2) {
@@ -169,7 +279,7 @@ export default function NovoraShowroom() {
             .slice(0, 8)
         )
       }
-    }, 180)
+    }, 150)
     return () => clearTimeout(t)
   }, [searchQuery, products])
 
@@ -183,13 +293,14 @@ export default function NovoraShowroom() {
     setOpenMenu(null)
     if (viewId !== 'inspect') {
       setInspectProduct(null)
+      setInspectPanelReady(false)
       setMobileSheetExpanded(false)
     }
     if (viewId !== 'entrance') {
       try {
         sessionStorage.setItem('novora_entered_showroom', '1')
       } catch {
-        // ignore storage errors
+        // ignore
       }
     }
     setCameraTarget(viewId)
@@ -203,8 +314,10 @@ export default function NovoraShowroom() {
   const handleSelectProduct = useCallback((product) => {
     if (!product) return
     setOpenMenu(null)
+    setInspectPanelReady(false)
     setInspectProduct(product)
     setInspectVariant(product.model3d?.variants?.[0] || null)
+    setInspectAngle('threeQuarter')
     setQty(1)
     setZoomOffset(0)
     setResetInspectSignal((s) => s + 1)
@@ -215,11 +328,16 @@ export default function NovoraShowroom() {
   }, [])
 
   const handleCloseInspect = useCallback(() => {
+    setInspectPanelReady(false)
     setInspectProduct(null)
     setMobileSheetExpanded(false)
     setImageZoomOpen(false)
     setCameraTarget('restore')
     setTargetVersion((v) => v + 1)
+  }, [])
+
+  const handleInspectSettled = useCallback((settled) => {
+    setInspectPanelReady(settled)
   }, [])
 
   const handleAddToCart = useCallback(async () => {
@@ -259,6 +377,7 @@ export default function NovoraShowroom() {
 
   const isInspecting = cameraTarget === 'inspect' && Boolean(inspectProduct)
   const isEntrance = cameraTarget === 'entrance'
+
   const activeSpecs = useMemo(() => {
     if (!inspectProduct) return []
     const rows = [
@@ -267,11 +386,11 @@ export default function NovoraShowroom() {
       ['Availability', inspectProduct.stock > 0 ? `${inspectProduct.stock} units in vault` : 'Currently unavailable']
     ]
     if (inspectProduct.model3d?.modelUrl) {
-      rows.push(['3D Asset', 'Interactive 360° Studio GLB (Illustrative Concept)'])
+      rows.push(['3D Presentation', 'Interactive 360° Studio GLB (Illustrative Concept)'])
     }
-    if (inspectProduct.specs && typeof inspectProduct.specs === 'object') {
-      Object.entries(inspectProduct.specs).forEach(([k, v]) => {
-        if (v) rows.push([k, String(v)])
+    if (Array.isArray(inspectProduct.specifications)) {
+      inspectProduct.specifications.forEach((s) => {
+        if (s?.label && s?.value) rows.push([s.label, s.value])
       })
     }
     return rows
@@ -282,14 +401,23 @@ export default function NovoraShowroom() {
 
   return (
     <div ref={showroomRef} className={styles.viewport}>
-      {/* Full-Bleed Architectural 3D Showroom Canvas */}
-      <div className={styles.canvasLayer}>
+      {/* Genuine Dark Metallic Asset Loading Screen (eliminates white flash at 0:00) */}
+      <NovoraLoadingOverlay
+        productsLoaded={!loading && products.length > 0}
+        forceDemoBoot={forceDemoBoot}
+        instant={instantCamera}
+      />
+
+      {/* Full-Bleed Obsidian Gold 3D Showroom Canvas */}
+      <div className={`${styles.canvasLayer} ${cartDrawerOpen ? styles.canvasDimmed : ''}`}>
         <ChampagneShowroomCanvas
           products={products}
+          showcaseItems={showcaseItems}
           cameraTarget={cameraTarget}
           targetVersion={targetVersion}
           inspectProduct={inspectProduct}
           inspectVariant={inspectVariant}
+          inspectAngle={inspectAngle}
           zoomOffset={zoomOffset}
           resetInspectSignal={resetInspectSignal}
           quality={quality}
@@ -298,10 +426,11 @@ export default function NovoraShowroom() {
           onSelectProduct={handleSelectProduct}
           onHoverProduct={setHoveredProduct}
           onWaypointClick={goToView}
+          onInspectSettled={handleInspectSettled}
         />
       </div>
 
-      {/* === MINIMAL ARCHITECTURAL TOP NAVIGATION RAIL === */}
+      {/* === MINIMAL DARK ARCHITECTURAL TOP NAVIGATION RAIL === */}
       <header className={styles.topRail} aria-label="NOVORA Flagship Navigation">
         <div className={styles.railLeft}>
           <button
@@ -366,6 +495,7 @@ export default function NovoraShowroom() {
             className={styles.cartBtn}
             onClick={() => {
               setOpenMenu(null)
+              setToast('')
               setCartDrawerOpen(true)
             }}
             aria-label={`Shopping bag with ${cartCount} items`}
@@ -390,7 +520,7 @@ export default function NovoraShowroom() {
       {openMenu === 'explore' && (
         <div className={styles.dropdownPanel} role="menu" aria-label="Explore showroom viewpoints">
           <div className={styles.dropdownHeader}>
-            <span>Architectural Perspectives</span>
+            <span>Cinematic Perspectives</span>
             <button type="button" className={styles.linkQuiet} onClick={() => goToView('overview')}>
               Reset Camera
             </button>
@@ -411,7 +541,7 @@ export default function NovoraShowroom() {
         </div>
       )}
 
-      {/* === REAL DATABASE DEPARTMENTS DROPDOWN === */}
+      {/* === LIVE DATABASE DEPARTMENTS DROPDOWN === */}
       {openMenu === 'departments' && (
         <div className={styles.dropdownPanel} role="menu" aria-label="Showroom departments">
           <div className={styles.dropdownHeader}>
@@ -423,11 +553,7 @@ export default function NovoraShowroom() {
           <div className={styles.deptGrid}>
             {categoryCounts.map((cat) => (
               <div key={cat.name} className={styles.deptRow}>
-                <button
-                  type="button"
-                  className={styles.deptJump}
-                  onClick={() => goToView(cat.viewId)}
-                >
+                <button type="button" className={styles.deptJump} onClick={() => goToView(cat.viewId)}>
                   <strong>{cat.name}</strong>
                   <span>{cat.count} items · Visit Wing</span>
                 </button>
@@ -444,7 +570,7 @@ export default function NovoraShowroom() {
         </div>
       )}
 
-      {/* === SEARCH-TO-RACK OVERLAY === */}
+      {/* === SEARCH-TO-INSPECT OVERLAY === */}
       {openMenu === 'search' && (
         <div className={styles.searchPanel} role="dialog" aria-label="Search NOVORA showroom">
           <div className={styles.searchBarRow}>
@@ -539,7 +665,7 @@ export default function NovoraShowroom() {
         </div>
       )}
 
-      {/* === ENTRANCE MINIMAL CTA (UNOBSTRUCTED PORTAL & 3D SCULPTURE) === */}
+      {/* === ENTRANCE MINIMAL CTA === */}
       {isEntrance && (
         <div className={styles.entranceFooter}>
           <div className={styles.entranceActions}>
@@ -556,12 +682,12 @@ export default function NovoraShowroom() {
             </button>
           </div>
           <p className={styles.entranceSubtleCaption}>
-            {BRAND.tagline} · Drag or right-click wordmark to inspect sculpture
+            {BRAND.tagline} · Drag or right-click wordmark to rotate sculpture
           </p>
         </div>
       )}
 
-      {/* === SUBTLE SHOWROOM EXPLORATION FOOTER (NO NUMBERS, NO CONCEPT SWITCHER) === */}
+      {/* === SHOWROOM EXPLORATION FOOTER BAR === */}
       {!isEntrance && !isInspecting && (
         <>
           {hoveredProduct && (
@@ -576,6 +702,7 @@ export default function NovoraShowroom() {
             <div className={styles.perspectiveStrip} role="toolbar" aria-label="Showroom perspectives">
               {[
                 { id: 'overview', label: 'Overview' },
+                { id: 'exhibition', label: 'Exhibition' },
                 { id: 'side', label: 'Side View' },
                 { id: 'alcove', label: 'Alcoves' },
                 { id: 'table', label: 'Demo Table' },
@@ -606,11 +733,7 @@ export default function NovoraShowroom() {
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                className={styles.resetViewBtn}
-                onClick={() => goToView('entrance')}
-              >
+              <button type="button" className={styles.resetViewBtn} onClick={() => goToView('entrance')}>
                 Entrance
               </button>
             </div>
@@ -618,16 +741,30 @@ export default function NovoraShowroom() {
         </>
       )}
 
-      {/* === PRODUCT INSPECTION MODE: VIEWER CONTROLS + REFINED INFORMATION INTERFACE === */}
+      {/* === PRODUCT INSPECTION MODE: MULTI-ANGLE CONTROLS + SYNCHRONIZED DARK PANEL === */}
       {isInspecting && inspectProduct && (
         <>
-          {/* Subtle studio viewer controls anchored beside the inspection plinth */}
           <div className={styles.viewerControls}>
             <div className={styles.viewerBtnRow}>
+              <div className={styles.angleGroup} role="group" aria-label="Camera angles">
+                {INSPECT_ANGLES.map((ang) => (
+                  <button
+                    key={ang.id}
+                    type="button"
+                    className={`${styles.viewerToolBtn} ${inspectAngle === ang.id ? styles.viewerToolBtnActive : ''}`}
+                    onClick={() => {
+                      setInspectAngle(ang.id)
+                      setZoomOffset(0)
+                    }}
+                  >
+                    {ang.label}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 className={styles.viewerToolBtn}
-                onClick={() => setZoomOffset((z) => Math.max(-1.45, z - 0.45))}
+                onClick={() => setZoomOffset((z) => Math.max(-1.35, z - 0.42))}
                 aria-label="Zoom in"
               >
                 Zoom +
@@ -635,7 +772,7 @@ export default function NovoraShowroom() {
               <button
                 type="button"
                 className={styles.viewerToolBtn}
-                onClick={() => setZoomOffset((z) => Math.min(1.35, z + 0.45))}
+                onClick={() => setZoomOffset((z) => Math.min(1.35, z + 0.42))}
                 aria-label="Zoom out"
               >
                 Zoom −
@@ -644,6 +781,7 @@ export default function NovoraShowroom() {
                 type="button"
                 className={styles.viewerToolBtn}
                 onClick={() => {
+                  setInspectAngle('threeQuarter')
                   setZoomOffset(0)
                   setResetInspectSignal((s) => s + 1)
                 }}
@@ -660,14 +798,14 @@ export default function NovoraShowroom() {
             </div>
             <span className={styles.viewerHint}>
               {inspectProduct.model3d?.modelUrl
-                ? 'Drag or right-click to rotate 360° · Illustrative 3D Concept'
+                ? 'Drag or right-click to rotate 360° · Optical Depth of Field Active · Illustrative 3D Concept'
                 : 'Original Studio Gallery Presentation'}
             </span>
           </div>
 
-          {/* Architectural Product Information Panel (Desktop Right / Mobile Collapsible Bottom Sheet) */}
+          {/* Synchronized Dark Obsidian Product Information Interface (reveals AFTER camera settles!) */}
           <aside
-            className={`${styles.inspectPanel} ${mobileSheetExpanded ? styles.inspectPanelExpanded : ''}`}
+            className={`${styles.inspectPanel} ${inspectPanelReady ? styles.inspectPanelVisible : styles.inspectPanelHidden} ${mobileSheetExpanded ? styles.inspectPanelExpanded : ''}`}
             aria-label="Product details"
           >
             {isMobile && (
@@ -710,11 +848,7 @@ export default function NovoraShowroom() {
               </div>
 
               <div className={styles.metaBadges}>
-                <span
-                  className={
-                    inspectProduct.stock > 0 ? styles.stockBadgeIn : styles.stockBadgeOut
-                  }
-                >
+                <span className={inspectProduct.stock > 0 ? styles.stockBadgeIn : styles.stockBadgeOut}>
                   {inspectProduct.stock > 0
                     ? `In Stock (${inspectProduct.stock} available)`
                     : 'Out of Stock'}
@@ -727,7 +861,6 @@ export default function NovoraShowroom() {
                 )}
               </div>
 
-              {/* Material Finish Swatches (3D-enabled products) */}
               {inspectProduct.model3d?.variants?.length > 0 && (
                 <div className={styles.variantBlock}>
                   <div className={styles.microLabel}>
@@ -753,7 +886,6 @@ export default function NovoraShowroom() {
                 </div>
               )}
 
-              {/* Studio Photography Thumbnail + Zoom for Non-3D & 3D Products */}
               {productImageSrc && (
                 <button
                   type="button"
@@ -764,12 +896,11 @@ export default function NovoraShowroom() {
                   <img src={productImageSrc} alt={inspectProduct.title} className={styles.studioPhotoImg} />
                   <div className={styles.studioPhotoMeta}>
                     <strong>Studio Product Plate</strong>
-                    <span>Click to open high-resolution view</span>
+                    <span>Click to inspect high-resolution view</span>
                   </div>
                 </button>
               )}
 
-              {/* Tabs: Overview / Specifications / Reviews */}
               <div className={styles.tabsRow} role="tablist">
                 {[
                   { id: 'overview', label: 'Overview' },
@@ -825,7 +956,6 @@ export default function NovoraShowroom() {
               )}
             </div>
 
-            {/* Sticky Purchase Actions Footer */}
             <div className={styles.inspectActions}>
               <div className={styles.qtyRow}>
                 <span className={styles.microLabel}>Quantity</span>
@@ -855,7 +985,7 @@ export default function NovoraShowroom() {
                   disabled={inspectProduct.stock <= 0}
                   onClick={handleAddToCart}
                 >
-                  Add to Cart
+                  Add to Bag
                 </button>
                 <button
                   type="button"
@@ -867,10 +997,7 @@ export default function NovoraShowroom() {
                 </button>
               </div>
 
-              <Link
-                to={`/product/${inspectProduct._id || inspectProduct.id}`}
-                className={styles.fullPageLink}
-              >
+              <Link to={`/product/${inspectProduct._id || inspectProduct.id}`} className={styles.fullPageLink}>
                 Open Full Product Page & Specifications →
               </Link>
             </div>
@@ -893,7 +1020,7 @@ export default function NovoraShowroom() {
         </div>
       )}
 
-      {/* === CHAMPAGNE SLIDE-OVER SHOPPING BAG DRAWER === */}
+      {/* === OBSIDIAN GOLD SLIDE-OVER SHOPPING BAG (DIMS & BLURS BACKDROP, PRESERVES STATE) === */}
       {cartDrawerOpen && (
         <div className={styles.drawerBackdrop} onClick={() => setCartDrawerOpen(false)}>
           <aside className={styles.cartDrawer} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Shopping bag">

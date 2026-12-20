@@ -1,34 +1,39 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import { inferModelArchetype } from './DisplayFixtures'
 
 /**
- * Varied Architectural Camera Presets — NOVORA 3D Champagne Edition
- * Provides distinct architectural perspectives (NOT identical straight-on shots):
- * - entrance: Monumental portal + NOVORA brushed champagne sculpture
- * - overview: Elevated architectural nave view showing skylights, apse, island, alcoves & table
- * - side: Dynamic three-quarter diagonal showroom composition across colonnade & fixtures
- * - alcove: Close-up three-quarter view of Recessed Arched Limestone Wall Alcoves
- * - table: Close-up three-quarter view of Curved Limestone Demonstration Table
- * - vitrines: Close-up of Bronze-Framed Glass Display Vitrines
- * - inspect: Studio plinth framing (product left-centered on desktop, top-centered on mobile)
+ * Fast, Interruptible Cinematic Camera Director — NOVORA 3D Obsidian Gold Edition
+ * Target timings (§6):
+ * - Entrance -> Showroom: 900ms (three-quarter exhibition reveal)
+ * - Department / Rack focus: 680ms
+ * - Product Selection zoom: 720ms (notifies HUD when settled so panel reveals cleanly AFTER camera locks)
+ * - Inspection Angle change: 420ms (calibrated to product bounding dimensions)
+ * - Return to Showroom: 700ms (exact previous showroom position restore)
  */
 export const CAMERA_PRESETS = {
   entrance: {
-    desktop: { pos: [0, 3.25, 20.6], lookAt: [0, 3.3, 4.0], fov: 45 },
-    mobile: { pos: [0, 3.18, 21.8], lookAt: [0, 3.2, 4.0], fov: 52 }
+    desktop: { pos: [0, 3.22, 20.4], lookAt: [0, 3.28, 4.0], fov: 45 },
+    mobile: { pos: [0, 3.16, 21.8], lookAt: [0, 3.20, 4.0], fov: 52 }
   },
+  // Attractive three-quarter architectural overview showcasing skylights, animated island & wings
   overview: {
-    desktop: { pos: [0, 3.15, 9.8], lookAt: [0, 2.55, -4.5], fov: 50 },
-    mobile: { pos: [0, 2.95, 10.9], lookAt: [0, 2.25, -3.5], fov: 58 }
+    desktop: { pos: [-2.4, 3.25, 9.6], lookAt: [0.3, 2.25, -3.6], fov: 49 },
+    mobile: { pos: [-1.1, 3.05, 10.9], lookAt: [0, 2.15, -3.2], fov: 58 }
+  },
+  // Dedicated close-up exhibition perspective for the animated central bestseller island
+  exhibition: {
+    desktop: { pos: [3.2, 2.48, 6.25], lookAt: [0, 1.55, 0.85], fov: 46 },
+    mobile: { pos: [2.2, 2.55, 7.6], lookAt: [0, 1.55, 0.85], fov: 56 }
   },
   side: {
     desktop: { pos: [-6.5, 2.75, 6.2], lookAt: [2.2, 1.65, -2.4], fov: 46 },
     mobile: { pos: [-5.8, 2.6, 6.6], lookAt: [1.6, 1.6, -2.2], fov: 54 }
   },
   alcove: {
-    desktop: { pos: [-1.75, 2.38, 2.55], lookAt: [-7.55, 2.32, -2.15], fov: 46 },
-    mobile: { pos: [-1.3, 2.25, 3.0], lookAt: [-7.55, 2.25, -2.15], fov: 54 }
+    desktop: { pos: [-2.85, 2.38, 1.35], lookAt: [-7.55, 2.32, -2.15], fov: 48 },
+    mobile: { pos: [-2.2, 2.28, 2.0], lookAt: [-7.55, 2.25, -2.15], fov: 56 }
   },
   table: {
     desktop: { pos: [3.15, 2.22, 2.95], lookAt: [5.85, 1.38, -1.5], fov: 44 },
@@ -45,21 +50,57 @@ export const CAMERA_PRESETS = {
 }
 
 /**
- * Solid AABB Collision Boundaries inside the Flagship Showroom
- * Prevents walking/drifting through walls, columns, center island, alcoves, demo table, or vitrines.
+ * Calibrated multi-angle inspection compositions (§7) adjusted automatically by product scale:
+ * - threeQuarter: balanced 3/4 editorial showcase
+ * - side: crisp profile silhouette inspection
+ * - lowHero: dramatic low-angle architectural hero perspective
+ * - macro: close-up material & bevel detail framing
  */
+function getInspectionAnglePreset(angle = 'threeQuarter', modelUrl = '', mobile = false) {
+  const kind = inferModelArchetype(modelUrl)
+  // Scale distance tightly to smaller devices (watch/phone) vs larger devices (laptop/headphones)
+  const distScale =
+    kind === 'smartwatch' ? 0.84 : kind === 'smartphone' ? 0.88 : kind === 'laptop' ? 1.08 : 1.0
+  const xShift = mobile ? 0 : 0.78
+  const lookY = mobile ? 1.18 : 1.70
+
+  if (angle === 'side') {
+    return {
+      pos: [xShift + 2.35 * distScale, mobile ? 1.95 : 1.88, 1.4 + 1.55 * distScale],
+      lookAt: [xShift * 0.65, lookY, 1.4],
+      fov: mobile ? 46 : 38
+    }
+  }
+  if (angle === 'lowHero') {
+    return {
+      pos: [xShift - 0.55 * distScale, mobile ? 1.55 : 1.42, 1.4 + 2.65 * distScale],
+      lookAt: [xShift * 0.85, lookY + 0.16, 1.4],
+      fov: mobile ? 48 : 40
+    }
+  }
+  if (angle === 'macro') {
+    return {
+      pos: [xShift * 0.55 + 0.42, mobile ? 2.02 : 1.92, 1.4 + 1.95 * distScale],
+      lookAt: [xShift * 0.55, lookY + 0.08, 1.4],
+      fov: mobile ? 42 : 34
+    }
+  }
+  // Default: Three-quarter studio composition
+  return {
+    pos: [xShift, mobile ? 2.12 : 2.02, 1.4 + (mobile ? 4.15 : 3.02) * distScale],
+    lookAt: [xShift, lookY, 1.4],
+    fov: mobile ? 48 : 40
+  }
+}
+
 const SOLID_OBSTACLES = [
-  // Centerpiece island + flanking pedestals
-  { minX: -3.5, maxX: 3.5, minZ: -0.3, maxZ: 3.3 },
-  // Left recessed alcove wall bay
+  { minX: -3.7, maxX: 3.7, minZ: -1.8, maxZ: 3.3 },
   { minX: -11.0, maxX: -4.2, minZ: -5.4, maxZ: 1.2 },
-  // Right curved demonstration table
   { minX: 2.9, maxX: 9.8, minZ: -4.6, maxZ: 1.4 },
-  // Rear glass vitrines
   { minX: -5.2, maxX: 5.2, minZ: -11.4, maxZ: -7.4 }
 ]
 
-const ROOM_BOUNDS = { minX: -8.6, maxX: 8.6, minZ: -8.2, maxZ: 19.8, minY: 1.45, maxY: 6.4 }
+const ROOM_BOUNDS = { minX: -8.6, maxX: 8.6, minZ: -8.2, maxZ: 20.2, minY: 1.40, maxY: 6.4 }
 
 function resolveCollision(pos, prevPos) {
   pos.x = THREE.MathUtils.clamp(pos.x, ROOM_BOUNDS.minX, ROOM_BOUNDS.maxX)
@@ -68,7 +109,6 @@ function resolveCollision(pos, prevPos) {
 
   for (const box of SOLID_OBSTACLES) {
     if (pos.x > box.minX && pos.x < box.maxX && pos.z > box.minZ && pos.z < box.maxZ) {
-      // Revert only the colliding axis so player slides smoothly along fixture edge
       const prevInsideX = prevPos.x > box.minX && prevPos.x < box.maxX
       const prevInsideZ = prevPos.z > box.minZ && prevPos.z < box.maxZ
       if (!prevInsideX) pos.x = prevPos.x
@@ -82,45 +122,48 @@ function resolveCollision(pos, prevPos) {
   return pos
 }
 
+function easeOutQuart(t) {
+  return 1 - Math.pow(1 - t, 4)
+}
+
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
 
-/**
- * ShowroomCameraController
- * - Smooth ease-in-out cubic cinematic flights between entrance, overview, side, racks & inspection
- * - Free-roam WASD / Arrow movement + gentle drag-look with collision detection
- * - Exact previous showroom camera restore when closing Product Inspection
- */
 export default function ShowroomCameraController({
   cameraTarget,
   targetVersion,
+  inspectAngle = 'threeQuarter',
+  inspectModelUrl = '',
   mobile = false,
   instant = false,
   zoomOffset = 0,
-  freeLookRef
+  freeLookRef,
+  reducedMotion = false,
+  onInspectSettled
 }) {
   const { camera } = useThree()
   const keysRef = useRef(new Set())
   const savedBeforeInspectRef = useRef(null)
   const prevTargetNameRef = useRef(cameraTarget)
+  const settledNotifiedRef = useRef(false)
 
   const animRef = useRef({
     active: false,
     progress: 1,
-    duration: 1.25,
-    startPos: new THREE.Vector3(0, 3.0, 18.0),
-    endPos: new THREE.Vector3(0, 3.0, 18.0),
-    startLook: new THREE.Vector3(0, 3.4, 5.0),
-    endLook: new THREE.Vector3(0, 3.4, 5.0),
-    startFov: 42,
-    endFov: 42
+    duration: 0.72,
+    useQuart: false,
+    startPos: new THREE.Vector3(0, 3.22, 20.4),
+    endPos: new THREE.Vector3(0, 3.22, 20.4),
+    startLook: new THREE.Vector3(0, 3.28, 4.0),
+    endLook: new THREE.Vector3(0, 3.28, 4.0),
+    startFov: 45,
+    endFov: 45
   })
 
-  const currentLookRef = useRef(new THREE.Vector3(0, 3.4, 5.0))
+  const currentLookRef = useRef(new THREE.Vector3(0, 3.28, 4.0))
   const yawPitchRef = useRef({ yaw: 0, pitch: 0 })
 
-  // Listen for keyboard WASD / Arrow free-roam (disabled when typing in search/inputs)
   useEffect(() => {
     const onDown = (e) => {
       const tag = document.activeElement?.tagName
@@ -139,10 +182,10 @@ export default function ShowroomCameraController({
     }
   }, [])
 
-  // Trigger smooth eased transition whenever cameraTarget or targetVersion changes
   useEffect(() => {
     const prevName = prevTargetNameRef.current
     const enteringInspect = cameraTarget === 'inspect' && prevName !== 'inspect'
+    const angleAdjustInInspect = cameraTarget === 'inspect' && prevName === 'inspect'
     const leavingInspect = cameraTarget === 'restore' && savedBeforeInspectRef.current
 
     if (enteringInspect) {
@@ -151,22 +194,37 @@ export default function ShowroomCameraController({
         lookAt: currentLookRef.current.clone(),
         fov: camera.fov
       }
+      settledNotifiedRef.current = false
+      onInspectSettled?.(false)
     }
 
     let endPos
     let endLook
     let endFov
+    let duration = 0.68
+    let useQuart = true
 
     if (leavingInspect) {
       endPos = savedBeforeInspectRef.current.pos.clone()
       endLook = savedBeforeInspectRef.current.lookAt.clone()
       endFov = savedBeforeInspectRef.current.fov
+      duration = 0.70
+      useQuart = false
+    } else if (cameraTarget === 'inspect') {
+      const preset = getInspectionAnglePreset(inspectAngle, inspectModelUrl, mobile)
+      endPos = new THREE.Vector3(...preset.pos)
+      endLook = new THREE.Vector3(...preset.lookAt)
+      endFov = preset.fov
+      duration = angleAdjustInInspect ? 0.42 : 0.72
+      useQuart = true
     } else {
       const presetGroup = CAMERA_PRESETS[cameraTarget] || CAMERA_PRESETS.overview
       const preset = mobile ? presetGroup.mobile : presetGroup.desktop
       endPos = new THREE.Vector3(...preset.pos)
       endLook = new THREE.Vector3(...preset.lookAt)
       endFov = preset.fov
+      duration = cameraTarget === 'overview' && prevName === 'entrance' ? 0.92 : 0.68
+      useQuart = cameraTarget !== 'overview'
     }
 
     prevTargetNameRef.current = cameraTarget
@@ -178,13 +236,18 @@ export default function ShowroomCameraController({
       camera.updateProjectionMatrix()
       camera.lookAt(endLook)
       animRef.current.active = false
+      if (cameraTarget === 'inspect') {
+        settledNotifiedRef.current = true
+        onInspectSettled?.(true)
+      }
       return
     }
 
     animRef.current = {
       active: true,
       progress: 0,
-      duration: cameraTarget === 'overview' && prevName === 'entrance' ? 1.55 : 1.15,
+      duration,
+      useQuart,
       startPos: camera.position.clone(),
       endPos,
       startLook: currentLookRef.current.clone(),
@@ -192,15 +255,15 @@ export default function ShowroomCameraController({
       startFov: camera.fov,
       endFov
     }
-  }, [cameraTarget, targetVersion, mobile, instant, camera])
+  }, [cameraTarget, targetVersion, inspectAngle, inspectModelUrl, mobile, instant, camera, onInspectSettled])
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05)
     const anim = animRef.current
 
     if (anim.active) {
       anim.progress = Math.min(1, anim.progress + dt / anim.duration)
-      const eased = easeInOutCubic(anim.progress)
+      const eased = anim.useQuart ? easeOutQuart(anim.progress) : easeInOutCubic(anim.progress)
       camera.position.lerpVectors(anim.startPos, anim.endPos, eased)
       currentLookRef.current.lerpVectors(anim.startLook, anim.endLook, eased)
       const nextFov = THREE.MathUtils.lerp(anim.startFov, anim.endFov, eased)
@@ -209,9 +272,15 @@ export default function ShowroomCameraController({
         camera.updateProjectionMatrix()
       }
       camera.lookAt(currentLookRef.current)
+
+      // Trigger synchronized Product Information Panel reveal ONLY once camera locks onto composition (§3 0:33-0:48)
+      if (cameraTarget === 'inspect' && !settledNotifiedRef.current && anim.progress >= 0.92) {
+        settledNotifiedRef.current = true
+        onInspectSettled?.(true)
+      }
+
       if (anim.progress >= 1) {
         anim.active = false
-        // Initialize yaw/pitch from settled direction for seamless free-roam
         const dir = currentLookRef.current.clone().sub(camera.position).normalize()
         yawPitchRef.current.yaw = Math.atan2(-dir.x, -dir.z)
         yawPitchRef.current.pitch = Math.asin(THREE.MathUtils.clamp(dir.y, -0.5, 0.5))
@@ -219,61 +288,72 @@ export default function ShowroomCameraController({
       return
     }
 
-    // Zoom offset inside Inspection mode
-    if (cameraTarget === 'inspect') {
-      const preset = mobile ? CAMERA_PRESETS.inspect.mobile : CAMERA_PRESETS.inspect.desktop
-      const desiredZ = THREE.MathUtils.clamp(preset.pos[2] + zoomOffset, 2.75, 6.2)
-      camera.position.z = THREE.MathUtils.lerp(camera.position.z, desiredZ, 1 - Math.exp(-dt * 8))
+    // Subtle living architectural camera motion at Entrance (§3 0:02-0:13)
+    if (cameraTarget === 'entrance' && !reducedMotion && !instant) {
+      const t = state.clock.elapsedTime
+      const preset = mobile ? CAMERA_PRESETS.entrance.mobile : CAMERA_PRESETS.entrance.desktop
+      camera.position.x = THREE.MathUtils.lerp(camera.position.x, preset.pos[0] + Math.sin(t * 0.42) * 0.36, dt * 2.5)
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, preset.pos[1] + Math.cos(t * 0.35) * 0.08, dt * 2.5)
       camera.lookAt(currentLookRef.current)
       return
     }
 
-    // Gentle free-roam inside showroom (never while on entrance or inspect)
-    if (cameraTarget !== 'entrance') {
-      const lookDelta = freeLookRef?.current
-      let moved = false
+    // Smooth zoom adjustment inside Inspection mode
+    if (cameraTarget === 'inspect') {
+      const preset = getInspectionAnglePreset(inspectAngle, inspectModelUrl, mobile)
+      const baseDir = new THREE.Vector3(...preset.pos).sub(new THREE.Vector3(...preset.lookAt)).normalize()
+      const baseDist = new THREE.Vector3(...preset.pos).distanceTo(new THREE.Vector3(...preset.lookAt))
+      const desiredDist = THREE.MathUtils.clamp(baseDist + zoomOffset, 1.45, 5.8)
+      const desiredPos = new THREE.Vector3(...preset.lookAt).addScaledVector(baseDir, desiredDist)
+      camera.position.lerp(desiredPos, 1 - Math.exp(-dt * 9))
+      camera.lookAt(currentLookRef.current)
+      return
+    }
 
-      if (lookDelta && (Math.abs(lookDelta.dx) > 0.0001 || Math.abs(lookDelta.dy) > 0.0001)) {
-        yawPitchRef.current.yaw -= lookDelta.dx * 0.0038
-        yawPitchRef.current.pitch = THREE.MathUtils.clamp(
-          yawPitchRef.current.pitch - lookDelta.dy * 0.0028,
-          -0.38,
-          0.32
-        )
-        lookDelta.dx = 0
-        lookDelta.dy = 0
-        moved = true
-      }
+    // Smooth WASD / Arrow + drag-look free-roam with collision boundaries
+    const lookDelta = freeLookRef?.current
+    let moved = false
 
-      const keys = keysRef.current
-      if (keys.size > 0) {
-        const speed = 4.6 * dt
-        const forward = new THREE.Vector3(
-          -Math.sin(yawPitchRef.current.yaw),
-          0,
-          -Math.cos(yawPitchRef.current.yaw)
-        ).normalize()
-        const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize()
-        const prevPos = camera.position.clone()
+    if (lookDelta && (Math.abs(lookDelta.dx) > 0.0001 || Math.abs(lookDelta.dy) > 0.0001)) {
+      yawPitchRef.current.yaw -= lookDelta.dx * 0.0042
+      yawPitchRef.current.pitch = THREE.MathUtils.clamp(
+        yawPitchRef.current.pitch - lookDelta.dy * 0.0030,
+        -0.38,
+        0.32
+      )
+      lookDelta.dx = 0
+      lookDelta.dy = 0
+      moved = true
+    }
 
-        if (keys.has('w') || keys.has('arrowup')) camera.position.addScaledVector(forward, speed)
-        if (keys.has('s') || keys.has('arrowdown')) camera.position.addScaledVector(forward, -speed)
-        if (keys.has('d') || keys.has('arrowright')) camera.position.addScaledVector(right, speed)
-        if (keys.has('a') || keys.has('arrowleft')) camera.position.addScaledVector(right, -speed)
+    const keys = keysRef.current
+    if (keys.size > 0) {
+      const speed = 5.4 * dt
+      const forward = new THREE.Vector3(
+        -Math.sin(yawPitchRef.current.yaw),
+        0,
+        -Math.cos(yawPitchRef.current.yaw)
+      ).normalize()
+      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize()
+      const prevPos = camera.position.clone()
 
-        resolveCollision(camera.position, prevPos)
-        moved = true
-      }
+      if (keys.has('w') || keys.has('arrowup')) camera.position.addScaledVector(forward, speed)
+      if (keys.has('s') || keys.has('arrowdown')) camera.position.addScaledVector(forward, -speed)
+      if (keys.has('d') || keys.has('arrowright')) camera.position.addScaledVector(right, speed)
+      if (keys.has('a') || keys.has('arrowleft')) camera.position.addScaledVector(right, -speed)
 
-      if (moved) {
-        const dir = new THREE.Vector3(
-          -Math.sin(yawPitchRef.current.yaw) * Math.cos(yawPitchRef.current.pitch),
-          Math.sin(yawPitchRef.current.pitch),
-          -Math.cos(yawPitchRef.current.yaw) * Math.cos(yawPitchRef.current.pitch)
-        )
-        currentLookRef.current.copy(camera.position).addScaledVector(dir, 5)
-        camera.lookAt(currentLookRef.current)
-      }
+      resolveCollision(camera.position, prevPos)
+      moved = true
+    }
+
+    if (moved) {
+      const dir = new THREE.Vector3(
+        -Math.sin(yawPitchRef.current.yaw) * Math.cos(yawPitchRef.current.pitch),
+        Math.sin(yawPitchRef.current.pitch),
+        -Math.cos(yawPitchRef.current.yaw) * Math.cos(yawPitchRef.current.pitch)
+      )
+      currentLookRef.current.copy(camera.position).addScaledVector(dir, 5)
+      camera.lookAt(currentLookRef.current)
     }
   })
 

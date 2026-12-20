@@ -1,62 +1,42 @@
-# DESIGN.md — NOVORA 3D (Champagne Edition)
+# DESIGN.md — NOVORA 3D (Obsidian Gold Edition)
 
-**Brand:** `NOVORA 3D` (`NOVORA` / `SPATIAL COMMERCE`)  
-**Design Edition:** `Champagne Edition`  
-**Tagline:** *A New Dimension of Shopping.*  
-**Single Config Source:** `client/src/config/brand.js` · **Tokens:** `client/src/styles/tokens.css`
+> Single permanent visual identity governing the 3D architectural showroom, classic shopping mode, product inspection interface, shopping bag, checkout, and admin console.
 
----
+## 1. Brand Identity
+- **Brand:** `NOVORA 3D`
+- **3D Architectural Wordmark:** `NOVORA` + secondary descriptor `SPATIAL COMMERCE`
+- **Edition:** `Obsidian Gold`
+- **Tagline:** `A New Dimension of Shopping.`
+- **Philosophy:** Dark luxury architectural flagship retail, cinematic studio lighting, responsive camera choreography, real camera-based depth of field, and intelligent product motion. Zero theme switchers, zero neon gaming aesthetics, zero Amazon clone patterns.
 
-## 1. Philosophy & Architectural Identity
-
-NOVORA 3D — Champagne Edition is a timeless, sunlit architectural virtual flagship retail store powered by React Three Fiber and a full-stack MERN backend. It rejects generic marketplace grids, Amazon-style yellow/navy chrome, dark neon gaming clichés, and repetitive black rectangular racks.
-
-Every visual surface — the double-height limestone atrium, the sculpted brushed-champagne `NOVORA` wordmark, recessed arched wall alcoves, curved limestone demonstration tables, bronze-framed glass display vitrines, studio inspection plinth, HUD navigation, Cart, Checkout, and Admin Console — belongs to **one permanent color family and architectural language**.
-
----
-
-## 2. Locked Permanent Color System
-
-| Role | Name | Hex | Proportion / Usage |
+## 2. Locked Permanent Color System (75 / 15 / 10 Proportion)
+| Role | Token | Hex | Proportion |
 |---|---|---|---|
-| **Main Background** | Warm Ivory | `#F4F0E8` | **70% (with Limestone)** — primary page canvas, sunlit plaster walls, HUD cards |
-| **Architectural Surfaces** | Limestone | `#DED5C5` | Honed slab floors, structural columns, arched surrounds, inspection plinth |
-| **Secondary Surfaces** | Soft Sand | `#E8DFD1` | Inset alcoves, secondary cards, pill fills, studio backdrop shelves |
-| **Subtle Borders** | Sandstone Hairline | `#D0C2AF` | Crisp 1px architectural UI dividers, frame reveals, table rules |
-| **Primary Brand Material** | Champagne | `#B79B76` | Sculpted 3D `NOVORA` wordmark, arch trim, shelf rails, floor inlays |
-| **Dark Accents** | Brushed Bronze | `#806448` | **10% (with Charcoal)** — primary CTA buttons (`#806448` on `#F4F0E8` > 5.1:1 WCAG AA), vitrine mullions, active states |
-| **Typography** | Warm Charcoal | `#292622` | All headings, body copy, prices (`tabular-nums`), dark product accents |
+| Main Background | `--novora-bg` | `#08090B` | ~45% |
+| Architectural Surfaces | `--novora-surface` | `#141518` | ~30% |
+| Stone & Secondary Surfaces | `--novora-stone` | `#292724` | ~15% |
+| Champagne Gold Accent | `--novora-gold` | `#C5A572` | ~7% |
+| Brushed Bronze Accent | `--novora-bronze` | `#806747` | ~3% |
+| Primary Typography | `--novora-ivory` | `#E8E1D6` | Ink on dark |
+| Secondary Typography | `--novora-muted` | `#A7A19A` | Secondary ink |
+| Subtle Hairline Borders | `--novora-border` | `#35312B` | Structural rules |
 
-- **Strictly Forbidden Decorative Colors:** No blue, purple, bright orange, neon green, or unrelated gradients.
-- **Exceptions:** Real products preserve their authentic colors; functional stock/error/warning indicators use muted accessible semantic tones (`#2F6F4E` success, `#8C6223` warning, `#9B3A32` danger).
+- Real products retain their authentic material colors; dark hardware is separated cleanly with controlled studio key, fill, and golden rim lighting.
+- Functional stock, warning, and error states use restrained, WCAG-AA dark-surface semantic tones (`#79C79B`, `#E0B774`, `#E58D86`).
 
----
+## 3. Architectural Language & Display Systems
+- **Shell:** Double-height (`9.2m`) dark basalt & matte obsidian flagship nave with sweeping curved rear apse, 3 recessed warm-gold skylight coffers, graphite colonnade with champagne collars, honed dark stone floor inlaid with brass-champagne strips, and a `0.95m`-thick pierced obsidian entrance arch framed by smoked glass sidelights.
+- **Fixture 1 — Recessed Arched Wall Alcoves:** Matte obsidian wall pierced with 3 semicircular arched niches backed with dark walnut architectural fluting, champagne cove lights, and individual product spotlight halos.
+- **Fixture 2 — Capsule-Curved Demonstration Table:** Dark fluted timber apron topped with honed dark basalt slab, stepped slate risers, and suspended smoked-bronze signage blade.
+- **Fixture 3 — Smoked-Glass Vitrines:** Brushed bronze-framed dark display vitrines on monolithic basalt plinths with warm concealed gallery top-lighting.
+- **Central Exhibition Island:** Multi-tier dark basalt & champagne-reveal sculpture island hosting 3–4 dynamically animated featured/bestseller exhibits (backed by real MongoDB order/featured data).
 
-## 3. Architectural Vocabulary (Zero Box Rooms)
+## 4. Camera Choreography & Depth of Field
+- **Fast Responsive Timings:** Logo response `150–250ms`, entrance glide `900ms`, department/rack transition `650–800ms`, product selection zoom `650–800ms`, synchronized product info panel reveal `220ms` *after* camera settles, return to showroom `700ms`. All transitions are immediately interruptible.
+- **Multiple Inspection Angles:** `Three-Quarter`, `Side Profile`, `Low Hero`, and `Material Macro` camera angles calibrated to product scale.
+- **Real Camera-Based Depth of Field:** `@react-three/postprocessing` `DepthOfField` dynamically targets the selected product's world coordinates on High/Medium quality tiers while dimming surrounding gallery lighting; Low quality falls back gracefully to spotlight isolation without post-processing overhead.
 
-1. **Double-Height Vaulted Skylight Atrium (`9.5m` ceiling):** Coffered daylight skylight bays with warm recessed architectural coves pouring natural daylight across honed limestone flooring.
-2. **Curved Architectural Limestone Apse Walls:** Sweeping curved perimeter geometry replacing flat box corners; selective warm fluted-oak accent paneling strictly inside recessed feature alcoves (never across every wall).
-3. **Monumental Arched Entrance Vestibule:** Deep limestone portal arch with chamfered stone piers, tall clear low-iron glass sidelights framed in slim brushed bronze, natural daylight glow, and a clear sightline into the illuminated flagship interior.
-4. **3D Brand Sculpture (`NOVORA` / `SPATIAL COMMERCE`):** Wide-tracked, refined thin-extrusion (`0.08m` depth, subtle `0.014m` bevels) brushed satin champagne metal (`#C8AE8A` / `#B79B76`) with subtle metallic specular reflection, right-click & left-drag + touch inertia, and gentle spring-return.
-5. **Diverse Integrated Display Fixtures (Zero Identical Black Frames):**
-   - **Recessed Arched Wall Alcoves** with thick rounded floating limestone shelves and hidden warm LED wash coves (Electronics & Audio).
-   - **Curved Sculptural Limestone & Champagne Demonstration Table** with honed travertine top and angled device risers (Laptops & Mobiles).
-   - **Bronze-Framed Low-Iron Glass Display Vitrines & Museum Gallery Stands** on monolithic limestone bases (Cameras, Gaming, Fashion & Home).
-6. **Multi-Tiered Studio Inspection Plinth:** Chamfered limestone stepped base, recessed brushed-champagne shadow reveal, soft ambient halo, 3-point + rim studio lighting, and soft floor contact shadows.
-
----
-
-## 4. Typography & UI Restraint
-
-- **Display / Architectural Headings:** Editorial high-contrast serif (`"Didot", "Bodoni 72", "Iowan Old Style", Georgia, serif`) with generous letter spacing for `NOVORA` and department titles.
-- **Interface & Commerce Copy:** Clean geometric system sans (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`) with `font-variant-numeric: tabular-nums` on every price, stock figure, and KPI.
-- **Minimal Navigation Bar:** Single clean floating architectural rail: `NOVORA` · `Explore` · `Departments` · `Search` · `Account` · `Cart`. Zero prototype concept switchers, zero numbered stage bars, zero oversized instruction banners.
-- **Radii & Elevation:** Architectural restraint (`4px–12px` corners, hairline `#D0C2AF` borders, soft environmental shadows — no excessive blur glassmorphism or neon glows).
-
----
-
-## 5. Responsive, Accessibility & Performance Guardrails
-
-- **Dedicated Mobile Composition (`390×844`):** Adjusted FOV & camera pull-back so products remain large and centered, single compact top bar, bottom-sheet inspection drawer that never covers the 3D model, `>= 44px` touch targets, and zero horizontal overflow.
-- **Adaptive Quality Levels (`Low` / `Medium` / `High`):** Adjusts `dpr`, shadow-map resolution, environment resolution, and contact shadows without altering the Champagne Edition architectural design.
-- **Accessible Classic Shopping Mode & SEO:** Full accessible HTML storefront (`/products`, `/product/:id`, `/cart`, `/checkout`, `/admin`) sharing the exact same Champagne Edition tokens, dynamic SSR JSON-LD, `/robots.txt`, `/sitemap.xml`, `prefers-reduced-motion` support, and automatic WebGL fallback.
+## 5. Featured Product Animation Rules
+- **Data Integrity:** `"Bestseller"` badge appears strictly when backed by completed/paid MongoDB orders; otherwise admin-curated `isFeatured` items carry the honest `"Featured"` label.
+- **Type-Aware Motion:** Headphones (slow float + 360° showcase + gentle tilt), Laptops (smooth physical hinge opening/closing + illuminated OLED screen), Smartphones (vertical float + front-to-back rotation showing triple camera & live screen), Smartwatches (floating showcase + luminous dial), Speakers (subtle pedestal turn + halo pulse).
+- **Zero Conflict:** Regular shelf products stay still until hovered/selected; manual drag or `prefers-reduced-motion` immediately suspends idle motion.

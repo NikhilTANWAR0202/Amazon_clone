@@ -1,279 +1,373 @@
 import * as THREE from 'three'
 
 /**
- * Procedural PBR Textures — NOVORA 3D Champagne Edition
- * Locked palette: Warm Ivory (#F4F0E8), Limestone (#DED5C5), Champagne (#B79B76),
- * Brushed Bronze (#806448), Warm Charcoal (#292622), Soft Sand (#E8DFD1), Border (#D0C2AF).
+ * Procedural Architectural Material & Studio Screen Library — NOVORA 3D (Obsidian Gold)
+ * Zero external image/HDR downloads; crisp PBR stone, smoked walnut, dark architectural signage,
+ * dark gallery frames, and live illuminated OLED display textures for laptops/phones/watches.
  */
 
-function makeCanvas(size = 512) {
+export function createLimestoneFloorSet() {
+  const size = 512
+  const albedo = document.createElement('canvas')
+  albedo.width = size
+  albedo.height = size
+  const actx = albedo.getContext('2d')
+
+  const rough = document.createElement('canvas')
+  rough.width = size
+  rough.height = size
+  const rctx = rough.getContext('2d')
+
+  // Honed dark basalt stone base (#141518)
+  actx.fillStyle = '#15161A'
+  actx.fillRect(0, 0, size, size)
+  rctx.fillStyle = '#525252'
+  rctx.fillRect(0, 0, size, size)
+
+  const rows = 4
+  const cols = 2
+  const tileH = size / rows
+  const tileW = size / cols
+
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (tileW * 0.5)
+    for (let c = -1; c <= cols; c++) {
+      const x = c * tileW + offset
+      const y = r * tileH
+      const shade = 20 + ((r * 7 + (c + 2) * 13) % 9)
+      actx.fillStyle = `rgb(${shade}, ${shade}, ${shade + 2})`
+      actx.fillRect(x + 2, y + 2, tileW - 4, tileH - 4)
+
+      // Subtle mineral veining in warm charcoal
+      actx.strokeStyle = 'rgba(197, 165, 114, 0.045)'
+      actx.lineWidth = 1.4
+      actx.beginPath()
+      actx.moveTo(x + 12, y + tileH * 0.25)
+      actx.bezierCurveTo(
+        x + tileW * 0.35,
+        y + tileH * 0.6,
+        x + tileW * 0.65,
+        y + tileH * 0.18,
+        x + tileW - 14,
+        y + tileH * 0.72
+      )
+      actx.stroke()
+
+      // Fine matte grout lines
+      actx.strokeStyle = '#090A0C'
+      actx.lineWidth = 3
+      actx.strokeRect(x + 1, y + 1, tileW - 2, tileH - 2)
+
+      const rv = 66 + ((r * 11 + (c + 3) * 17) % 24)
+      rctx.fillStyle = `rgb(${rv},${rv},${rv})`
+      rctx.fillRect(x + 3, y + 3, tileW - 6, tileH - 6)
+    }
+  }
+
+  const map = new THREE.CanvasTexture(albedo)
+  map.wrapS = map.wrapT = THREE.RepeatWrapping
+  map.repeat.set(9, 12)
+  map.colorSpace = THREE.SRGBColorSpace
+
+  const roughnessMap = new THREE.CanvasTexture(rough)
+  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping
+  roughnessMap.repeat.set(9, 12)
+
+  return { map, roughnessMap }
+}
+
+export function createVenetianPlasterTexture() {
+  const size = 512
   const canvas = document.createElement('canvas')
   canvas.width = size
   canvas.height = size
-  return { canvas, ctx: canvas.getContext('2d'), size }
-}
+  const ctx = canvas.getContext('2d')
 
-function toRepeatTexture(canvas, rx = 6, ry = 6, isSRGB = true) {
+  // Matte obsidian-graphite architectural limewash (#141518)
+  ctx.fillStyle = '#15161A'
+  ctx.fillRect(0, 0, size, size)
+
+  for (let i = 0; i < 60; i++) {
+    const x = ((i * 89) % size)
+    const y = ((i * 61) % size)
+    const rad = 75 + (i % 5) * 28
+    const g = ctx.createRadialGradient(x, y, 8, x, y, rad)
+    const light = i % 2 === 0
+    g.addColorStop(0, light ? 'rgba(42, 40, 38, 0.28)' : 'rgba(8, 9, 11, 0.30)')
+    g.addColorStop(1, 'rgba(20, 21, 24, 0)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, size, size)
+  }
+
   const tex = new THREE.CanvasTexture(canvas)
-  tex.wrapS = THREE.RepeatWrapping
-  tex.wrapT = THREE.RepeatWrapping
-  tex.repeat.set(rx, ry)
-  tex.anisotropy = 4
-  if (isSRGB) tex.colorSpace = THREE.SRGBColorSpace
-  tex.needsUpdate = true
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.repeat.set(4, 3)
+  tex.colorSpace = THREE.SRGBColorSpace
   return tex
 }
 
-/** Natural Honed Limestone Ashlar Flooring (albedo + subtle roughness variation) */
-export function createLimestoneFloorSet() {
-  const { canvas, ctx, size } = makeCanvas(512)
-  const { canvas: rCanvas, ctx: rCtx } = makeCanvas(512)
-
-  // Base warm limestone
-  ctx.fillStyle = '#E6DDD0'
-  ctx.fillRect(0, 0, size, size)
-  rCtx.fillStyle = '#6B6B6B' // ~0.42 base roughness
-  rCtx.fillRect(0, 0, size, size)
-
-  // Subtle individual stone slab tonal variation (2x2 large honed blocks)
-  const slabs = [
-    [0, 0, size / 2, size / 2, '#EAE2D5', '#626262'],
-    [size / 2, 0, size / 2, size / 2, '#E2D8C8', '#707070'],
-    [0, size / 2, size / 2, size / 2, '#E4DACB', '#6A6A6A'],
-    [size / 2, size / 2, size / 2, size / 2, '#ECE5D8', '#5D5D5D']
-  ]
-  for (const [x, y, w, h, col, rCol] of slabs) {
-    ctx.fillStyle = col
-    ctx.fillRect(x, y, w, h)
-    rCtx.fillStyle = rCol
-    rCtx.fillRect(x, y, w, h)
-  }
-
-  // Organic sedimentary travertine mineral veining
-  for (let i = 0; i < 220; i++) {
-    const y = Math.random() * size
-    const h = 1 + Math.random() * 3.5
-    const a = 0.025 + Math.random() * 0.045
-    ctx.fillStyle = i % 2 === 0 ? `rgba(183, 155, 118, ${a})` : `rgba(255, 252, 246, ${a * 1.3})`
-    ctx.fillRect(0, y, size, h)
-
-    rCtx.fillStyle = i % 2 === 0 ? 'rgba(145, 145, 145, 0.14)' : 'rgba(70, 70, 70, 0.12)'
-    rCtx.fillRect(0, y, size, h)
-  }
-
-  // Soft stone mineral pores
-  for (let i = 0; i < 380; i++) {
-    const x = Math.random() * size
-    const y = Math.random() * size
-    ctx.fillStyle = 'rgba(128, 100, 72, 0.035)'
-    ctx.fillRect(x, y, 2 + Math.random() * 5, 1.5)
-  }
-
-  // Hairline honed stone mortar seams (#D0C2AF)
-  ctx.strokeStyle = 'rgba(176, 159, 136, 0.42)'
-  ctx.lineWidth = 2.5
-  ctx.strokeRect(1.25, 1.25, size / 2 - 1.25, size / 2 - 1.25)
-  ctx.strokeRect(size / 2, 1.25, size / 2 - 1.25, size / 2 - 1.25)
-  ctx.strokeRect(1.25, size / 2, size / 2 - 1.25, size / 2 - 1.25)
-  ctx.strokeRect(size / 2, size / 2, size / 2 - 1.25, size / 2 - 1.25)
-
-  // Mortar joints are matte (higher roughness)
-  rCtx.strokeStyle = '#D8D8D8'
-  rCtx.lineWidth = 4
-  rCtx.strokeRect(1.5, 1.5, size / 2 - 1.5, size / 2 - 1.5)
-  rCtx.strokeRect(size / 2, 1.5, size / 2 - 1.5, size / 2 - 1.5)
-  rCtx.strokeRect(1.5, size / 2, size / 2 - 1.5, size / 2 - 1.5)
-  rCtx.strokeRect(size / 2, size / 2, size / 2 - 1.5, size / 2 - 1.5)
-
-  return {
-    map: toRepeatTexture(canvas, 8, 11, true),
-    roughnessMap: toRepeatTexture(rCanvas, 8, 11, false)
-  }
-}
-
-/** Troweled Warm Ivory Architectural Limewash Plaster (smooth luxury walls, NO wood stripes) */
-export function createVenetianPlasterTexture() {
-  const { canvas, ctx, size } = makeCanvas(512)
-  ctx.fillStyle = '#F2ECE2'
-  ctx.fillRect(0, 0, size, size)
-
-  // Soft cloudy trowel passes in warm ivory & soft sand
-  for (let i = 0; i < 95; i++) {
-    const x = Math.random() * size
-    const y = Math.random() * size
-    const r = 38 + Math.random() * 110
-    const grad = ctx.createRadialGradient(x, y, 4, x, y, r)
-    if (i % 2 === 0) {
-      grad.addColorStop(0, 'rgba(222, 213, 197, 0.14)')
-      grad.addColorStop(1, 'rgba(222, 213, 197, 0)')
-    } else {
-      grad.addColorStop(0, 'rgba(255, 253, 249, 0.16)')
-      grad.addColorStop(1, 'rgba(255, 253, 249, 0)')
-    }
-    ctx.fillStyle = grad
-    ctx.beginPath()
-    ctx.arc(x, y, r, 0, Math.PI * 2)
-    ctx.fill()
-  }
-
-  return toRepeatTexture(canvas, 5, 3, true)
-}
-
-/** Selective Natural Light-Oak Fluting (ONLY for recessed feature alcoves & curved counter apron) */
 export function createSelectiveFlutedOakTexture() {
-  const { canvas, ctx, size } = makeCanvas(512)
-  const slats = 18
-  const sw = size / slats
-
-  for (let i = 0; i < slats; i++) {
-    const x = i * sw
-    const g = ctx.createLinearGradient(x, 0, x + sw, 0)
-    g.addColorStop(0, '#B09878')
-    g.addColorStop(0.18, '#D7C5AA')
-    g.addColorStop(0.55, '#E4D6C0')
-    g.addColorStop(0.86, '#C8B294')
-    g.addColorStop(1, '#9E8566')
-    ctx.fillStyle = g
-    ctx.fillRect(x, 0, sw, size)
-  }
-
-  return toRepeatTexture(canvas, 4, 1.5, true)
-}
-
-/** Refined Champagne Edition Architectural Signage (Editorial Serif, Warm Ivory + Bronze) */
-export function createChampagneSignTexture({ title, subtitle, dark = false }) {
+  const w = 512
+  const h = 256
   const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 224
+  canvas.width = w
+  canvas.height = h
   const ctx = canvas.getContext('2d')
 
-  ctx.fillStyle = dark ? '#292622' : '#F4F0E8'
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-
-  // Hairline architectural border & champagne rule
-  ctx.strokeStyle = dark ? '#806448' : '#D0C2AF'
-  ctx.lineWidth = 4
-  ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16)
-
-  ctx.fillStyle = '#B79B76'
-  ctx.fillRect(44, canvas.height - 26, canvas.width - 88, 3)
-
-  // Wide-tracked editorial serif headline
-  const tracked = title.toUpperCase().split('').join('\u200A')
-  let fs = 54
-  ctx.font = `500 ${fs}px Didot, "Iowan Old Style", Georgia, serif`
-  while (ctx.measureText(tracked).width > 900 && fs > 30) {
-    fs -= 2
-    ctx.font = `500 ${fs}px Didot, "Iowan Old Style", Georgia, serif`
+  // Smoked walnut & dark bronze architectural fluting (selective accent ONLY)
+  const flutes = 28
+  const fw = w / flutes
+  for (let i = 0; i < flutes; i++) {
+    const x = i * fw
+    const g = ctx.createLinearGradient(x, 0, x + fw, 0)
+    g.addColorStop(0.0, '#12100E')
+    g.addColorStop(0.24, '#2C2620')
+    g.addColorStop(0.50, '#3D342A')
+    g.addColorStop(0.76, '#28221D')
+    g.addColorStop(1.0, '#100F0D')
+    ctx.fillStyle = g
+    ctx.fillRect(x, 0, fw + 0.5, h)
   }
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.repeat.set(3, 1)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+export function createChampagneSignTexture({ title, subtitle = '' }) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 220
+  const ctx = canvas.getContext('2d')
+
+  ctx.fillStyle = '#141518'
+  ctx.fillRect(0, 0, 1024, 220)
+
+  // Thin brushed champagne-gold architectural frame
+  ctx.strokeStyle = '#806747'
+  ctx.lineWidth = 4
+  ctx.strokeRect(14, 14, 996, 192)
+  ctx.strokeStyle = 'rgba(197, 165, 114, 0.35)'
+  ctx.lineWidth = 1.5
+  ctx.strokeRect(24, 24, 976, 172)
 
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillStyle = dark ? '#F4F0E8' : '#292622'
-  ctx.fillText(tracked, canvas.width / 2, 86)
+  ctx.fillStyle = '#E8E1D6'
+  const spaced = String(title || '').toUpperCase().split('').join(' ')
+  let fontSize = 48
+  ctx.font = `500 ${fontSize}px Didot, "Bodoni 72", Georgia, serif`
+  while (ctx.measureText(spaced).width > 900 && fontSize > 26) {
+    fontSize -= 2
+    ctx.font = `500 ${fontSize}px Didot, "Bodoni 72", Georgia, serif`
+  }
+  ctx.fillText(spaced, 512, subtitle ? 92 : 112)
 
-  ctx.fillStyle = dark ? '#B79B76' : '#806448'
-  ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-  ctx.fillText(subtitle.toUpperCase(), canvas.width / 2, 152, 880)
+  if (subtitle) {
+    ctx.fillStyle = '#C5A572'
+    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    ctx.fillText(String(subtitle).toUpperCase(), 512, 152)
+  }
 
   const tex = new THREE.CanvasTexture(canvas)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 4
-  tex.needsUpdate = true
   return tex
 }
 
-/** Framed Studio Gallery Card for Non-3D Database Products (renders real /studio-assets/*.png) */
-export function createGalleryFrameTexture({ title, brand, priceText, category, imageUrl = '' }) {
+export function createExhibitionPlaqueTexture({ badge = 'Featured', title = '', priceText = '' }) {
   const canvas = document.createElement('canvas')
-  canvas.width = 512
-  canvas.height = 660
+  canvas.width = 640
+  canvas.height = 200
   const ctx = canvas.getContext('2d')
 
-  const renderCard = (img = null) => {
-    // Warm ivory architectural mat board
-    ctx.fillStyle = '#F7F3EC'
-    ctx.fillRect(0, 0, 512, 660)
+  ctx.fillStyle = '#121316'
+  ctx.fillRect(0, 0, 640, 200)
+  ctx.strokeStyle = '#C5A572'
+  ctx.lineWidth = 3
+  ctx.strokeRect(10, 10, 620, 180)
 
-    // Subtle champagne top reveal line
-    ctx.fillStyle = '#B79B76'
-    ctx.fillRect(0, 0, 512, 8)
+  // Honest Bestseller / Featured badge pill
+  const isBestseller = badge.toLowerCase() === 'bestseller'
+  ctx.fillStyle = isBestseller ? '#C5A572' : '#292724'
+  ctx.fillRect(28, 26, 172, 34)
+  ctx.strokeStyle = '#806747'
+  ctx.lineWidth = 1.5
+  ctx.strokeRect(28, 26, 172, 34)
 
-    // Recessed studio image window
-    const fx = 34
-    const fy = 36
-    const fw = 444
-    const fh = 420
-    ctx.fillStyle = '#EAE2D5'
-    ctx.fillRect(fx, fy, fw, fh)
+  ctx.fillStyle = isBestseller ? '#08090B' : '#C5A572'
+  ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(badge.toUpperCase(), 114, 44)
 
-    if (img) {
-      const ir = img.width / Math.max(1, img.height)
-      const fr = fw / fh
-      let sx = 0
-      let sy = 0
-      let sw = img.width
-      let sh = img.height
-      if (ir > fr) {
-        sw = img.height * fr
-        sx = (img.width - sw) / 2
-      } else {
-        sh = img.width / fr
-        sy = (img.height - sh) / 2
-      }
-      ctx.drawImage(img, sx, sy, sw, sh, fx, fy, fw, fh)
-    }
+  // Product title & real price
+  ctx.textAlign = 'left'
+  ctx.fillStyle = '#E8E1D6'
+  ctx.font = '600 30px Didot, Georgia, serif'
+  const shortTitle = title.length > 30 ? `${title.slice(0, 29)}…` : title
+  ctx.fillText(shortTitle, 28, 108)
 
-    ctx.strokeStyle = '#D0C2AF'
-    ctx.lineWidth = 2
-    ctx.strokeRect(fx, fy, fw, fh)
+  ctx.fillStyle = '#C5A572'
+  ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  ctx.fillText(priceText, 28, 156)
 
-    // Category caption
-    ctx.textAlign = 'left'
-    ctx.fillStyle = '#806448'
-    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    ctx.fillText((category || 'COLLECTION').toUpperCase(), 36, 492)
+  ctx.textAlign = 'right'
+  ctx.fillStyle = '#A7A19A'
+  ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  ctx.fillText('CLICK TO INSPECT →', 610, 156)
 
-    // Product title (clean 2-line wrap)
-    ctx.fillStyle = '#292622'
-    ctx.font = '600 28px Georgia, "Iowan Old Style", serif'
-    const words = String(title || 'Product').split(' ')
-    let l1 = ''
-    let l2 = ''
-    for (const w of words) {
-      if ((l1 + ' ' + w).trim().length <= 24) l1 = (l1 + ' ' + w).trim()
-      else if ((l2 + ' ' + w).trim().length <= 24) l2 = (l2 + ' ' + w).trim()
-    }
-    ctx.fillText(l1, 36, 534, 440)
-    if (l2) ctx.fillText(l2, 36, 568, 440)
-
-    // Brand & Tabular Price
-    ctx.fillStyle = '#6B6257'
-    ctx.font = '500 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    ctx.fillText(brand || 'NOVORA', 36, 620, 220)
-
-    ctx.fillStyle = '#292622'
-    ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    ctx.textAlign = 'right'
-    ctx.fillText(priceText, 476, 620)
-  }
-
-  renderCard(null)
   const tex = new THREE.CanvasTexture(canvas)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 4
-  tex.needsUpdate = true
+  return tex
+}
 
-  if (imageUrl && typeof Image !== 'undefined') {
+/**
+ * Original High-Resolution OLED Screen Art for 3D Laptops, Smartphones & Smartwatches
+ * Uses symmetric luxury golden wave & geometric studio art (UV-orientation invariant across any box face!).
+ */
+export function createDeviceScreenTexture(kind = 'laptop') {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 512
+  const ctx = canvas.getContext('2d')
+
+  // Deep obsidian OLED base with warm amber-gold center bloom
+  const bg = ctx.createRadialGradient(256, 256, 18, 256, 256, 360)
+  bg.addColorStop(0, '#3D3120')
+  bg.addColorStop(0.38, '#201B15')
+  bg.addColorStop(0.75, '#111216')
+  bg.addColorStop(1, '#08090C')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, 512, 512)
+
+  // Symmetric sweeping champagne-gold silk ribbons (resembles luxury OLED keynote wallpapers)
+  for (let i = 0; i < 8; i++) {
+    const offset = (i - 3.5) * 34
+    const grad = ctx.createLinearGradient(0, 256 + offset, 512, 256 - offset)
+    grad.addColorStop(0, 'rgba(128, 103, 71, 0.08)')
+    grad.addColorStop(0.3, 'rgba(197, 165, 114, 0.55)')
+    grad.addColorStop(0.5, 'rgba(245, 229, 198, 0.78)')
+    grad.addColorStop(0.7, 'rgba(197, 165, 114, 0.55)')
+    grad.addColorStop(1, 'rgba(128, 103, 71, 0.08)')
+    ctx.strokeStyle = grad
+    ctx.lineWidth = 10 - Math.abs(i - 3.5) * 1.4
+    ctx.beginPath()
+    ctx.moveTo(-20, 256 + offset * 1.6)
+    ctx.bezierCurveTo(160, 120 + offset, 352, 392 - offset, 532, 256 - offset * 1.6)
+    ctx.stroke()
+  }
+
+  // Concentric symmetric brushed-gold architectural medallion emblem at center
+  const radii = kind === 'smartwatch' ? [168, 126, 78] : kind === 'smartphone' ? [144, 102, 56] : [132, 92, 48]
+  radii.forEach((rad, idx) => {
+    ctx.strokeStyle = idx === 0 ? 'rgba(226, 196, 146, 0.72)' : 'rgba(197, 165, 114, 0.42)'
+    ctx.lineWidth = idx === 0 ? 4 : 2
+    ctx.beginPath()
+    ctx.arc(256, 256, rad, 0, Math.PI * 2)
+    ctx.stroke()
+  })
+
+  // Symmetric 12-tick radial studio compass / chronograph indices
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * Math.PI * 2
+    const r0 = radii[0] - (i % 3 === 0 ? 18 : 10)
+    const r1 = radii[0] - 2
+    ctx.strokeStyle = i % 3 === 0 ? '#F2E3C6' : '#C5A572'
+    ctx.lineWidth = i % 3 === 0 ? 4 : 2
+    ctx.beginPath()
+    ctx.moveTo(256 + Math.cos(ang) * r0, 256 + Math.sin(ang) * r0)
+    ctx.lineTo(256 + Math.cos(ang) * r1, 256 + Math.sin(ang) * r1)
+    ctx.stroke()
+  }
+
+  // Subtle corner frame hairlines
+  ctx.strokeStyle = 'rgba(197, 165, 114, 0.35)'
+  ctx.lineWidth = 3
+  ctx.strokeRect(18, 18, 476, 476)
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+  return tex
+}
+
+export function createGalleryFrameTexture({ title, brand, priceText, category, imageUrl }) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 640
+  const ctx = canvas.getContext('2d')
+
+  const drawFrame = (loadedImg = null) => {
+    // Dark obsidian luxury gallery plate (#141518)
+    ctx.fillStyle = '#141518'
+    ctx.fillRect(0, 0, 512, 640)
+
+    ctx.strokeStyle = '#806747'
+    ctx.lineWidth = 4
+    ctx.strokeRect(12, 12, 488, 616)
+
+    // Recessed artwork mat
+    ctx.fillStyle = '#1C1B19'
+    ctx.fillRect(30, 30, 452, 412)
+    ctx.strokeStyle = '#35312B'
+    ctx.lineWidth = 2
+    ctx.strokeRect(30, 30, 452, 412)
+
+    if (loadedImg) {
+      const pad = 12
+      const boxW = 452 - pad * 2
+      const boxH = 412 - pad * 2
+      const scale = Math.min(boxW / loadedImg.width, boxH / loadedImg.height)
+      const dw = loadedImg.width * scale
+      const dh = loadedImg.height * scale
+      ctx.drawImage(loadedImg, 30 + (452 - dw) / 2, 30 + (412 - dh) / 2, dw, dh)
+    }
+
+    ctx.fillStyle = '#C5A572'
+    ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    ctx.textAlign = 'left'
+    ctx.fillText(String(category || 'COLLECTION').toUpperCase(), 34, 476)
+
+    ctx.fillStyle = '#E8E1D6'
+    ctx.font = '600 24px Didot, Georgia, serif'
+    const words = String(title || '').split(' ')
+    let line1 = ''
+    let line2 = ''
+    for (const w of words) {
+      if ((`${line1} ${w}`).trim().length <= 24) line1 = `${line1} ${w}`.trim()
+      else if ((`${line2} ${w}`).trim().length <= 24) line2 = `${line2} ${w}`.trim()
+    }
+    ctx.fillText(line1, 34, 514)
+    if (line2) ctx.fillText(line2, 34, 544)
+
+    ctx.fillStyle = '#35312B'
+    ctx.fillRect(34, 566, 444, 1.5)
+
+    ctx.fillStyle = '#A7A19A'
+    ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    ctx.fillText(brand || 'NOVORA 3D', 34, 598)
+
+    ctx.fillStyle = '#C5A572'
+    ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    ctx.textAlign = 'right'
+    ctx.fillText(priceText || '', 478, 598)
+  }
+
+  drawFrame(null)
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+
+  if (imageUrl) {
     const img = new Image()
     img.crossOrigin = 'anonymous'
     img.onload = () => {
-      try {
-        renderCard(img)
-        tex.needsUpdate = true
-      } catch {
-        // ignore CORS taint
-      }
+      drawFrame(img)
+      tex.needsUpdate = true
     }
     img.src = imageUrl
   }
