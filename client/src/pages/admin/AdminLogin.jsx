@@ -5,7 +5,7 @@ import useSeo from '../../hooks/useSeo'
 import styles from './AdminLogin.module.css'
 
 export default function AdminLogin() {
-  useSeo({ title: 'Admin Sign In | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Sign In | NOVORA 3D', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { adminLogin } = useAuth()
   const [email, setEmail] = useState('')

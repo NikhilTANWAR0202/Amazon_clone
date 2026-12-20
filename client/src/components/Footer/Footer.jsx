@@ -7,11 +7,11 @@ export default function Footer() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.brandCol}>
           <div className={styles.brandRow}>
-            <span className={styles.mark} aria-hidden="true">AM</span>
-            <strong>Aurelia Market</strong>
+            <span className={styles.mark} aria-hidden="true">N</span>
+            <strong>NOVORA 3D</strong>
           </div>
           <p className={styles.disclaimer}>
-            An independent Amazon-inspired full-stack MERN and interactive 3D e-commerce portfolio demonstration. Not affiliated with Amazon.com, Inc.
+            Champagne Edition — A New Dimension of Shopping. Independent full-stack MERN and interactive React Three Fiber spatial commerce portfolio demonstration.
           </p>
         </div>
 

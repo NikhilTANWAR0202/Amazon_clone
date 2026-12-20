@@ -40,8 +40,8 @@ export default function Sidebar() {
   return (
     <aside className={styles.adminSidebar} aria-label="Admin navigation">
       <div className={styles.adminBrand}>
-        <div className={styles.adminBrandTitle}>Aurelia Market</div>
-        <div className={styles.adminBrandSubtitle}>Admin Console</div>
+        <div className={styles.adminBrandTitle}>NOVORA 3D</div>
+        <div className={styles.adminBrandSubtitle}>Champagne Admin Console</div>
       </div>
 
       <nav className={styles.adminNav}>
@@ -54,14 +54,14 @@ export default function Sidebar() {
               to={item.to}
               aria-current={active ? 'page' : undefined}
               style={{
-                color: active ? '#131b26' : '#d1d9e4',
-                background: active ? '#f59e0b' : 'transparent',
+                color: active ? '#292622' : '#DED5C5',
+                background: active ? '#B79B76' : 'transparent',
                 textDecoration: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
                 padding: '10px 14px',
-                borderRadius: '8px',
+                borderRadius: '6px',
                 fontWeight: active ? 700 : 500,
                 fontSize: '14.5px'
               }}
@@ -74,20 +74,20 @@ export default function Sidebar() {
         <Link
           to="/"
           style={{
-            color: '#9fb0c7',
+            color: '#D0C2AF',
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
-            borderRadius: '8px',
+            borderRadius: '6px',
             fontWeight: 500,
             fontSize: '14px',
             marginTop: '8px'
           }}
         >
           <FaStore size={15} aria-hidden="true" />
-          View Storefront
+          View 3D Showroom
         </Link>
       </nav>
 

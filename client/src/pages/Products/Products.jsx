@@ -22,7 +22,7 @@ export default function Products() {
   }, [searchParams])
 
   useSeo({
-    title: only3d ? 'Interactive 3D Catalog | Aurelia Market' : 'All Products | Aurelia Market',
+    title: only3d ? 'Interactive 3D Catalog | NOVORA 3D' : 'All Products | NOVORA 3D',
     description: 'Browse, filter, and sort all electronics, audio, wearables, and home products with real stock availability.',
     canonicalPath: '/products'
   })

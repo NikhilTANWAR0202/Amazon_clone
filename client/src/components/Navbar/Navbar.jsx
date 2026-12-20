@@ -21,8 +21,9 @@ import { formatCurrency } from '../../utils/currency'
 import styles from './Navbar.module.css'
 
 const CATEGORY_LINKS = [
+  { to: '/', label: '3D Flagship Showroom', highlight: true },
   { to: '/products', label: 'All Products' },
-  { to: '/products?has3d=true', label: '3D Showcase', highlight: true },
+  { to: '/products?has3d=true', label: '3D Objects' },
   { to: '/category/Electronics', label: 'Electronics' },
   { to: '/category/Mobiles', label: 'Mobiles' },
   { to: '/category/Laptops', label: 'Laptops' },
@@ -137,10 +138,10 @@ export default function Navbar() {
               {drawerOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
             </button>
             <Link to="/" className={styles.brand}>
-              <span className={styles.brandMark} aria-hidden="true">AM</span>
+              <span className={styles.brandMark} aria-hidden="true">N</span>
               <span className={styles.brandText}>
-                <strong>Aurelia Market</strong>
-                <small>3D Commerce Demo</small>
+                <strong>NOVORA 3D</strong>
+                <small>Champagne Edition</small>
               </span>
             </Link>
           </div>
@@ -268,7 +269,7 @@ export default function Navbar() {
         <div className={styles.drawerBackdrop} onClick={() => setDrawerOpen(false)}>
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Mobile navigation">
             <div className={styles.drawerHead}>
-              <strong>Browse Aurelia Market</strong>
+              <strong>Browse NOVORA 3D</strong>
               <button type="button" className={styles.drawerClose} onClick={() => setDrawerOpen(false)} aria-label="Close menu">
                 <FaTimes aria-hidden="true" />
               </button>

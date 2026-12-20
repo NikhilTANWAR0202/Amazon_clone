@@ -1,16 +1,16 @@
 :root {
-  --admin-bg: #f5f3ef;
-  --admin-panel: #fdfcfa;
-  --admin-surface: #131b26;
-  --admin-surface-strong: #161e2b;
-  --admin-border: #d9dee6;
-  --admin-text: #161e2b;
-  --admin-muted: #606d80;
-  --admin-primary: #131b26;
-  --admin-accent: #f59e0b;
-  --admin-success: #15803d;
-  --admin-warning: #b45309;
-  --admin-danger: #b91c1c;
+  --admin-bg: #F4F0E8;
+  --admin-panel: #FAF7F2;
+  --admin-surface: #292622;
+  --admin-surface-strong: #292622;
+  --admin-border: #D0C2AF;
+  --admin-text: #292622;
+  --admin-muted: #5C554C;
+  --admin-primary: #292622;
+  --admin-accent: #B79B76;
+  --admin-success: #2F6F4E;
+  --admin-warning: #8C6223;
+  --admin-danger: #9B3A32;
 }
 
 .adminShell {
@@ -251,11 +251,11 @@
   font-weight: 600;
 }
 
-.badgePrimary { background: #eff6ff; color: #1d4ed8; }
-.badgeSuccess { background: #dcfce7; color: #166534; }
-.badgeWarning { background: #fef9c3; color: #92400e; }
-.badgeDanger  { background: #fee2e2; color: #991b1b; }
-.badgeAdmin   { background: #e0f2fe; color: #0369a1; }
+.badgePrimary { background: #E8DFD1; color: #5A442F; }
+.badgeSuccess { background: #E6F0EA; color: #2F6F4E; }
+.badgeWarning { background: #F3ECDC; color: #8C6223; }
+.badgeDanger  { background: #F5E6E4; color: #9B3A32; }
+.badgeAdmin   { background: #DED5C5; color: #292622; }
 
 .tableActions {
   display: flex;

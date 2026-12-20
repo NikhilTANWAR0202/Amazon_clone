@@ -6,7 +6,7 @@ import { formatCurrency } from '../../utils/currency'
 import styles from './Cart.module.css'
 
 export default function Cart() {
-  useSeo({ title: 'Shopping Cart | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Shopping Cart | NOVORA 3D', robots: 'noindex, nofollow' })
 
   const navigate = useNavigate()
   const { cart, removeFromCart, updateQty } = useCart()
@@ -31,7 +31,7 @@ export default function Cart() {
     <div className={styles.cart}>
       {cart.items.length === 0 ? (
         <div className={styles.emptyCart}>
-          <h1>Your Aurelia Market Cart is empty</h1>
+          <h1>Your NOVORA 3D Cart is empty</h1>
           <p>Browse our 3D-ready showcase and curated catalog to add items.</p>
           <Link className={styles.continueShopping} to="/products">
             Continue shopping
@@ -65,7 +65,7 @@ export default function Cart() {
                         <span className={styles.stockText}>
                           {(item.stock ?? 1) > 0 ? 'In Stock' : 'Currently unavailable'}
                         </span>
-                        <span className={styles.sellerText}>Brand: {item.brand || 'Aurelia Market'}</span>
+                        <span className={styles.sellerText}>Brand: {item.brand || 'NOVORA 3D'}</span>
                       </div>
                       <div className={styles.itemMessage}>
                         {subtotal >= 999

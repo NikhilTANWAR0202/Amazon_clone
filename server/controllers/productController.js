@@ -8,11 +8,16 @@ import { inferCategoryFromTitle } from '../utils/categoryHelper.js'
 const getImageUrl = (value, title) => {
   if (!value) return ''
   const str = String(value).trim()
-  if (/^https?:\/\//i.test(str) || str.startsWith('/uploads/') || str.startsWith('/models/')) {
+  if (
+    /^https?:\/\//i.test(str) ||
+    str.startsWith('/uploads/') ||
+    str.startsWith('/models/') ||
+    str.startsWith('/studio-assets/')
+  ) {
     return str
   }
-  const seed = encodeURIComponent((title || 'product').replace(/\s+/g, '-').toLowerCase())
-  return `https://picsum.photos/seed/${seed}/600/600`
+  const slug = String(title || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return `/studio-assets/${slug}.png`
 }
 
 const sanitizeModel3d = (raw) => {

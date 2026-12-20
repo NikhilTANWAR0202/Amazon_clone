@@ -10,7 +10,7 @@ import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 
 function EditProduct() {
-  useSeo({ title: 'Edit Product | Aurelia Market Admin', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Edit Product | NOVORA 3D Admin', robots: 'noindex, nofollow' })
 
   const { id } = useParams()
   const navigate = useNavigate()

@@ -5,7 +5,7 @@ import api from '../../services/api'
 import { formatCurrency } from '../../utils/currency'
 
 export default function OrderTracking() {
-  useSeo({ title: 'Track Order | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Track Order | NOVORA 3D', robots: 'noindex, nofollow' })
   const { id } = useParams()
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)

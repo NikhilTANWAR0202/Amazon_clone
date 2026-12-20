@@ -5,7 +5,7 @@ import api from '../../services/api'
 import styles from './Auth.module.css'
 
 export default function ForgotPassword() {
-  useSeo({ title: 'Forgot Password | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Forgot Password | NOVORA 3D', robots: 'noindex, nofollow' })
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')

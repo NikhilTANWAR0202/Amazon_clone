@@ -48,7 +48,7 @@ export default function useSeo({
     upsertMeta('name', 'robots', robots)
     upsertCanonical(canonical)
 
-    upsertMeta('property', 'og:site_name', 'Aurelia Market')
+    upsertMeta('property', 'og:site_name', 'NOVORA 3D')
     upsertMeta('property', 'og:type', ogType)
     if (title) upsertMeta('property', 'og:title', title)
     if (description) upsertMeta('property', 'og:description', description)

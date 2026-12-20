@@ -5,7 +5,7 @@ import useSeo from '../../hooks/useSeo'
 import styles from './Auth.module.css'
 
 export default function Login(){
-  useSeo({ title: 'Sign In | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Sign In | NOVORA 3D', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { login } = useAuth()
   const [email, setEmail] = useState('')
@@ -58,7 +58,7 @@ export default function Login(){
               {loading ? 'Signing in...' : 'Continue'}
             </button>
             <Link to="/forgot-password" className={styles.authLink}>Forgot your password?</Link>
-            <Link to="/register" className={styles.authLink}>Create your Aurelia Market account</Link>
+            <Link to="/register" className={styles.authLink}>Create your NOVORA 3D account</Link>
           </div>
         </form>
         <p className={styles.authNote}>

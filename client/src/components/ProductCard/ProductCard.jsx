@@ -74,7 +74,7 @@ export default function ProductCard({ product }) {
           <Link to={`/product/${productId}`} className={styles.mediaLink} aria-label={`Inspect ${title}`}>
             <img
               src={imgSrc}
-              alt={`${title} by ${product.brand || 'Aurelia Market'}`}
+              alt={`${title} by ${product.brand || 'NOVORA 3D'}`}
               width="480"
               height="360"
               loading="lazy"
@@ -107,7 +107,7 @@ export default function ProductCard({ product }) {
         </div>
 
         <div className={styles.body}>
-          <span className={styles.brand}>{product.brand || product.category || 'Aurelia Market'}</span>
+          <span className={styles.brand}>{product.brand || product.category || 'NOVORA 3D'}</span>
 
           <h3 className={styles.title}>
             <Link to={`/product/${productId}`} className={styles.titleLink}>

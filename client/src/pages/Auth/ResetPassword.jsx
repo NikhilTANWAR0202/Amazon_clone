@@ -5,7 +5,7 @@ import api from '../../services/api'
 import styles from './Auth.module.css'
 
 export default function ResetPassword() {
-  useSeo({ title: 'Reset Password | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Reset Password | NOVORA 3D', robots: 'noindex, nofollow' })
   const { token } = useParams()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')

@@ -5,8 +5,8 @@ import useSeo from '../../hooks/useSeo'
 
 export default function Categories(){
   useSeo({
-    title: 'All Categories | Aurelia Market',
-    description: 'Explore every product category on Aurelia Market.',
+    title: 'All Categories | NOVORA 3D',
+    description: 'Explore every product category on NOVORA 3D.',
     canonicalPath: '/categories'
   })
   const { categories } = useContext(ProductContext)

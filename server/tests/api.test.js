@@ -48,7 +48,7 @@ const request = async (path, { method = 'GET', body, headers = {}, cookie = '' }
 const cookieHeader = (setCookieArr) =>
   setCookieArr.map((c) => c.split(';')[0]).join('; ')
 
-describe('Aurelia Market Backend API, Security & SEO Integration Tests', () => {
+describe('NOVORA 3D Backend API, Security & SEO Integration Tests', () => {
   let adminCookie = ''
   let customerCookie = ''
   let customer2Cookie = ''

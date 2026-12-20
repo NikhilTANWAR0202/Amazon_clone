@@ -5,7 +5,7 @@ import useSeo from '../../hooks/useSeo'
 import styles from './Auth.module.css'
 
 export default function Register(){
-  useSeo({ title: 'Create Account | Aurelia Market', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Create Account | NOVORA 3D', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { register } = useAuth()
   const [firstName, setFirstName] = useState('')
@@ -75,7 +75,7 @@ export default function Register(){
           </div>
           <div className={styles.authActions}>
             <button type="submit" className={styles.authPrimary} disabled={loading}>
-              {loading ? 'Creating account...' : 'Create your Aurelia Market account'}
+              {loading ? 'Creating account...' : 'Create your NOVORA 3D account'}
             </button>
             <Link to="/login" className={styles.authLink}>Already have an account? Sign in</Link>
           </div>

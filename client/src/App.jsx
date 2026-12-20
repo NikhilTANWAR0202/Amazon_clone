@@ -1,16 +1,16 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer/Footer'
 import Navbar from './components/Navbar/Navbar'
 import AdminRoute from './routes/AdminRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
 
-// Eager Home for fast initial render; lazy-split all secondary & admin routes
-import Home from './pages/Home/Home'
+// Primary immersive NOVORA 3D — Champagne Edition flagship showroom
+const NovoraShowroom = lazy(() => import('./showroom/NovoraShowroom'))
+const Home = lazy(() => import('./pages/Home/Home'))
 
 const Products = lazy(() => import('./pages/Products/Products'))
-const ConceptLab = lazy(() => import('./pages/ConceptLab/ConceptLab'))
 const ProductDetails = lazy(() => import('./pages/ProductDetails/ProductDetails'))
 const SearchResults = lazy(() => import('./pages/SearchResults/SearchResults'))
 const Cart = lazy(() => import('./pages/Cart/Cart'))
@@ -60,17 +60,20 @@ function RouteSkeleton() {
 
 export default function App() {
   const location = useLocation()
-  const isImmersiveLab = location.pathname.startsWith('/concept-lab')
+  const isShowroomHome = location.pathname === '/'
+  const isAdminRoute = location.pathname.startsWith('/admin') && location.pathname !== '/admin/login'
+  const hideChrome = isShowroomHome || isAdminRoute
 
   return (
     <div className="app-shell">
-      {!isImmersiveLab && <Navbar />}
+      {!hideChrome && <Navbar />}
 
       <main id="main-content" className="app-main">
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/concept-lab" element={<ConceptLab />} />
+            <Route path="/" element={<NovoraShowroom />} />
+            <Route path="/classic" element={<Home />} />
+            <Route path="/concept-lab" element={<Navigate to="/" replace />} />
             <Route path="/products" element={<Products />} />
             <Route path="/search" element={<SearchResults />} />
             <Route path="/product/:id" element={<ProductDetails />} />
@@ -120,7 +123,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      {!isImmersiveLab && <Footer />}
+      {!hideChrome && <Footer />}
     </div>
   )
 }

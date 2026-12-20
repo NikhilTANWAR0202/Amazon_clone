@@ -6,13 +6,19 @@ import Product from './models/Product.js'
 import User from './models/User.js'
 import { inferCategoryFromTitle } from './utils/categoryHelper.js'
 
+const slugifyTitle = (title = 'product') =>
+  String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 const getImageUrl = (value, title) => {
-  if (!value) return ''
-  if (/^https?:\/\//i.test(value) || value.startsWith('/models/') || value.startsWith('/uploads/')) {
+  const localStudio = `/studio-assets/${slugifyTitle(title)}.png`
+  if (!value) return localStudio
+  if (value.startsWith('/studio-assets/') || value.startsWith('/models/') || value.startsWith('/uploads/')) {
     return value
   }
-  const seed = encodeURIComponent((title || 'product').replace(/\s+/g, '-').toLowerCase())
-  return `https://picsum.photos/seed/${seed}/600/600`
+  if (/^https?:\/\//i.test(value) && !value.includes('picsum.photos')) {
+    return value
+  }
+  return localStudio
 }
 
 const MODEL_CATALOG = [
@@ -25,10 +31,10 @@ const MODEL_CATALOG = [
       scale: 7.8,
       cameraPosition: [0.95, 0.35, 3.0],
       variants: [
-        { name: 'Midnight Navy', color: '#212936', metalness: 0.65, roughness: 0.28 },
-        { name: 'Brushed Silver', color: '#c4cad4', metalness: 0.85, roughness: 0.22 },
-        { name: 'Warm Copper', color: '#8f4720', metalness: 0.78, roughness: 0.26 },
-        { name: 'Slate Graphite', color: '#3b4252', metalness: 0.55, roughness: 0.36 }
+        { name: 'Warm Charcoal', color: '#292622', metalness: 0.58, roughness: 0.30 },
+        { name: 'Brushed Champagne', color: '#B79B76', metalness: 0.86, roughness: 0.24 },
+        { name: 'Burnished Bronze', color: '#806448', metalness: 0.82, roughness: 0.26 },
+        { name: 'Soft Sand', color: '#DED5C5', metalness: 0.45, roughness: 0.38 }
       ]
     }
   },
@@ -159,7 +165,7 @@ const run = async () => {
 
     const normalizedProducts = productsData.map(normalizeProduct)
     const titles = normalizedProducts.map((product) => product.title)
-    const existing = await Product.find({ title: { $in: titles } }).select('_id title model3d').lean()
+    const existing = await Product.find({ title: { $in: titles } }).select('_id title image model3d').lean()
     const existingTitles = new Set(existing.map((product) => product.title))
     const missing = normalizedProducts.filter((product) => !existingTitles.has(product.title))
 
@@ -171,17 +177,29 @@ const run = async () => {
       console.log('no missing products inserted')
     }
 
-    // Backfill optional 3D concept models onto matching existing products safely without overwriting user edits
+    // Backfill optional 3D concept models & replace legacy picsum placeholders with original studio assets
     let updated3d = 0
+    let upgradedMedia = 0
     for (const prod of existing) {
+      const setPayload = {}
       const matched = matchModel3d(prod.title)
       if (matched && (!prod.model3d?.modelUrl || prod.model3d.modelUrl === matched.modelUrl)) {
-        await Product.findByIdAndUpdate(prod._id, { $set: { model3d: matched } })
+        setPayload.model3d = matched
         updated3d += 1
+      }
+      const localStudio = `/studio-assets/${slugifyTitle(prod.title)}.png`
+      if (!prod.image || String(prod.image).includes('picsum.photos')) {
+        setPayload.image = localStudio
+        setPayload.thumbnail = localStudio
+        setPayload.images = [localStudio]
+        upgradedMedia += 1
+      }
+      if (Object.keys(setPayload).length > 0) {
+        await Product.findByIdAndUpdate(prod._id, { $set: setPayload })
       }
     }
     const total3d = await Product.countDocuments({ 'model3d.modelUrl': { $exists: true, $ne: '' } })
-    console.log(`3D-enabled products: ${total3d} (backfilled: ${updated3d})`)
+    console.log(`3D-enabled products: ${total3d} (updated3d: ${updated3d}, studioMediaUpgraded: ${upgradedMedia})`)
 
     const seededOwner = await ensureAdminUser({
       label: 'owner/video admin (SEED_ADMIN_*)',

@@ -76,7 +76,7 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
         key,
         amount: order.amount,
         currency: order.currency,
-        name: 'Aurelia Market (Sandbox)',
+        name: 'NOVORA 3D (Sandbox)',
         description: 'Test-mode payment via Razorpay Sandbox',
         order_id: order.id,
 

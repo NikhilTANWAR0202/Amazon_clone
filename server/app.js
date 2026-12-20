@@ -131,6 +131,19 @@ const clientDistPath = path.join(__dirname, '../client/dist')
 const modelsStaticPath = isProd
   ? path.join(clientDistPath, 'models')
   : path.join(__dirname, '../client/public/models')
+const studioAssetsPath = isProd
+  ? path.join(clientDistPath, 'studio-assets')
+  : path.join(__dirname, '../client/public/studio-assets')
+
+app.use(
+  '/studio-assets',
+  express.static(studioAssetsPath, {
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+    }
+  })
+)
 
 app.use(
   '/models',

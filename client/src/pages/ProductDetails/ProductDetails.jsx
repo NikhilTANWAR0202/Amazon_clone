@@ -134,7 +134,7 @@ export default function ProductDetails() {
 
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   useSeo({
-    title: product ? `${product.title} | Aurelia Market` : 'Product Details | Aurelia Market',
+    title: product ? `${product.title} | NOVORA 3D` : 'Product Details | NOVORA 3D',
     description: product
       ? `${String(product.description || '').slice(0, 120)} Priced at INR ${product.price}.`
       : 'Inspect product specifications, pricing, stock availability, and reviews.',
@@ -151,7 +151,7 @@ export default function ProductDetails() {
             description: product.description,
             image: galleryImages.slice(0, 3),
             sku: product.id,
-            brand: { '@type': 'Brand', name: product.brand || 'Aurelia Market' },
+            brand: { '@type': 'Brand', name: product.brand || 'NOVORA 3D' },
             category: product.category,
             offers: {
               '@type': 'Offer',
@@ -240,7 +240,7 @@ export default function ProductDetails() {
   }
 
   const specs = [
-    { label: 'Brand', value: product.brand || 'Aurelia Market' },
+    { label: 'Brand', value: product.brand || 'NOVORA 3D' },
     { label: 'Category', value: product.category || 'General' },
     { label: 'Availability', value: inStock ? `${product.stock} units in stock` : 'Out of stock' },
     { label: 'SKU', value: product.id },
@@ -313,7 +313,7 @@ export default function ProductDetails() {
                   <div className={`${styles.mainImgWrap} ${isStudio ? styles.studioStage : ''}`}>
                     <img
                       src={activeSrc}
-                      alt={`${product.title} by ${product.brand || 'Aurelia Market'}`}
+                      alt={`${product.title} by ${product.brand || 'NOVORA 3D'}`}
                       width="720"
                       height="540"
                       fetchPriority="high"

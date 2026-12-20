@@ -1,131 +1,62 @@
-# Design System (`DESIGN.md`) — Aurelia Market
+# DESIGN.md — NOVORA 3D (Champagne Edition)
 
-> **Brand Identity:** **Aurelia Market** — *An independent Amazon-inspired full-stack MERN & 3D commerce demonstration (portfolio project, not affiliated with Amazon.com, Inc.).*  
-> **Design Synthesis:** Combines **Amazon-grade shopping utility** (fast search, dense scannable catalog, transparent delivery/stock facts, clear checkout) with **Apple-inspired 3D hardware staging**, **Airbnb-inspired marketplace discovery & sticky buy-box UX**, and **Stripe-inspired tabular-numeric precision** — strictly governed by **Hallmark** anti-AI-slop rules.
-
----
-
-## 1. Visual Direction & Non-Negotiables
-
-### Aesthetic Identity
-- **Navigation chrome:** Deep midnight navy and charcoal ink — familiar commerce trust and unmistakable orientation.
-- **Shopping canvas:** Warm alabaster and crisp gallery surfaces so products and 3D models remain the visual focal point.
-- **Conversion accent:** One controlled warm burnt-orange/amber accent (`--color-accent`) reserved strictly for primary purchase CTAs, active indicators, and search submission.
-- **3D stage:** Soft architectural slate/graphite chamber with controlled warm-amber rim light and grounded contact shadows.
-
-### Explicitly Forbidden (Hallmark Floor Gates)
-- Zero purple-to-blue or cyan-on-dark gradients; zero neon glowing borders or aurora blobs.
-- Zero uppercase micro-eyebrows (`<= 15px` uppercase with wide letter-spacing) above headings or cards.
-- Zero middle-dot metadata chains (`A · B · C`), glued CTA arrows (`Shop now →`), or decorative pulsing dots.
-- Zero nested cards (never put a bordered card inside a bordered card).
-- Zero emoji used as UI icons (use `react-icons` consistently).
-- Zero `transition: all`, zero `100vw`, zero `vh` (use `dvh`/`svh`), zero `overflow-x: hidden` on root (use `overflow-x: clip`).
-- Zero fake discounts, fabricated ratings, or unbacked marketing claims.
+**Brand:** `NOVORA 3D` (`NOVORA` / `SPATIAL COMMERCE`)  
+**Design Edition:** `Champagne Edition`  
+**Tagline:** *A New Dimension of Shopping.*  
+**Single Config Source:** `client/src/config/brand.js` · **Tokens:** `client/src/styles/tokens.css`
 
 ---
 
-## 2. Color System (OKLCH Tokens in `client/src/styles/tokens.css`)
+## 1. Philosophy & Architectural Identity
 
-All component styles consume CSS custom properties exclusively (no raw ad-hoc hex values in JSX/CSS modules):
+NOVORA 3D — Champagne Edition is a timeless, sunlit architectural virtual flagship retail store powered by React Three Fiber and a full-stack MERN backend. It rejects generic marketplace grids, Amazon-style yellow/navy chrome, dark neon gaming clichés, and repetitive black rectangular racks.
 
-| Token | Value (OKLCH / Fallback) | Role | Contrast Notes |
-| :--- | :--- | :--- | :--- |
-| `--color-nav-bg` | `oklch(0.20 0.024 252)` (`#131b26`) | Top navigation bar & dark hero stage | >= 12:1 with `--color-nav-ink` |
-| `--color-nav-sub` | `oklch(0.26 0.022 250)` (`#1f2a38`) | Category bar & admin sidebar | >= 9:1 with `--color-nav-ink` |
-| `--color-nav-ink` | `oklch(0.97 0.006 250)` (`#f4f6f9`) | Primary text on dark chrome | WCAG AAA |
-| `--color-nav-muted` | `oklch(0.80 0.012 250)` (`#bcc5d3`) | Secondary labels on dark chrome | >= 7:1 on `--color-nav-bg` |
-| `--color-canvas` | `oklch(0.975 0.005 85)` (`#f7f6f3`) | Main shopping page background | Tinted warm neutral |
-| `--color-surface` | `oklch(0.995 0.003 85)` (`#fdfcfa`) | Product cards, buy box, modals, admin tables | Clean gallery surface |
-| `--color-surface-subtle` | `oklch(0.955 0.007 250)` (`#eff1f5`) | Image wells, table headers, tinted sections | No border needed |
-| `--color-ink` | `oklch(0.20 0.020 255)` (`#161e2b`) | Primary headings & body copy | >= 14:1 on `--color-surface` |
-| `--color-ink-secondary` | `oklch(0.40 0.018 255)` (`#455164`) | Descriptions & metadata | >= 7.5:1 on `--color-surface` |
-| `--color-ink-muted` | `oklch(0.50 0.015 255)` (`#606d80`) | Captions, hints, old prices | >= 4.9:1 on `--color-surface` (WCAG AA) |
-| `--color-rule` | `oklch(0.88 0.010 250)` (`#d9dee6`) | `1px` hairlines & dividers | Clean separation |
-| `--color-accent` | `oklch(0.62 0.165 48)` (`#c95c0f`) | Primary CTA fill (`#fff` ink = 4.6:1 AA) | Single primary button fill |
-| `--color-accent-hover` | `oklch(0.55 0.165 48)` (`#ad4b08`) | Primary CTA hover/active | >= 5.8:1 with white ink |
-| `--color-accent-soft` | `oklch(0.95 0.045 65)` (`#fdf0df`) | Subtle deal/3D indicator pill bg | Paired with `--color-accent-ink` |
-| `--color-accent-ink` | `oklch(0.42 0.125 48)` (`#7e3505`) | Text on `--color-accent-soft` | >= 7:1 contrast |
-| `--color-focus` | `oklch(0.56 0.18 252)` (`#1f6feb`) | `:focus-visible` `2px` outline (`2px` offset) | >= 4.5:1 contrast |
-| `--color-success` | `oklch(0.48 0.13 155)` (`#137547`) | In-stock / Delivered / Verified states | >= 5.4:1 on light surface |
-| `--color-warning` | `oklch(0.53 0.14 75)` (`#945c00`) | Low-stock / Processing states | >= 5.2:1 on light surface |
-| `--color-danger` | `oklch(0.50 0.19 25)` (`#b92b27`) | Out-of-stock / Destructive / Error states | >= 5.6:1 on light surface |
+Every visual surface — the double-height limestone atrium, the sculpted brushed-champagne `NOVORA` wordmark, recessed arched wall alcoves, curved limestone demonstration tables, bronze-framed glass display vitrines, studio inspection plinth, HUD navigation, Cart, Checkout, and Admin Console — belongs to **one permanent color family and architectural language**.
 
 ---
 
-## 3. Typography
+## 2. Locked Permanent Color System
 
-- **Font families (2 primary + 1 utility monospace):**
-  - Display & UI Sans: `'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` (system fallback loads instantly with zero FOIT; optional Google Fonts swap only if desired — we use crisp system geometric/humanist stack so LCP has zero third-party font blocking and strict CSP stays clean!).
-  - Numeric & Code Utility: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` (for order IDs, SKUs, and JSON specs).
-- **Scale & Line-Height:**
-  - `--text-hero`: `clamp(2rem, 3.6vw, 3.15rem)` · weight `700` · line-height `1.10` · tracking `-0.025em` · `text-wrap: balance`
-  - `--text-section`: `clamp(1.5rem, 2.2vw, 2rem)` · weight `700` · line-height `1.18` · tracking `-0.02em`
-  - `--text-title`: `1.25rem` (`20px`) · weight `600` · line-height `1.3`
-  - `--text-lead`: `1.0625rem` (`17px`) · weight `400` · line-height `1.55`
-  - `--text-body`: `1rem` (`16px`) · weight `400` · line-height `1.55` (max measure `68ch` in prose)
-  - `--text-sm`: `0.875rem` (`14px`) · weight `400` / `600` · line-height `1.45`
-  - `--text-xs`: `0.8125rem` (`13px`) · sentence case, **never tracked uppercase**
-- **Tabular Numerics:** `font-variant-numeric: tabular-nums` is mandatory on every price, strike-through old price, cart subtotal, GST/shipping line, stock count, rating score, and admin KPI.
+| Role | Name | Hex | Proportion / Usage |
+|---|---|---|---|
+| **Main Background** | Warm Ivory | `#F4F0E8` | **70% (with Limestone)** — primary page canvas, sunlit plaster walls, HUD cards |
+| **Architectural Surfaces** | Limestone | `#DED5C5` | Honed slab floors, structural columns, arched surrounds, inspection plinth |
+| **Secondary Surfaces** | Soft Sand | `#E8DFD1` | Inset alcoves, secondary cards, pill fills, studio backdrop shelves |
+| **Subtle Borders** | Sandstone Hairline | `#D0C2AF` | Crisp 1px architectural UI dividers, frame reveals, table rules |
+| **Primary Brand Material** | Champagne | `#B79B76` | Sculpted 3D `NOVORA` wordmark, arch trim, shelf rails, floor inlays |
+| **Dark Accents** | Brushed Bronze | `#806448` | **10% (with Charcoal)** — primary CTA buttons (`#806448` on `#F4F0E8` > 5.1:1 WCAG AA), vitrine mullions, active states |
+| **Typography** | Warm Charcoal | `#292622` | All headings, body copy, prices (`tabular-nums`), dark product accents |
 
----
-
-## 4. Spacing, Layout & Grid System
-
-- **Spacing Scale (`4px` base):** `--space-1: 4px`, `--space-2: 8px`, `--space-3: 12px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`, `--space-10: 40px`, `--space-12: 48px`, `--space-16: 64px`.
-- **Container:** `.container` max-width `1360px`, centered, inline padding `clamp(16px, 3vw, 32px)`. At `1920px`, side gutters breathe while product grids stay capped at `4` columns (never stretching awkwardly wide).
-- **Responsive Breakpoints:**
-  - Mobile: `360px` – `639px` (1-col or compact 2-col catalog, drawer nav, sticky mobile buy bar)
-  - Tablet: `640px` – `1023px` (2–3 col catalog, stacked hero)
-  - Laptop/Desktop: `1024px` – `1920px+` (4-col product grid, 2-col 62%/38% PDP with sticky buy rail, 248px fixed admin sidebar)
-- **Z-Index Ladder:** `--z-base: 1`, `--z-raised: 10`, `--z-dropdown: 100`, `--z-sticky: 200`, `--z-nav: 300`, `--z-modal: 400`, `--z-toast: 500`.
+- **Strictly Forbidden Decorative Colors:** No blue, purple, bright orange, neon green, or unrelated gradients.
+- **Exceptions:** Real products preserve their authentic colors; functional stock/error/warning indicators use muted accessible semantic tones (`#2F6F4E` success, `#8C6223` warning, `#9B3A32` danger).
 
 ---
 
-## 5. Surfaces, Shadows & Radii
+## 3. Architectural Vocabulary (Zero Box Rooms)
 
-- **Surface Ladder:** Canvas (`--color-canvas`) → Tinted Well (`--color-surface-subtle`, no border) → Elevated Card (`--color-surface` + `1px solid var(--color-rule)` OR soft shadow, never heavy border + heavy blur together).
-- **Shadow Tokens:**
-  - `--shadow-sm`: `0 1px 2px oklch(0.20 0.02 255 / 0.06)` (subtle resting elevation)
-  - `--shadow-md`: `0 8px 24px oklch(0.20 0.02 255 / 0.10)` (card hover, dropdowns, sticky buy box)
-  - `--shadow-lg`: `0 18px 44px oklch(0.18 0.025 255 / 0.16)` (modals, quick-view dialog, 3D stage)
-- **Concentric Radii:** `--radius-sm: 6px` (tags, inputs), `--radius-md: 10px` (buttons, inner thumbnails), `--radius-lg: 14px` (cards, buy box), `--radius-xl: 18px` (hero stage, dialogs), `--radius-pill: 9999px` (search bar, filter chips, badges).
-
----
-
-## 6. Components & Control States
-
-- **Buttons (All 8 states: default, hover, `:focus-visible`, `:active`, disabled, loading, error, success):**
-  - **Primary (`.btn-primary`):** Solid `--color-accent`, white text, `44px` min-height (`48px` on PDP buy CTA), `white-space: nowrap`. Only ONE filled primary button per visual group.
-  - **Secondary (`.btn-secondary`):** `--color-surface` fill + `1px solid var(--color-rule)` + `--color-ink` text.
-  - **Ghost / Quiet (`.btn-ghost`):** Transparent fill, tinted hover well.
-  - **Danger (`.btn-danger`):** Outlined or solid `--color-danger` reserved for confirmed destructive actions.
-- **Navigation:**
-  - Single-row `64px` primary header (`--color-nav-bg`): Brand mark + independent demo subtitle, pill search bar with instant dropdown suggestions, Account menu, Orders, Wishlist badge, Cart badge, and mobile drawer toggle.
-  - Clean `42px` secondary category strip (`--color-nav-sub`) with horizontal scroll on mobile (zero right-edge clipping at `360px`–`1920px`).
-- **Product Cards:**
-  - Pure CSS interactions (zero per-card WebGL canvases).
-  - Fixed `4 / 3` media well (`--color-surface-subtle`) with subtle `scale(1.03)` image hover and optional restrained CSS tilt (`±2.5deg` max on desktop pointer hover, disabled on touch & `prefers-reduced-motion`).
-  - Top-left restrained badge only when true (`3D View` if `model3d.modelUrl` exists, or real discount % when `oldPrice > price`). Top-right `36px` circular wishlist toggle (`44px` hit area via padding).
-  - Concise 4-line body: Brand, 2-line clamped Title, Ink rating + review count, tabular Price + stock status, full-width Add to Cart + Quick View trigger.
-- **Admin Dashboard:**
-  - Clean operational light-surface workspace with `248px` dark slate sidebar (`--color-nav-bg`), **zero unnecessary 3D animations**, crisp KPI cards with `tabular-nums`, inline SVG data charts driven by real MongoDB aggregations, search/filter/pagination controls, and native `<dialog>` delete confirmation modal.
+1. **Double-Height Vaulted Skylight Atrium (`9.5m` ceiling):** Coffered daylight skylight bays with warm recessed architectural coves pouring natural daylight across honed limestone flooring.
+2. **Curved Architectural Limestone Apse Walls:** Sweeping curved perimeter geometry replacing flat box corners; selective warm fluted-oak accent paneling strictly inside recessed feature alcoves (never across every wall).
+3. **Monumental Arched Entrance Vestibule:** Deep limestone portal arch with chamfered stone piers, tall clear low-iron glass sidelights framed in slim brushed bronze, natural daylight glow, and a clear sightline into the illuminated flagship interior.
+4. **3D Brand Sculpture (`NOVORA` / `SPATIAL COMMERCE`):** Wide-tracked, refined thin-extrusion (`0.08m` depth, subtle `0.014m` bevels) brushed satin champagne metal (`#C8AE8A` / `#B79B76`) with subtle metallic specular reflection, right-click & left-drag + touch inertia, and gentle spring-return.
+5. **Diverse Integrated Display Fixtures (Zero Identical Black Frames):**
+   - **Recessed Arched Wall Alcoves** with thick rounded floating limestone shelves and hidden warm LED wash coves (Electronics & Audio).
+   - **Curved Sculptural Limestone & Champagne Demonstration Table** with honed travertine top and angled device risers (Laptops & Mobiles).
+   - **Bronze-Framed Low-Iron Glass Display Vitrines & Museum Gallery Stands** on monolithic limestone bases (Cameras, Gaming, Fashion & Home).
+6. **Multi-Tiered Studio Inspection Plinth:** Chamfered limestone stepped base, recessed brushed-champagne shadow reveal, soft ambient halo, 3-point + rim studio lighting, and soft floor contact shadows.
 
 ---
 
-## 7. Motion & 3D Presentation Guidelines
+## 4. Typography & UI Restraint
 
-- **Motion Tokens:** `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, `--dur-fast: 140ms`, `--dur-med: 240ms`. Animate ONLY `transform` and `opacity` (and subtle `box-shadow`). Never block clicks or checkout actions.
-- **Reduced Motion:** Global `@media (prefers-reduced-motion: reduce)` disables transforms, floating animations, shader motion, and smooth-scroll; 3D viewer defaults to static angle (`autoRotate = false`).
-- **3D Product Presentation:**
-  - **Hero Stage:** One lazy-loaded WebGL canvas containing the featured Sculta GLB product (subtle float + pointer parallax) over a lean custom navy/amber `ShaderMaterial` backdrop. Immediately paints a crisp static fallback poster first so LCP stays fast; falls back cleanly to static stage if WebGL is unavailable or reduced motion is active.
-  - **PDP Interactive Viewer:** Tab/toggle between **Photo Gallery** (default LCP-safe view, always available!) and **Interactive 3D View** (lazy-loads R3F chunk on demand). Controls: drag 360° orbit, pinch/scroll zoom, auto-rotate toggle, Reset Camera, Fullscreen, and Finish/Color switcher for supported materials, plus clear **"Interactive 3D Concept Model"** disclosure note and keyboard/accessible alternative note.
-  - **Resource Hygiene:** Cap `dpr={[1, 1.5]}`, pause offscreen via `IntersectionObserver`, and dispose geometries/materials on unmount.
+- **Display / Architectural Headings:** Editorial high-contrast serif (`"Didot", "Bodoni 72", "Iowan Old Style", Georgia, serif`) with generous letter spacing for `NOVORA` and department titles.
+- **Interface & Commerce Copy:** Clean geometric system sans (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`) with `font-variant-numeric: tabular-nums` on every price, stock figure, and KPI.
+- **Minimal Navigation Bar:** Single clean floating architectural rail: `NOVORA` · `Explore` · `Departments` · `Search` · `Account` · `Cart`. Zero prototype concept switchers, zero numbered stage bars, zero oversized instruction banners.
+- **Radii & Elevation:** Architectural restraint (`4px–12px` corners, hairline `#D0C2AF` borders, soft environmental shadows — no excessive blur glassmorphism or neon glows).
 
 ---
 
-## 8. Accessibility (WCAG 2.2 AA)
+## 5. Responsive, Accessibility & Performance Guardrails
 
-- Skip-to-content link, semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, single `<h1>` per page.
-- Minimum `4.5:1` contrast for normal text and `3:1` for large text/UI controls/focus outlines (`2px solid var(--color-focus)`).
-- Minimum `44x44px` touch targets for primary mobile buttons and controls; full keyboard accessibility (`Tab`, `Enter`, `Escape` closing dialogs/drawers/dropdowns).
-- Explicit `<label htmlFor>` associations, `aria-invalid`, `aria-live="polite"` status regions for cart/search/form feedback, and 3-class image `alt` discipline.
+- **Dedicated Mobile Composition (`390×844`):** Adjusted FOV & camera pull-back so products remain large and centered, single compact top bar, bottom-sheet inspection drawer that never covers the 3D model, `>= 44px` touch targets, and zero horizontal overflow.
+- **Adaptive Quality Levels (`Low` / `Medium` / `High`):** Adjusts `dpr`, shadow-map resolution, environment resolution, and contact shadows without altering the Champagne Edition architectural design.
+- **Accessible Classic Shopping Mode & SEO:** Full accessible HTML storefront (`/products`, `/product/:id`, `/cart`, `/checkout`, `/admin`) sharing the exact same Champagne Edition tokens, dynamic SSR JSON-LD, `/robots.txt`, `/sitemap.xml`, `prefers-reduced-motion` support, and automatic WebGL fallback.
