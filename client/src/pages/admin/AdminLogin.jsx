@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import useSeo from '../../hooks/useSeo'
 import styles from './AdminLogin.module.css'
 
 export default function AdminLogin() {
+  useSeo({ title: 'Admin Sign In | Aurelia Market', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { adminLogin } = useAuth()
   const [email, setEmail] = useState('')

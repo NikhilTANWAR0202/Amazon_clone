@@ -1,12 +1,20 @@
-import { FaUserCircle } from "react-icons/fa";
-import styles from './Admin.module.css';
+import { FaUserCircle } from 'react-icons/fa'
+import { useAuth } from '../../context/AuthContext'
+import styles from './Admin.module.css'
 
 function Navbar() {
-  const userRaw = localStorage.getItem("user")
-  const user = userRaw ? JSON.parse(userRaw) : null
+  const { user: authUser } = useAuth()
+  let fallback = null
+  try {
+    const raw = localStorage.getItem('user')
+    fallback = raw ? JSON.parse(raw) : null
+  } catch {
+    fallback = null
+  }
+  const user = authUser || fallback
 
   return (
-    <div className={styles.adminTopbar}>
+    <header className={styles.adminTopbar}>
       <div className={styles.adminTopbarDate}>
         {new Date().toLocaleDateString('en-IN', {
           weekday: 'long',
@@ -17,14 +25,14 @@ function Navbar() {
       </div>
 
       <div className={styles.adminUserProfile}>
-        <FaUserCircle size={26} color="#131921" />
+        <FaUserCircle size={26} color="#131b26" aria-hidden="true" />
         <div>
-          <div>{user?.name || 'Admin'}</div>
-          <div>{user?.email || ''}</div>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>{user?.name || user?.firstName || 'Administrator'}</div>
+          <div style={{ fontSize: 12, color: '#606d80' }}>{user?.email || 'Role: admin'}</div>
         </div>
       </div>
-    </div>
+    </header>
   )
 }
 
-export default Navbar;
+export default Navbar

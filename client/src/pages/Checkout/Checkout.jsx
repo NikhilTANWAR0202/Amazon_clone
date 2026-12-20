@@ -2,20 +2,22 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
+import useSeo from '../../hooks/useSeo'
 import api from '../../services/api'
 import { formatCurrency } from '../../utils/currency'
 import styles from './Checkout.module.css'
 import RazorpayCheckout from './RazorpayCheckout'
 
 const paymentMethods = [
-  { type: 'card', label: 'Credit or debit card' },
-  { type: 'upi', label: 'Scan and Pay with UPI' },
-  { type: 'netbanking', label: 'Net Banking' },
-  { type: 'razorpay', label: 'Razorpay / UPI / Card / Wallet' },
-  { type: 'cod', label: 'Cash on Delivery' }
+  { type: 'cod', label: 'Cash on Delivery (Demo Order)' },
+  { type: 'razorpay', label: 'Razorpay Sandbox (Test Payment Mode)' },
+  { type: 'card', label: 'Credit / Debit Card (Demo Sandbox)' },
+  { type: 'upi', label: 'UPI Payment (Demo Sandbox)' }
 ]
 
 export default function Checkout() {
+  useSeo({ title: 'Checkout | Aurelia Market', robots: 'noindex, nofollow' })
+
   const { cart, clearCart, setShippingAddress, setPaymentMethod } = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -37,7 +39,7 @@ export default function Checkout() {
   })
 
   const [selectedPayment, setSelectedPayment] = useState(
-    cart.paymentMethod?.type || 'card'
+    cart.paymentMethod?.type || 'cod'
   )
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export default function Checkout() {
   }, [cart.items])
 
   const gst = Number((subtotal * 0.18).toFixed(2))
-  const shipping = subtotal > 500 ? 0 : 25
+  const shipping = subtotal >= 999 ? 0 : subtotal > 0 ? 49 : 0
   const total = Number((subtotal + gst + shipping).toFixed(2))
 
   const handleAddressChange = (e) => {
@@ -210,10 +212,10 @@ export default function Checkout() {
           <div className={styles.successCard}>
             <div className={styles.successCircle}>✓</div>
 
-            <h2>Order Placed Successfully! 🎉</h2>
+            <h2>Order Placed Successfully</h2>
 
-            <p>Your order has been placed successfully.</p>
-            <p>Thank you for shopping with Amazon Clone.</p>
+            <p>Your order has been verified and saved on the server.</p>
+            <p>Thank you for testing Aurelia Market.</p>
 
             <div className={styles.successLoader}></div>
 
@@ -321,6 +323,9 @@ export default function Checkout() {
         {/* Payment Section */}
         <div className={styles.checkoutSection}>
           <h3 className={styles.checkoutStepTitle}>Payment method</h3>
+          <p className={styles.checkoutSubtitle}>
+            Portfolio sandbox checkout: no real money is charged. Order pricing, 18% GST, shipping, and inventory are verified server-side.
+          </p>
 
           <div className={styles.paymentOptions}>
             {paymentMethods.map((method) => (

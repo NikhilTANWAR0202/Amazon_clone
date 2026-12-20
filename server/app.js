@@ -3,10 +3,12 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import express from 'express'
 import rateLimit from 'express-rate-limit'
+import fs from 'fs'
 import helmet from 'helmet'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { errorHandler, notFound } from './middleware/errorMiddleware.js'
+import { createCsrfOriginGuard, sanitizeInputs } from './middleware/securityMiddleware.js'
 import adminRoutes from './routes/adminRoutes.js'
 import authRoutes from './routes/authRoutes.js'
 import cartRoutes from './routes/cartRoutes.js'
@@ -15,6 +17,8 @@ import paymentRoutes from './routes/paymentRoutes.js'
 import productRoutes from './routes/productRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
 import userRoutes from './routes/userRoutes.js'
+import asyncHandler from './utils/asyncHandler.js'
+import { buildRobotsTxt, buildSitemapXml, getPublicOrigin, injectSeoIntoHtml } from './utils/seoInjector.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -30,22 +34,26 @@ app.use(
   helmet({
     crossOriginEmbedderPolicy: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
         imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-        scriptSrc: ["'self'", "'unsafe-inline'", 'https://checkout.razorpay.com'],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", 'https://checkout.razorpay.com'],
         styleSrc: ["'self'", "'unsafe-inline'"],
         frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com'],
-        connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com'],
+        connectSrc: ["'self'", 'blob:', 'https://api.razorpay.com', 'https://lumberjack.razorpay.com'],
+        workerSrc: ["'self'", 'blob:'],
         upgradeInsecureRequests: isProd && isHttpsClient ? [] : null
       }
     }
   })
 )
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+
+app.use(express.json({ limit: '1mb' }))
+app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 app.use(cookieParser())
+app.use(sanitizeInputs)
 
 const normalizeOrigin = (val) => (val || '').trim().replace(/\/+$/, '')
 const allowedOrigins = [
@@ -64,16 +72,25 @@ app.use('/api', (req, res, next) => {
       if (!isProd && /^http:\/\/localhost:\d+$/.test(clean)) return callback(null, true)
       try {
         if (reqHost && new URL(clean).host === reqHost) return callback(null, true)
-      } catch (e) {}
+      } catch {
+        // invalid Origin header
+      }
       callback(new Error('Not allowed by CORS'))
     },
     credentials: true
   })(req, res, next)
 })
 
+app.use('/api', createCsrfOriginGuard({ allowedOrigins, isProd }))
+
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))
 
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 300 })
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 300,
+  standardHeaders: true,
+  legacyHeaders: false
+})
 app.use('/api', limiter)
 
 app.use('/api/auth', authRoutes)
@@ -86,18 +103,72 @@ app.use('/api/payment', paymentRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/orders', orderRoutes)
 
-// Serve uploaded files (matches uploadMiddleware.js destination) before SPA fallback
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')))
+// SEO discovery routes
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(buildRobotsTxt(getPublicOrigin(req)))
+})
+
+app.get(
+  '/sitemap.xml',
+  asyncHandler(async (req, res) => {
+    const xml = await buildSitemapXml(getPublicOrigin(req))
+    res.type('application/xml').send(xml)
+  })
+)
+
+// Uploaded product images with nosniff header
+app.use(
+  '/uploads',
+  express.static(path.join(process.cwd(), 'uploads'), {
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      res.setHeader('Cache-Control', 'public, max-age=86400')
+    }
+  })
+)
 
 const clientDistPath = path.join(__dirname, '../client/dist')
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(clientDistPath))
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) return next()
-    res.sendFile(path.join(clientDistPath, 'index.html'))
+const modelsStaticPath = isProd
+  ? path.join(clientDistPath, 'models')
+  : path.join(__dirname, '../client/public/models')
+
+app.use(
+  '/models',
+  express.static(modelsStaticPath, {
+    setHeaders: (res, filePath) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      if (filePath.endsWith('.glb')) {
+        res.setHeader('Content-Type', 'model/gltf-binary')
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
+    }
   })
+)
+
+if (isProd) {
+  app.use(
+    express.static(clientDistPath, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        }
+      }
+    })
+  )
+
+  app.get(
+    '*',
+    asyncHandler(async (req, res, next) => {
+      if (req.path.startsWith('/api')) return next()
+      const indexPath = path.join(clientDistPath, 'index.html')
+      const template = fs.readFileSync(indexPath, 'utf8')
+      const { status, html } = await injectSeoIntoHtml(template, req)
+      res.status(status).type('text/html').send(html)
+    })
+  )
 } else {
-  app.get('/', (req, res) => res.json({ status: 'ok' }))
+  app.get('/', (req, res) => res.json({ status: 'ok', mode: process.env.NODE_ENV || 'development' }))
 }
 
 app.use(notFound)

@@ -64,9 +64,6 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
 
       // Create order on backend
       const response = await api.post('/payment/create-order', { amount })
-
-console.log('Razorpay response:', response.data)
-
       const { order, key } = response.data
 
       if (!order || !order.id || !key) {
@@ -79,8 +76,8 @@ console.log('Razorpay response:', response.data)
         key,
         amount: order.amount,
         currency: order.currency,
-        name: 'Amazon Clone',
-        description: 'Secure online payment using Razorpay',
+        name: 'Aurelia Market (Sandbox)',
+        description: 'Test-mode payment via Razorpay Sandbox',
         order_id: order.id,
 
         prefill: {
@@ -156,7 +153,7 @@ console.log('Razorpay response:', response.data)
         onClick={handlePayment}
         disabled={loading}
       >
-        {loading ? 'Opening Razorpay...' : 'Pay with Razorpay'}
+        {loading ? 'Opening Razorpay Sandbox...' : 'Pay with Razorpay (Test Mode)'}
       </button>
     </div>
   )

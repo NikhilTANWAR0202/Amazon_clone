@@ -2,6 +2,7 @@ import { useContext, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import ProductGrid from '../../components/ProductGrid/ProductGrid'
 import { ProductContext } from '../../context/ProductContext'
+import useSeo from '../../hooks/useSeo'
 
 function useQuery(){
   return new URLSearchParams(useLocation().search)
@@ -9,6 +10,7 @@ function useQuery(){
 
 export default function SearchResults(){
   const q = useQuery().get('q') || ''
+  useSeo({ title: q ? `Search: ${q} | Aurelia Market` : 'Search | Aurelia Market', robots: 'noindex, follow' })
   const { products, loading } = useContext(ProductContext)
 
   const results = useMemo(()=>{

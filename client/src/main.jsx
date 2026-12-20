@@ -1,25 +1,38 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { Toaster } from 'react-hot-toast'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { ProductProvider } from './context/ProductContext'
 import { WishlistProvider } from './context/WishlistContext'
-import './styles/global.module.css'
+import './styles/global.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ProductProvider>
-      <WishlistProvider>
+    <AuthProvider>
+      <ProductProvider>
         <CartProvider>
-          <AuthProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-          </AuthProvider>
+          <WishlistProvider>
+            <BrowserRouter>
+              <App />
+              <Toaster
+                position="bottom-right"
+                toastOptions={{
+                  duration: 2800,
+                  style: {
+                    background: '#161e2b',
+                    color: '#f4f6f9',
+                    borderRadius: '10px',
+                    fontSize: '14px'
+                  }
+                }}
+              />
+            </BrowserRouter>
+          </WishlistProvider>
         </CartProvider>
-      </WishlistProvider>
-    </ProductProvider>
+      </ProductProvider>
+    </AuthProvider>
   </React.StrictMode>
 )

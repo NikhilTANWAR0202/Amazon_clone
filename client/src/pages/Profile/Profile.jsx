@@ -2,9 +2,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import useSeo from '../../hooks/useSeo'
 import styles from './Profile.module.css'
 
 export default function Profile(){
+  useSeo({ title: 'My Account | Aurelia Market', robots: 'noindex, nofollow' })
   const { user, updateProfile } = useAuth()
   const [editing, setEditing] = useState(false)
   const [formState, setFormState] = useState({ firstName:'', lastName:'', phone:'' })

@@ -9,9 +9,14 @@ export const AuthProvider = ({ children }) => {
 
   const fetchProfile = async () => {
     try {
-      const res = await api.get('/auth/profile')
-      setUser(res.data.user)
-    } catch (err) {
+      const res = await api.get('/auth/session')
+      if (res.data?.authenticated && res.data?.user) {
+        setUser(res.data.user)
+      } else {
+        setUser(null)
+        localStorage.removeItem('token')
+      }
+    } catch {
       setUser(null)
       localStorage.removeItem('token')
     } finally {

@@ -1,0 +1,495 @@
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import { after, before, describe, it } from 'node:test'
+import bcrypt from 'bcryptjs'
+import mongoose from 'mongoose'
+
+// Configure isolated test environment BEFORE importing app
+const TEST_DB = process.env.TEST_MONGO_URI || 'mongodb://127.0.0.1:27017/amazon_clone_3d_unit_test'
+process.env.MONGO_URI = TEST_DB
+process.env.JWT_SECRET = 'test_only_jwt_secret_not_for_production_1234567890'
+process.env.RAZORPAY_KEY_SECRET = 'test_only_razorpay_hmac_secret_123456'
+process.env.NODE_ENV = 'test'
+process.env.CLIENT_URL = 'http://localhost:5173'
+
+const { default: app } = await import('../app.js')
+const { default: User } = await import('../models/User.js')
+const { default: Product } = await import('../models/Product.js')
+const { default: Order } = await import('../models/Order.js')
+const { default: Cart } = await import('../models/Cart.js')
+const { default: Review } = await import('../models/Review.js')
+
+let server
+let baseUrl = ''
+
+const request = async (path, { method = 'GET', body, headers = {}, cookie = '' } = {}) => {
+  const finalHeaders = { ...headers }
+  let payload
+  if (body !== undefined && !(body instanceof FormData)) {
+    finalHeaders['Content-Type'] = 'application/json'
+    payload = JSON.stringify(body)
+  } else if (body instanceof FormData) {
+    payload = body
+  }
+  if (cookie) finalHeaders.Cookie = cookie
+
+  const res = await fetch(`${baseUrl}${path}`, {
+    method,
+    headers: finalHeaders,
+    body: payload
+  })
+
+  const setCookie = res.headers.getSetCookie ? res.headers.getSetCookie() : []
+  const contentType = res.headers.get('content-type') || ''
+  const data = contentType.includes('application/json') ? await res.json() : await res.text()
+  return { status: res.status, headers: res.headers, setCookie, data }
+}
+
+const cookieHeader = (setCookieArr) =>
+  setCookieArr.map((c) => c.split(';')[0]).join('; ')
+
+describe('Aurelia Market Backend API, Security & SEO Integration Tests', () => {
+  let adminCookie = ''
+  let customerCookie = ''
+  let customer2Cookie = ''
+  let seededProduct
+  let createdOrderId
+
+  before(async () => {
+    await mongoose.connect(TEST_DB)
+    await Promise.all([
+      User.deleteMany({}),
+      Product.deleteMany({}),
+      Order.deleteMany({}),
+      Cart.deleteMany({}),
+      Review.deleteMany({})
+    ])
+
+    // Create isolated test admin directly
+    const adminHash = await bcrypt.hash('TestAdmin#2026!', 10)
+    await User.create({
+      firstName: 'Test',
+      lastName: 'Admin',
+      name: 'Test Admin',
+      email: 'admin.unit@test.local',
+      password: adminHash,
+      role: 'admin'
+    })
+
+    // Seed two products: one with 3D model, one low-stock for oversell test
+    seededProduct = await Product.create({
+      name: 'Aurelia Studio Pro Headphones',
+      title: 'Aurelia Studio Pro Headphones',
+      brand: 'Aurelia Audio',
+      category: 'Audio',
+      price: 2499,
+      oldPrice: 2999,
+      stock: 5,
+      description: 'Active noise cancelling over-ear headphones with 3D concept viewer.',
+      image: '/models/posters/headphones.png',
+      images: ['/models/posters/headphones.png'],
+      thumbnail: '/models/posters/headphones.png',
+      featured: true,
+      isFeatured: true,
+      model3d: {
+        modelUrl: '/models/headphones.glb',
+        posterUrl: '/models/posters/headphones.png',
+        label: 'Interactive 3D Concept Model',
+        scale: 7.8,
+        cameraPosition: [0, 0.25, 3.2],
+        variants: [{ name: 'Midnight Navy', color: '#212936', metalness: 0.65, roughness: 0.28 }]
+      }
+    })
+
+    await Product.create({
+      name: 'Budget USB Cable',
+      title: 'Budget USB Cable',
+      brand: 'Aurelia Basics',
+      category: 'Accessories',
+      price: 299,
+      stock: 2,
+      description: 'Braided USB-C cable.',
+      image: '/models/posters/smartphone.png',
+      images: ['/models/posters/smartphone.png'],
+      thumbnail: '/models/posters/smartphone.png'
+    })
+
+    await new Promise((resolve) => {
+      server = app.listen(0, '127.0.0.1', () => {
+        const addr = server.address()
+        baseUrl = `http://127.0.0.1:${addr.port}`
+        resolve()
+      })
+    })
+  })
+
+  after(async () => {
+    if (server) {
+      await new Promise((resolve) => server.close(resolve))
+    }
+    await mongoose.connection.dropDatabase()
+    await mongoose.disconnect()
+  })
+
+  describe('1. Health & SEO Endpoints', () => {
+    it('GET /api/health returns 200 ok', async () => {
+      const res = await request('/api/health')
+      assert.equal(res.status, 200)
+      assert.equal(res.data.status, 'ok')
+    })
+
+    it('GET /robots.txt disallows private & admin routes and points to sitemap', async () => {
+      const res = await request('/robots.txt')
+      assert.equal(res.status, 200)
+      assert.match(res.data, /Disallow: \/admin/)
+      assert.match(res.data, /Disallow: \/cart/)
+      assert.match(res.data, /Disallow: \/checkout/)
+      assert.match(res.data, /Sitemap: .+\/sitemap\.xml/)
+    })
+
+    it('GET /sitemap.xml returns valid XML containing seeded products and zero private routes', async () => {
+      const res = await request('/sitemap.xml')
+      assert.equal(res.status, 200)
+      assert.match(res.headers.get('content-type') || '', /xml/)
+      assert.match(res.data, new RegExp(`/product/${seededProduct._id}`))
+      assert.doesNotMatch(res.data, /\/admin/)
+      assert.doesNotMatch(res.data, /\/checkout/)
+    })
+
+    it('GET /models/headphones.glb serves GLB with model/gltf-binary content type', async () => {
+      const res = await request('/models/headphones.glb')
+      assert.equal(res.status, 200)
+      assert.match(res.headers.get('content-type') || '', /model\/gltf-binary/)
+    })
+  })
+
+  describe('2. Authentication, Password Security & RBAC', () => {
+    it('registers a customer, hashes password with bcrypt, and sets HttpOnly cookie', async () => {
+      const res = await request('/api/auth/register', {
+        method: 'POST',
+        body: {
+          firstName: 'Asha',
+          lastName: 'Verma',
+          email: 'asha.customer@test.local',
+          password: 'CustomerPass#123'
+        }
+      })
+      assert.equal(res.status, 201)
+      assert.equal(res.data.user.role, 'user')
+      assert.equal(res.data.user.password, undefined)
+      assert.ok(res.setCookie.some((c) => c.includes('token=') && c.includes('HttpOnly')))
+      customerCookie = cookieHeader(res.setCookie)
+
+      const dbUser = await User.findOne({ email: 'asha.customer@test.local' })
+      assert.ok(dbUser.password.startsWith('$2a$') || dbUser.password.startsWith('$2b$'))
+      assert.notEqual(dbUser.password, 'CustomerPass#123')
+    })
+
+    it('rejects duplicate registration with 400', async () => {
+      const res = await request('/api/auth/register', {
+        method: 'POST',
+        body: {
+          firstName: 'Asha',
+          lastName: 'Duplicate',
+          email: 'asha.customer@test.local',
+          password: 'CustomerPass#123'
+        }
+      })
+      assert.equal(res.status, 400)
+    })
+
+    it('registers a second customer for IDOR ownership testing', async () => {
+      const res = await request('/api/auth/register', {
+        method: 'POST',
+        body: {
+          firstName: 'Rohan',
+          lastName: 'Mehta',
+          email: 'rohan.customer@test.local',
+          password: 'CustomerPass#456'
+        }
+      })
+      assert.equal(res.status, 201)
+      customer2Cookie = cookieHeader(res.setCookie)
+    })
+
+    it('rejects invalid credentials with 401', async () => {
+      const res = await request('/api/auth/login', {
+        method: 'POST',
+        body: { email: 'asha.customer@test.local', password: 'WrongPassword!' }
+      })
+      assert.equal(res.status, 401)
+    })
+
+    it('blocks unauthenticated access to protected routes with 401', async () => {
+      const res = await request('/api/auth/profile')
+      assert.equal(res.status, 401)
+    })
+
+    it('blocks customer from admin login (403) and admin endpoints (403)', async () => {
+      const adminLoginRes = await request('/api/auth/admin/login', {
+        method: 'POST',
+        body: { email: 'asha.customer@test.local', password: 'CustomerPass#123' }
+      })
+      assert.equal(adminLoginRes.status, 403)
+
+      const statsRes = await request('/api/admin/stats', { cookie: customerCookie })
+      assert.equal(statsRes.status, 403)
+    })
+
+    it('blocks hardcoded admin@gmail.com backdoor attempt', async () => {
+      const res = await request('/api/auth/admin/login', {
+        method: 'POST',
+        body: { email: 'admin@gmail.com', password: 'anypassword' }
+      })
+      assert.equal(res.status, 401)
+    })
+
+    it('prevents mass-assignment privilege escalation on PUT /api/auth/profile', async () => {
+      const res = await request('/api/auth/profile', {
+        method: 'PUT',
+        cookie: customerCookie,
+        body: { firstName: 'AshaUpdated', role: 'admin', isBlocked: false }
+      })
+      assert.equal(res.status, 200)
+      assert.equal(res.data.user.role, 'user')
+      const dbUser = await User.findOne({ email: 'asha.customer@test.local' })
+      assert.equal(dbUser.role, 'user')
+    })
+
+    it('sanitizes NoSQL $ne operator injection in login body', async () => {
+      const res = await request('/api/auth/login', {
+        method: 'POST',
+        body: { email: { $ne: null }, password: { $ne: null } }
+      })
+      assert.ok(res.status === 400 || res.status === 401)
+    })
+
+    it('allows real admin login and grants access to /api/admin/stats', async () => {
+      const res = await request('/api/auth/admin/login', {
+        method: 'POST',
+        body: { email: 'admin.unit@test.local', password: 'TestAdmin#2026!' }
+      })
+      assert.equal(res.status, 200)
+      assert.equal(res.data.user.role, 'admin')
+      adminCookie = cookieHeader(res.setCookie)
+
+      const statsRes = await request('/api/admin/stats', { cookie: adminCookie })
+      assert.equal(statsRes.status, 200)
+      assert.equal(statsRes.data.stats.totalProducts, 2)
+      assert.equal(statsRes.data.stats.models3dCount, 1)
+    })
+  })
+
+  describe('3. Products, Search Regex Safety, 3D Filtering & Admin CRUD', () => {
+    it('handles hostile regex characters in search query without 500 error', async () => {
+      const res = await request('/api/products?q=' + encodeURIComponent('([a-z+]+$'))
+      assert.equal(res.status, 200)
+      assert.ok(Array.isArray(res.data.products))
+    })
+
+    it('filters 3D-enabled products via ?has3d=true', async () => {
+      const res = await request('/api/products?has3d=true')
+      assert.equal(res.status, 200)
+      assert.equal(res.data.products.length, 1)
+      assert.equal(res.data.products[0].model3d.modelUrl, '/models/headphones.glb')
+    })
+
+    it('admin creates, updates (including 3D model), and deletes a product', async () => {
+      const createRes = await request('/api/admin/products', {
+        method: 'POST',
+        cookie: adminCookie,
+        body: {
+          name: 'Test Mechanical Keyboard',
+          brand: 'Aurelia',
+          category: 'Electronics',
+          price: 4999,
+          stock: 10,
+          description: 'Tactile keyboard for testing.',
+          image: '/models/posters/laptop.png',
+          model3d: { modelUrl: '/models/laptop.glb', posterUrl: '/models/posters/laptop.png' }
+        }
+      })
+      assert.equal(createRes.status, 201)
+      const createdId = createRes.data.product._id
+      assert.equal(createRes.data.product.model3d.modelUrl, '/models/laptop.glb')
+
+      const updateRes = await request(`/api/admin/products/${createdId}`, {
+        method: 'PUT',
+        cookie: adminCookie,
+        body: { price: 4599, stock: 12, model3d: null }
+      })
+      assert.equal(updateRes.status, 200)
+      assert.equal(updateRes.data.product.price, 4599)
+      assert.equal(updateRes.data.product.model3d, undefined)
+
+      const delRes = await request(`/api/admin/products/${createdId}`, {
+        method: 'DELETE',
+        cookie: adminCookie
+      })
+      assert.equal(delRes.status, 200)
+    })
+
+    it('rejects non-image file upload via Multer MIME filter', async () => {
+      const fd = new FormData()
+      fd.append('image', new Blob(['#!/bin/sh\necho pwn'], { type: 'text/plain' }), 'evil.sh')
+      const res = await request(`/api/admin/products/${seededProduct._id}/image`, {
+        method: 'POST',
+        cookie: adminCookie,
+        body: fd
+      })
+      assert.equal(res.status, 400)
+    })
+  })
+
+  describe('4. Cart, Server-Side Price Integrity, Atomic Inventory & Order Ownership', () => {
+    it('rejects invalid cart quantity (0 or negative)', async () => {
+      const res = await request('/api/cart/add', {
+        method: 'POST',
+        cookie: customerCookie,
+        body: { productId: String(seededProduct._id), qty: -5 }
+      })
+      assert.equal(res.status, 400)
+    })
+
+    it('recomputes price, GST (18%), shipping server-side — ignoring tampered client price/total/paymentStatus', async () => {
+      const res = await request('/api/orders', {
+        method: 'POST',
+        cookie: customerCookie,
+        body: {
+          items: [
+            {
+              productId: String(seededProduct._id),
+              title: 'Hacked ₹1 Item',
+              price: 1, // TAMPERED! Real price is 2499
+              quantity: 2
+            }
+          ],
+          address: {
+            fullName: 'Asha Verma',
+            addressLine1: '14 MG Road',
+            city: 'Bengaluru',
+            state: 'Karnataka',
+            zip: '560001',
+            phone: '9876543210'
+          },
+          paymentMethod: 'Cash on Delivery',
+          paymentStatus: 'Paid', // TAMPERED! Must become Pending without valid Razorpay HMAC
+          gst: 0,
+          shippingCost: 0,
+          total: 2 // TAMPERED!
+        }
+      })
+      assert.equal(res.status, 201)
+      const order = res.data.order
+      createdOrderId = order._id
+
+      // Expected: subtotal = 2499 * 2 = 4998; GST 18% = 899.64; shipping = 0 (>= 999); total = 5897.64
+      assert.equal(order.items[0].price, 2499)
+      assert.equal(order.gst, 899.64)
+      assert.equal(order.shippingCost, 0)
+      assert.equal(order.total, 5897.64)
+      assert.equal(order.paymentStatus, 'Pending')
+
+      // Verify atomic inventory decrement (5 -> 3)
+      const updatedProd = await Product.findById(seededProduct._id)
+      assert.equal(updatedProd.stock, 3)
+    })
+
+    it('rejects oversell order cleanly without causing negative inventory', async () => {
+      const res = await request('/api/orders', {
+        method: 'POST',
+        cookie: customerCookie,
+        body: {
+          items: [{ productId: String(seededProduct._id), quantity: 10 }],
+          address: {
+            fullName: 'Asha Verma',
+            addressLine1: '14 MG Road',
+            city: 'Bengaluru',
+            state: 'Karnataka',
+            zip: '560001',
+            phone: '9876543210'
+          },
+          paymentMethod: 'Cash on Delivery'
+        }
+      })
+      assert.equal(res.status, 400)
+      assert.match(res.data.message, /Insufficient stock/i)
+      const checkProd = await Product.findById(seededProduct._id)
+      assert.equal(checkProd.stock, 3)
+    })
+
+    it('marks paymentStatus Paid ONLY when Razorpay HMAC-SHA256 signature verifies', async () => {
+      const orderId = 'order_test_999'
+      const paymentId = 'pay_test_999'
+      const validSig = crypto
+        .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+        .update(`${orderId}|${paymentId}`)
+        .digest('hex')
+
+      const res = await request('/api/orders', {
+        method: 'POST',
+        cookie: customerCookie,
+        body: {
+          items: [{ productId: String(seededProduct._id), quantity: 1 }],
+          address: {
+            fullName: 'Asha Verma',
+            addressLine1: '14 MG Road',
+            city: 'Bengaluru',
+            state: 'Karnataka',
+            zip: '560001',
+            phone: '9876543210'
+          },
+          paymentMethod: 'Razorpay',
+          paymentInfo: { orderId, paymentId, signature: validSig }
+        }
+      })
+      assert.equal(res.status, 201)
+      assert.equal(res.data.order.paymentStatus, 'Paid')
+    })
+
+    it('prevents IDOR: Customer 2 cannot read Customer 1 order (403)', async () => {
+      const res = await request(`/api/orders/${createdOrderId}`, { cookie: customer2Cookie })
+      assert.equal(res.status, 403)
+    })
+
+    it('allows owner and admin to read order and admin to update fulfillment status', async () => {
+      const ownerRes = await request(`/api/orders/${createdOrderId}`, { cookie: customerCookie })
+      assert.equal(ownerRes.status, 200)
+
+      const adminStatusRes = await request(`/api/admin/orders/${createdOrderId}/status`, {
+        method: 'PUT',
+        cookie: adminCookie,
+        body: { status: 'Shipped' }
+      })
+      assert.equal(adminStatusRes.status, 200)
+      assert.equal(adminStatusRes.data.order.status, 'Shipped')
+    })
+  })
+
+  describe('5. Real Reviews (Last 30 Days vs All-Time Summary) & Logout', () => {
+    it('creates a real review and computes both all-time and 30-day rating summary', async () => {
+      const createRes = await request(`/api/reviews/${seededProduct._id}`, {
+        method: 'POST',
+        cookie: customerCookie,
+        body: {
+          rating: 5,
+          title: 'Crisp studio audio',
+          comment: 'The 3D inspection matched the actual matte finish.'
+        }
+      })
+      assert.equal(createRes.status, 201)
+
+      const listRes = await request(`/api/reviews/${seededProduct._id}`)
+      assert.equal(listRes.status, 200)
+      assert.equal(listRes.data.summary.allTimeCount, 1)
+      assert.equal(listRes.data.summary.allTimeAvg, 5)
+      assert.equal(listRes.data.summary.last30DaysCount, 1)
+    })
+
+    it('clears auth cookie on POST /api/auth/logout', async () => {
+      const res = await request('/api/auth/logout', { method: 'POST', cookie: customerCookie })
+      assert.equal(res.status, 200)
+      assert.ok(res.setCookie.some((c) => c.includes('token=;') || c.includes('Expires=Thu, 01 Jan 1970')))
+    })
+  })
+})

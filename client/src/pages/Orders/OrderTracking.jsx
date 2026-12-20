@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import useSeo from '../../hooks/useSeo'
 import api from '../../services/api'
 import { formatCurrency } from '../../utils/currency'
 
 export default function OrderTracking() {
+  useSeo({ title: 'Track Order | Aurelia Market', robots: 'noindex, nofollow' })
   const { id } = useParams()
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -28,18 +30,16 @@ export default function OrderTracking() {
   if (!order) return <div className="container"><h2>Track order</h2><p>Order not found.</p></div>
 
   const timeline = [
-    { key: 'Placed', label: 'Order placed', hours: 0, description: 'We have received your order.' },
-    { key: 'Confirmed', label: 'Order confirmed', hours: 2, description: 'Your order has been confirmed.' },
-    { key: 'Processing', label: 'Processing', hours: 5, description: 'Your order is being prepared for shipment.' },
-    { key: 'Shipped', label: 'Shipped', hours: 8, description: 'Your package has left the warehouse.' },
-    { key: 'Out for Delivery', label: 'Out for Delivery', hours: 12, description: 'Your order is on the way.' },
-    { key: 'Delivered', label: 'Delivered', hours: 16, description: 'Your order is scheduled to be delivered.' }
+    { key: 'Pending', label: 'Order Placed', hours: 0, description: 'We have received your order.' },
+    { key: 'Processing', label: 'Processing', hours: 2, description: 'Your order is being verified and prepared.' },
+    { key: 'Packed', label: 'Packed', hours: 5, description: 'Items are packed and ready for dispatch.' },
+    { key: 'Shipped', label: 'Shipped', hours: 8, description: 'Your package has left the fulfillment center.' },
+    { key: 'Out for Delivery', label: 'Out for Delivery', hours: 12, description: 'Courier is on the way to your address.' },
+    { key: 'Delivered', label: 'Delivered', hours: 16, description: 'Order has been delivered.' }
   ]
 
-  // Find matching timeline step using case-insensitive comparison so different capitalizations
-  // (e.g. "Out for Delivery" vs "Out for delivery") match correctly.
   const currentIndex = timeline.findIndex((step) => (step.key || '').toLowerCase() === (order.status || '').toLowerCase())
-  const statusIndex = currentIndex === -1 ? timeline.findIndex((step) => step.key === 'Shipped') : currentIndex
+  const statusIndex = order.status === 'Cancelled' ? -1 : currentIndex === -1 ? 0 : currentIndex
 
   const formatStageTime = (hours) => {
     const date = new Date(order.createdAt)

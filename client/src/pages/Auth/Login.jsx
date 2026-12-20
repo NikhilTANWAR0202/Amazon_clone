@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import useSeo from '../../hooks/useSeo'
 import styles from './Auth.module.css'
 
 export default function Login(){
+  useSeo({ title: 'Sign In | Aurelia Market', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { login } = useAuth()
   const [email, setEmail] = useState('')
@@ -56,11 +58,11 @@ export default function Login(){
               {loading ? 'Signing in...' : 'Continue'}
             </button>
             <Link to="/forgot-password" className={styles.authLink}>Forgot your password?</Link>
-            <Link to="/register" className={styles.authLink}>Create your Amazon account</Link>
+            <Link to="/register" className={styles.authLink}>Create your Aurelia Market account</Link>
           </div>
         </form>
         <p className={styles.authNote}>
-          By continuing, you agree to Amazon's Conditions of Use and Privacy Notice.
+          Independent Amazon-inspired full-stack portfolio demo. Passwords are salted and hashed with bcrypt.
         </p>
       </div>
     </section>

@@ -1,10 +1,12 @@
 
 import { useCart } from '../../context/CartContext'
 import { useWishlist } from '../../context/WishlistContext'
+import useSeo from '../../hooks/useSeo'
 import { formatCurrency } from '../../utils/currency'
 import styles from './Wishlist.module.css'
 
 export default function Wishlist(){
+  useSeo({ title: 'Wishlist | Aurelia Market', robots: 'noindex, nofollow' })
   const { wishlist, remove } = useWishlist()
   const { addToCart, cart } = useCart()
 

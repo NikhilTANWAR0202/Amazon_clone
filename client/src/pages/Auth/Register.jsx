@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import useSeo from '../../hooks/useSeo'
 import styles from './Auth.module.css'
 
 export default function Register(){
+  useSeo({ title: 'Create Account | Aurelia Market', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { register } = useAuth()
   const [firstName, setFirstName] = useState('')
@@ -73,13 +75,13 @@ export default function Register(){
           </div>
           <div className={styles.authActions}>
             <button type="submit" className={styles.authPrimary} disabled={loading}>
-              {loading ? 'Creating account...' : 'Create your Amazon account'}
+              {loading ? 'Creating account...' : 'Create your Aurelia Market account'}
             </button>
             <Link to="/login" className={styles.authLink}>Already have an account? Sign in</Link>
           </div>
         </form>
         <p className={styles.authNote}>
-          By creating an account, you agree to Amazon's Conditions of Use and Privacy Notice.
+          Independent Amazon-inspired portfolio demonstration. Your password is hashed with bcrypt (12 rounds) before storage.
         </p>
       </div>
     </section>

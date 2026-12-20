@@ -1,4 +1,5 @@
 import User from '../models/User.js'
+import asyncHandler from '../utils/asyncHandler.js'
 import { isTokenExpired, verifyToken } from '../utils/tokenUtil.js'
 
 export const extractToken = (req) => {
@@ -20,7 +21,7 @@ export const invalidToken = (req, res, next) => {
   next()
 }
 
-export const protect = async (req, res, next) => {
+export const protect = asyncHandler(async (req, res, next) => {
   const token = extractToken(req)
   if (!token) {
     return res.status(401).json({ message: 'Not authorized, no token' })
@@ -51,7 +52,7 @@ export const protect = async (req, res, next) => {
   req.user = user
   req.token = token
   next()
-}
+})
 
 export const requireRole = (role) => {
   return (req, res, next) => {

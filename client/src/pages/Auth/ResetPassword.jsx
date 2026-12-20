@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import useSeo from '../../hooks/useSeo'
 import api from '../../services/api'
 import styles from './Auth.module.css'
 
 export default function ResetPassword() {
+  useSeo({ title: 'Reset Password | Aurelia Market', robots: 'noindex, nofollow' })
   const { token } = useParams()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')

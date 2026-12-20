@@ -1,113 +1,139 @@
 import { createContext, useContext, useEffect, useReducer } from 'react'
 import api from '../services/api'
+import { useAuth } from './AuthContext'
 
 const CartContext = createContext()
+const LOCAL_KEY = 'aurelia_cart_v2'
 
 const initialState = {
   items: [],
   shippingAddress: null,
-  paymentMethod: {
-    type: 'card',
-    label: 'Credit or debit card'
-  }
+  paymentMethod: null
 }
 
-const LOCAL_KEY = 'Amazon_cart'
-
-const transformBackendCart = (cart) => ({
-  ...cart,
-  items: (cart.items || []).map((item) => {
-    const productId = String(item.productId || item.id || '')
-    return {
-      id: productId,
-      productId,
-      title: item.title,
-      price: item.price,
-      qty: item.qty ?? item.quantity ?? 1,
-      images: item.images || (item.image ? [item.image] : []),
-      image: item.image || (item.images?.[0] ?? ''),
-      stock: item.stock ?? 0
-    }
-  })
-})
-
-function reducer(state, action){
-  switch(action.type){
-    case 'ADD':{
-      const existing = state.items.find(i => i.id === action.payload.id)
-      if(existing){
-        return { ...state, items: state.items.map(i => i.id === action.payload.id ? { ...i, qty: i.qty + action.payload.qty } : i) }
+function reducer(state, action) {
+  switch (action.type) {
+    case 'ADD': {
+      const existing = state.items.find((i) => String(i.id) === String(action.payload.id))
+      if (existing) {
+        return {
+          ...state,
+          items: state.items.map((i) =>
+            String(i.id) === String(action.payload.id)
+              ? { ...i, qty: Math.min(50, i.qty + action.payload.qty) }
+              : i
+          )
+        }
       }
-      return { ...state, items: [...state.items, { ...action.payload }] }
+      return { ...state, items: [...state.items, action.payload] }
     }
-    case 'REMOVE':{
-      return { ...state, items: state.items.filter(i => i.id !== action.payload) }
-    }
-    case 'UPDATE_QTY':{
-      const { id, qty } = action.payload
-      return { ...state, items: state.items.map(i => i.id === id ? { ...i, qty } : i) }
-    }
-    case 'REPLACE':
-      return { ...state, ...action.payload }
+    case 'REMOVE':
+      return { ...state, items: state.items.filter((i) => String(i.id) !== String(action.payload)) }
+    case 'UPDATE_QTY':
+      return {
+        ...state,
+        items: state.items
+          .map((i) => (String(i.id) === String(action.payload.id) ? { ...i, qty: action.payload.qty } : i))
+          .filter((i) => i.qty > 0)
+      }
     case 'SET_ADDRESS':
       return { ...state, shippingAddress: action.payload }
     case 'SET_PAYMENT_METHOD':
       return { ...state, paymentMethod: action.payload }
     case 'CLEAR':
-      return initialState
+      return { ...state, items: [] }
+    case 'REPLACE':
+      return action.payload
     default:
       return state
   }
 }
 
-export const CartProvider = ({ children }) =>{
-  const init = () => {
-    try{
+export function CartProvider({ children }) {
+  const { user } = useAuth()
+
+  const [state, dispatch] = useReducer(reducer, initialState, (init) => {
+    try {
       const raw = localStorage.getItem(LOCAL_KEY)
-      return raw ? JSON.parse(raw) : initialState
-    }catch(e){
-      return initialState
+      return raw ? JSON.parse(raw) : init
+    } catch {
+      return init
     }
-  }
+  })
 
-    const [state, dispatch] = useReducer(reducer, initialState, init)
+  const transformBackendCart = (backendCart) => ({
+    items: (backendCart?.items || []).map((item) => ({
+      id: String(item.productId),
+      title: item.title,
+      price: Number(item.price || 0),
+      images: item.image ? [item.image] : [],
+      qty: Number(item.qty || 1),
+      stock: Number(item.stock ?? 99),
+      product: { _id: String(item.productId), id: String(item.productId), title: item.title, price: item.price }
+    }))
+  })
 
-  useEffect(()=>{
+  useEffect(() => {
+    if (!user) return
+    let cancelled = false
+
     const syncCart = async () => {
-      const token = localStorage.getItem('token')
-      if (!token) return
       try {
         const res = await api.get('/cart')
+        if (cancelled) return
         const backendCart = res.data.cart || { items: [] }
         if (backendCart.items.length === 0 && state.items.length > 0) {
           for (const item of state.items) {
-            await api.post('/cart/add', { productId: item.id, qty: item.qty })
+            await api.post('/cart/add', { productId: item.id, qty: item.qty }).catch(() => null)
           }
           const saved = await api.get('/cart')
-          const transformed = transformBackendCart(saved.data.cart || { items: [] })
-          dispatch({ type: 'REPLACE', payload: { ...state, ...transformed } })
+          if (!cancelled) {
+            dispatch({ type: 'REPLACE', payload: { ...state, ...transformBackendCart(saved.data.cart) } })
+          }
         } else {
-          const transformed = transformBackendCart(backendCart)
-          dispatch({ type: 'REPLACE', payload: { ...state, ...transformed } })
+          dispatch({ type: 'REPLACE', payload: { ...state, ...transformBackendCart(backendCart) } })
         }
-      } catch (error) {
-        // fallback to local cart if backend unavailable
+      } catch {
+        // fallback to local cart when offline
       }
     }
 
     syncCart()
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
 
-  useEffect(()=>{
-    try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(state)) }catch(e){}
-  },[state])
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state))
+    } catch {
+      // ignore storage errors
+    }
+  }, [state])
 
-  const addToCart = async (product, qty=1) => {
-    dispatch({ type: 'ADD', payload: { id: product.id, product, title: product.title, price: product.price, images: product.images, qty } })
-    const token = localStorage.getItem('token')
-    if (token) {
+  const addToCart = async (product, qty = 1) => {
+    const id = String(product.id || product._id)
+    const imgs = Array.isArray(product.images) && product.images.length
+      ? product.images
+      : product.image
+      ? [product.image]
+      : []
+    dispatch({
+      type: 'ADD',
+      payload: {
+        id,
+        product,
+        title: product.title || product.name,
+        price: Number(product.price || 0),
+        images: imgs,
+        stock: Number(product.stock ?? 99),
+        qty
+      }
+    })
+    if (user) {
       try {
-        await api.post('/cart/add', { productId: product.id, qty })
+        await api.post('/cart/add', { productId: id, qty })
       } catch (error) {
         console.error('Backend cart add failed', error)
       }
@@ -116,8 +142,7 @@ export const CartProvider = ({ children }) =>{
 
   const removeFromCart = async (id) => {
     dispatch({ type: 'REMOVE', payload: id })
-    const token = localStorage.getItem('token')
-    if (token) {
+    if (user) {
       try {
         await api.delete(`/cart/${id}`)
       } catch (error) {
@@ -128,8 +153,7 @@ export const CartProvider = ({ children }) =>{
 
   const updateQty = async (id, qty) => {
     dispatch({ type: 'UPDATE_QTY', payload: { id, qty } })
-    const token = localStorage.getItem('token')
-    if (token) {
+    if (user) {
       try {
         await api.put(`/cart/${id}`, { qty })
       } catch (error) {
@@ -143,8 +167,7 @@ export const CartProvider = ({ children }) =>{
 
   const clearCart = async () => {
     dispatch({ type: 'CLEAR' })
-    const token = localStorage.getItem('token')
-    if (token) {
+    if (user) {
       try {
         await api.delete('/cart')
       } catch (error) {
@@ -154,12 +177,21 @@ export const CartProvider = ({ children }) =>{
   }
 
   return (
-    <CartContext.Provider value={{ cart: state, addToCart, removeFromCart, updateQty, setShippingAddress, setPaymentMethod, clearCart }}>
+    <CartContext.Provider
+      value={{
+        cart: state,
+        addToCart,
+        removeFromCart,
+        updateQty,
+        setShippingAddress,
+        setPaymentMethod,
+        clearCart
+      }}
+    >
       {children}
     </CartContext.Provider>
   )
 }
 
 export const useCart = () => useContext(CartContext)
-
 export default CartContext

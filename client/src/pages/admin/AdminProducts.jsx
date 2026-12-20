@@ -1,256 +1,185 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
+import { toast } from 'react-hot-toast'
+import { FaCube } from 'react-icons/fa'
 import { Link, useNavigate } from 'react-router-dom'
 import { ProductContext } from '../../context/ProductContext'
+import useSeo from '../../hooks/useSeo'
 import api from '../../services/api'
+import { formatCurrency } from '../../utils/currency'
 import styles from './Admin.module.css'
 import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 
-const initialForm = {
-  title: '',
-  brand: '',
-  category: '',
-  description: '',
-  price: '',
-  stock: '',
-  image: '',
-  oldPrice: '',
-  discountPercentage: '',
-  prime: 'false',
-  deliveryDays: '2',
-  returnPolicy: '30-day return policy'
-}
+const PAGE_SIZE = 10
 
 export default function AdminProducts() {
+  useSeo({ title: 'Admin Products | Aurelia Market', robots: 'noindex, nofollow' })
+
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [form, setForm] = useState(initialForm)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isEditMode, setIsEditMode] = useState(false)
-  const [activeProduct, setActiveProduct] = useState(null)
   const [search, setSearch] = useState('')
-  const { page, totalPages, setPage } = useContext(ProductContext)
+  const [catFilter, setCatFilter] = useState('All')
+  const [only3d, setOnly3d] = useState(false)
+  const [page, setPage] = useState(1)
+  const [confirmDelete, setConfirmDelete] = useState(null)
 
-  useEffect(() => {
-    fetchProducts()
-  }, [])
-
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const value = search.toLowerCase()
-      return (
-        product.title?.toLowerCase().includes(value) ||
-        product.brand?.toLowerCase().includes(value) ||
-        product.category?.toLowerCase().includes(value)
-      )
-    })
-  }, [products, search])
+  const navigate = useNavigate()
+  const { reloadProducts } = useContext(ProductContext)
 
   async function fetchProducts() {
     setLoading(true)
     setError('')
-
     try {
-      const res = await api.get('/admin/products')
+      const res = await api.get('/admin/products', { params: { limit: 100 } })
       setProducts(res.data.products || [])
     } catch (err) {
-      if (err.response?.status === 404) {
-        const fallback = await api.get('/products')
-        setProducts(fallback.data.products || [])
-      } else {
-        setError('Unable to load products.')
-      }
+      setError(err.response?.data?.message || 'Unable to load products.')
     } finally {
       setLoading(false)
     }
   }
 
-  const navigate = useNavigate()
+  useEffect(() => {
+    fetchProducts()
+  }, [])
 
-  function openAddProduct() {
-    setForm(initialForm)
-    setActiveProduct(null)
-    setIsEditMode(false)
-    setIsModalOpen(true)
-  }
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(products.map((p) => p.category).filter(Boolean))).sort()],
+    [products]
+  )
 
-  function openEditProduct(product) {
-    navigate(`/admin/edit-product/${product._id}`)
-  }
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return products.filter((p) => {
+      if (catFilter !== 'All' && p.category !== catFilter) return false
+      if (only3d && !p.model3d?.modelUrl) return false
+      if (!q) return true
+      return (
+        p.title?.toLowerCase().includes(q) ||
+        p.brand?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q)
+      )
+    })
+  }, [products, search, catFilter, only3d])
 
-  function handleFormChange(event) {
-    const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
-  }
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const paged = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
 
-  function normalizeCategory(value) {
-    return value
-      .trim()
-      .replace(/\s+/g, ' ')
-      .replace(/\bphones?\b/i, 'Mobiles')
-      .replace(/\bmobile\b/i, 'Mobiles')
-      .replace(/\bsmartphone\b/i, 'Mobiles')
-      .replace(/\blaptops?\b/i, 'Laptops')
-      .replace(/\bnotebook\b/i, 'Laptops')
-      .replace(/\bheadphones?\b/i, 'Electronics')
-      .replace(/\bcamera\b/i, 'Electronics')
-      .replace(/\bconsole\b/i, 'Gaming')
-      .replace(/\bshoes?\b/i, 'Shoes')
-      .replace(/\bbooks?\b/i, 'Books')
-      .replace(/\bkitchen\b/i, 'Kitchen')
-      .replace(/\bhome\b/i, 'Home')
-      .replace(/\bfashion\b/i, 'Fashion')
-      .replace(/\bbeauty\b/i, 'Beauty')
-      .replace(/\bsports?\b/i, 'Sports')
-      .replace(/\baccessories?\b/i, 'Accessories')
-  }
-
-  function buildPayload() {
-    return {
-      name: form.title,
-      title: form.title,
-      brand: form.brand,
-      category: form.category ? normalizeCategory(form.category) : form.category,
-      description: form.description,
-      price: Number(form.price),
-      stock: Number(form.stock),
-      images: form.image ? [form.image] : [],
-      thumbnail: form.image,
-      oldPrice: form.oldPrice ? Number(form.oldPrice) : undefined,
-      discountPercentage: form.discountPercentage ? Number(form.discountPercentage) : 0,
-      prime: form.prime === 'true',
-      deliveryDays: Number(form.deliveryDays),
-      returnPolicy: form.returnPolicy
-    }
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setSaving(true)
-    setError('')
-
+  async function executeDelete() {
+    if (!confirmDelete) return
     try {
-      const payload = buildPayload()
-
-      if (isEditMode && activeProduct) {
-        await api.put(`/admin/products/${activeProduct._id}`, payload)
-      } else {
-        await api.post('/admin/products', payload)
-      }
-
+      await api.delete(`/admin/products/${confirmDelete._id}`)
+      toast.success(`Deleted ${confirmDelete.title}`)
+      setConfirmDelete(null)
       await fetchProducts()
-      setIsModalOpen(false)
+      await reloadProducts?.()
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to save product')
-    } finally {
-      setSaving(false)
+      toast.error(err.response?.data?.message || 'Unable to delete product')
     }
   }
-
-  async function handleDelete(productId) {
-    const confirm = window.confirm('Delete this product permanently?')
-    if (!confirm) return
-
-    try {
-      await api.delete(`/admin/products/${productId}`)
-      await fetchProducts()
-    } catch (err) {
-      setError(err.response?.data?.message || 'Unable to delete product')
-    }
-  }
-
-  const activeImage = form.image || 'https://via.placeholder.com/240x180?text=Preview'
 
   return (
     <div className={styles.adminShell}>
       <Sidebar />
-
       <div className={styles.adminContent}>
         <Navbar />
-
         <div className={styles.adminMain}>
-          <div className={styles.adminHeader}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
             <div>
-              <h1 className={styles.adminTitle}>Product catalog</h1>
-              <p className={styles.adminSubtitle}>Manage inventory, pricing and product details from one dashboard.</p>
+              <h1 className={styles.adminTitle}>Product Catalog &amp; 3D Inventory</h1>
+              <p className={styles.adminSubtitle}>
+                {products.length} total items ({products.filter((p) => p.model3d?.modelUrl).length} with interactive 3D models).
+              </p>
             </div>
-
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <Link to="/admin/add-product" className={styles.buttonLink}>
-                <button className={`${styles.button} ${styles.buttonPrimary}`} type="button">
-                  Add new product
-                </button>
-              </Link>
-            </div>
+            <Link to="/admin/add-product" className="btn btn-primary">Add New Product</Link>
           </div>
 
-          {error && <div className={styles.alert}>{error}</div>}
+          {error && <div className={styles.alert} style={{ marginTop: 16 }}>{error}</div>}
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginTop: '18px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18, alignItems: 'center' }}>
             <input
-              className={styles.formGroup}
               type="search"
-              placeholder="Search products by title, brand or category"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{ flex: '1 1 320px', padding: '14px 16px', borderRadius: '14px', border: '1px solid #d1d5db', background: '#fff' }}
+              onChange={(e) => { setSearch(e.target.value); setPage(1) }}
+              placeholder="Search products by title, brand, category..."
+              aria-label="Search catalog products"
+              style={{ flex: '1 1 260px', minHeight: 42, padding: '0 14px', borderRadius: 10, border: '1px solid #d9dee6', background: '#fff' }}
             />
-
-            <div className={styles.metaCard}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Total products</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 700, marginTop: '6px' }}>{products.length}</div>
-            </div>
-            <div className={styles.metaCard}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Total products</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 700, marginTop: '6px' }}>{products.length}</div>
-            </div>
+            <select
+              value={catFilter}
+              onChange={(e) => { setCatFilter(e.target.value); setPage(1) }}
+              aria-label="Filter by category"
+              style={{ minHeight: 42, padding: '0 12px', borderRadius: 10, border: '1px solid #d9dee6', background: '#fff' }}
+            >
+              {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <button
+              type="button"
+              className={only3d ? 'btn btn-dark' : 'btn'}
+              aria-pressed={only3d}
+              onClick={() => { setOnly3d((v) => !v); setPage(1) }}
+            >
+              <FaCube aria-hidden="true" /> 3D Assets Only
+            </button>
           </div>
 
-          <div className={styles.adminTableWrapper}>
+          <div className={styles.adminTableWrapper} style={{ marginTop: 18 }}>
             {loading ? (
-              <div className={styles.loadingBlock}>Loading product catalog…</div>
-            ) : filteredProducts.length === 0 ? (
-              <div className={styles.emptyState} style={{ marginTop: '24px' }}>
-                No products match this search.
-              </div>
+              <div className={styles.loadingBlock}>Loading catalog...</div>
+            ) : paged.length === 0 ? (
+              <div className={styles.emptyState}>No products match your search filters.</div>
             ) : (
               <table className={styles.adminTable}>
                 <thead>
                   <tr>
                     <th>Product</th>
+                    <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
-                    <th>Status</th>
+                    <th>3D Model</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredProducts.map((product) => (
-                    <tr key={product._id}>
+                  {paged.map((p) => (
+                    <tr key={p._id}>
                       <td>
-                        <div className={styles.productCell}>
-                          <img className={styles.productImage} src={product.images?.[0] || product.thumbnail || 'https://via.placeholder.com/80'} alt={product.title || product.name || 'Product'} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <img
+                            src={p.image || p.images?.[0] || ''}
+                            alt=""
+                            width="44"
+                            height="44"
+                            style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover', background: '#eff1f5' }}
+                          />
                           <div>
-                            <div style={{ fontWeight: 700, marginBottom: '6px' }}>{product.title || product.name}</div>
-                            <div style={{ color: '#6b7280', fontSize: '0.95rem' }}>{product.brand} · {product.category}</div>
+                            <div style={{ fontWeight: 600 }}>{p.title || p.name}</div>
+                            <div style={{ fontSize: 12, color: '#606d80' }}>{p.brand}</div>
                           </div>
                         </div>
                       </td>
-                      <td>₹ {(product.price ?? product.amount ?? 0).toLocaleString('en-IN')}</td>
-                      <td>{product.stock ?? 0}</td>
-                      <td>
-                        <span className={`${styles.badge} ${product.stock === 0 ? styles.badgeDanger : product.stock < 10 ? styles.badgeWarning : styles.badgeSuccess}`}>
-                          {product.stock === 0 ? 'Out of stock' : product.stock < 10 ? 'Low stock' : 'In stock'}
+                      <td>{p.category}</td>
+                      <td className="tnum" style={{ fontWeight: 600 }}>{formatCurrency(p.price)}</td>
+                      <td className="tnum">
+                        <span className={`${styles.badge} ${p.stock === 0 ? styles.badgeDanger : p.stock <= 5 ? styles.badgeWarning : styles.badgeSuccess}`}>
+                          {p.stock === 0 ? 'Out of stock' : `${p.stock} units`}
                         </span>
                       </td>
                       <td>
+                        {p.model3d?.modelUrl ? (
+                          <span className={`${styles.badge} ${styles.badgePrimary}`}>3D GLB</span>
+                        ) : (
+                          <span style={{ fontSize: 12, color: '#606d80' }}>Photos</span>
+                        )}
+                      </td>
+                      <td>
                         <div className={styles.tableActions}>
-                          <button className={`${styles.button} ${styles.buttonOutline}`} onClick={() => openEditProduct(product)}>
+                          <button type="button" className="btn" onClick={() => navigate(`/admin/edit-product/${p._id}`)}>
                             Edit
                           </button>
-                          <button className={`${styles.button} ${styles.buttonDanger}`} onClick={() => handleDelete(product._id)}>
+                          <button type="button" className="btn btn-danger" onClick={() => setConfirmDelete(p)}>
                             Delete
                           </button>
                         </div>
@@ -261,102 +190,38 @@ export default function AdminProducts() {
               </table>
             )}
           </div>
+
+          {totalPages > 1 && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 16 }}>
+              <span className="tnum" style={{ fontSize: 13, color: '#606d80' }}>
+                Page {safePage} of {totalPages} ({filtered.length} items)
+              </span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button type="button" className="btn" disabled={safePage <= 1} onClick={() => setPage((x) => Math.max(1, x - 1))}>Previous</button>
+                <button type="button" className="btn" disabled={safePage >= totalPages} onClick={() => setPage((x) => Math.min(totalPages, x + 1))}>Next</button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {isModalOpen && (
-        <div className={styles.modalBackdrop} onClick={() => setIsModalOpen(false)}>
-          <div className={styles.modal} onClick={(event) => event.stopPropagation()}>
-            <div className={styles.modalHeader}>
-              <div>
-                <h2 className={styles.modalTitle}>{isEditMode ? 'Edit product' : 'Add new product'}</h2>
-                <p style={{ margin: 0, color: '#6b7280', fontSize: '0.95rem' }}>Update pricing, stock and product details.</p>
-              </div>
-              <button className={styles.button} style={{ background: 'transparent', color: '#334155' }} onClick={() => setIsModalOpen(false)}>
-                Close
-              </button>
+      {confirmDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm product deletion"
+          style={{ position: 'fixed', inset: 0, zIndex: 450, background: 'rgba(15,23,42,0.55)', display: 'grid', placeItems: 'center', padding: 16 }}
+          onClick={() => setConfirmDelete(null)}
+        >
+          <div style={{ background: '#fff', borderRadius: 14, padding: 24, maxWidth: 420, width: '100%', display: 'grid', gap: 14 }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ margin: 0, fontSize: 18 }}>Delete product?</h2>
+            <p style={{ margin: 0, fontSize: 14, color: '#455164' }}>
+              Permanently remove <strong>{confirmDelete.title}</strong> from MongoDB? This cannot be undone.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <button type="button" className="btn" onClick={() => setConfirmDelete(null)}>Cancel</button>
+              <button type="button" className="btn btn-danger" onClick={executeDelete}>Confirm Delete</button>
             </div>
-
-            <form onSubmit={handleSubmit} className={styles.modalBody}>
-              <div className={styles.formRow}>
-                <div className={styles.formGroup}>
-                  <label>Title</label>
-                  <input name="title" value={form.title} onChange={handleFormChange} required />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Brand</label>
-                  <input name="brand" value={form.brand} onChange={handleFormChange} required />
-                </div>
-              </div>
-
-              <div className={styles.formRow}>
-                <div className={styles.formGroup}>
-                  <label>Category</label>
-                  <input name="category" value={form.category} onChange={handleFormChange} required />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Price</label>
-                  <input name="price" type="number" min="0" value={form.price} onChange={handleFormChange} required />
-                </div>
-              </div>
-
-              <div className={styles.formRow}>
-                <div className={styles.formGroup}>
-                  <label>Stock</label>
-                  <input name="stock" type="number" min="0" value={form.stock} onChange={handleFormChange} required />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Image URL</label>
-                  <input name="image" value={form.image} onChange={handleFormChange} />
-                </div>
-              </div>
-
-              <div className={styles.formRow}>
-                <div className={styles.formGroup}>
-                  <label>Old Price</label>
-                  <input name="oldPrice" type="number" min="0" value={form.oldPrice} onChange={handleFormChange} />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Discount %</label>
-                  <input name="discountPercentage" type="number" min="0" max="100" value={form.discountPercentage} onChange={handleFormChange} />
-                </div>
-              </div>
-
-              <div className={styles.formRow}>
-                <div className={styles.formGroup}>
-                  <label>Delivery Days</label>
-                  <input name="deliveryDays" type="number" min="1" value={form.deliveryDays} onChange={handleFormChange} />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Prime</label>
-                  <select name="prime" value={form.prime} onChange={handleFormChange}>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Description</label>
-                <textarea name="description" rows="4" value={form.description} onChange={handleFormChange} required />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Return policy</label>
-                <input name="returnPolicy" value={form.returnPolicy} onChange={handleFormChange} />
-              </div>
-
-              <img className={styles.imagePreview} src={activeImage} alt="Product preview" />
-
-              <div className={styles.modalFooter}>
-                <button className={`${styles.button} ${styles.buttonOutline}`} type="button" onClick={() => setIsModalOpen(false)}>
-                  Cancel
-                </button>
-                <button className={`${styles.button} ${styles.buttonPrimary}`} type="submit" disabled={saving}>
-                  {saving ? 'Saving…' : isEditMode ? 'Update product' : 'Create product'}
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       )}

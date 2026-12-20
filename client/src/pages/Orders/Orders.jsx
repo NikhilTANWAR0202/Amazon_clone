@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import useSeo from '../../hooks/useSeo'
 import api from '../../services/api'
 import { formatCurrency } from '../../utils/currency'
 
 const statusLabel = (status) => {
-  switch (status) {
-    case 'Placed': return 'Placed'
-    case 'Confirmed': return 'Confirmed'
-    case 'Shipped': return 'Shipped'
-    case 'Delivered': return 'Delivered'
-    case 'Cancelled': return 'Cancelled'
-    default: return 'Unknown'
-  }
+  const valid = ['Pending', 'Processing', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled']
+  return valid.includes(status) ? status : status || 'Pending'
 }
 
 export default function Orders(){
+  useSeo({ title: 'Your Orders | Aurelia Market', robots: 'noindex, nofollow' })
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

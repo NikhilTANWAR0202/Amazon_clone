@@ -1,0 +1,94 @@
+[
+  {
+    "id": "headphones",
+    "title": "Studio Over-Ear Headphones (3D Concept)",
+    "modelUrl": "/models/headphones.glb",
+    "posterUrl": "/models/posters/headphones.png",
+    "sizeBytes": 283776,
+    "sizeKB": 277.1,
+    "triangles": 5608,
+    "meshes": 10,
+    "materials": [
+      "primary_body",
+      "cushion",
+      "cushion",
+      "accent_trim",
+      "accent_metal"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "smartwatch",
+    "title": "Precision Smartwatch (3D Concept)",
+    "modelUrl": "/models/smartwatch.glb",
+    "posterUrl": "/models/posters/smartwatch.png",
+    "sizeBytes": 50400,
+    "sizeKB": 49.2,
+    "triangles": 464,
+    "meshes": 8,
+    "materials": [
+      "accent_metal",
+      "primary_body",
+      "accent_metal",
+      "accent_trim",
+      "screen_glass",
+      "accent_metal",
+      "strap"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "laptop",
+    "title": "Ultrabook Aluminum Laptop (3D Concept)",
+    "modelUrl": "/models/laptop.glb",
+    "posterUrl": "/models/posters/laptop.png",
+    "sizeBytes": 31304,
+    "sizeKB": 30.6,
+    "triangles": 296,
+    "meshes": 6,
+    "materials": [
+      "primary_body",
+      "screen_glass",
+      "keys",
+      "keys",
+      "accent_metal"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "speaker",
+    "title": "Acoustic Smart Speaker (3D Concept)",
+    "modelUrl": "/models/speaker.glb",
+    "posterUrl": "/models/posters/speaker.png",
+    "sizeBytes": 120724,
+    "sizeKB": 117.9,
+    "triangles": 2352,
+    "meshes": 5,
+    "materials": [
+      "primary_body",
+      "accent_metal",
+      "accent_metal",
+      "accent_trim",
+      "keys"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "smartphone",
+    "title": "Flagship Pro Smartphone (3D Concept)",
+    "modelUrl": "/models/smartphone.glb",
+    "posterUrl": "/models/posters/smartphone.png",
+    "sizeBytes": 50452,
+    "sizeKB": 49.3,
+    "triangles": 528,
+    "meshes": 8,
+    "materials": [
+      "accent_metal",
+      "accent_metal",
+      "primary_body",
+      "accent_trim",
+      "screen_glass"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  }
+]

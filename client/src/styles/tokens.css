@@ -1,0 +1,117 @@
+/* hallmark: 1 — Aurelia Market Design System (DESIGN.md)
+   OKLCH palette, typography, spacing, shadows, radii, motion & z-index */
+
+:root {
+  /* Navigation & Dark Stage Chrome */
+  --color-nav-bg: oklch(0.20 0.024 252);
+  --color-nav-sub: oklch(0.26 0.022 250);
+  --color-nav-elevated: oklch(0.29 0.024 250);
+  --color-nav-ink: oklch(0.97 0.006 250);
+  --color-nav-muted: oklch(0.80 0.012 250);
+  --color-nav-rule: oklch(0.34 0.020 250);
+
+  /* Light Shopping Surfaces (tinted neutrals, never raw #000/#fff) */
+  --color-canvas: oklch(0.975 0.005 85);
+  --color-surface: oklch(0.995 0.003 85);
+  --color-surface-subtle: oklch(0.952 0.007 250);
+  --color-surface-hover: oklch(0.935 0.009 250);
+
+  /* Ink & Rules */
+  --color-ink: oklch(0.20 0.020 255);
+  --color-ink-secondary: oklch(0.39 0.018 255);
+  --color-ink-muted: oklch(0.49 0.015 255);
+  --color-rule: oklch(0.88 0.010 250);
+  --color-rule-strong: oklch(0.78 0.014 250);
+
+  /* Brand Accent (Controlled Warm Burnt-Orange / Amber — WCAG AA >= 4.5:1 with light ink) */
+  --color-accent: oklch(0.51 0.16 44);
+  --color-accent-hover: oklch(0.45 0.155 44);
+  --color-accent-active: oklch(0.40 0.145 44);
+  --color-accent-ink-on: oklch(0.99 0.004 85);
+  --color-accent-soft: oklch(0.95 0.042 65);
+  --color-accent-ink: oklch(0.38 0.125 44);
+
+  /* Semantic Status */
+  --color-focus: oklch(0.54 0.18 252);
+  --color-success: oklch(0.46 0.13 155);
+  --color-success-bg: oklch(0.94 0.035 155);
+  --color-warning: oklch(0.51 0.14 75);
+  --color-warning-bg: oklch(0.95 0.045 80);
+  --color-danger: oklch(0.49 0.19 25);
+  --color-danger-bg: oklch(0.95 0.035 25);
+  --color-info: oklch(0.47 0.14 252);
+  --color-info-bg: oklch(0.94 0.035 252);
+
+  /* Legacy Variable Aliases (preserves compatibility with existing modules) */
+  --primary: var(--color-accent);
+  --secondary: var(--color-nav-bg);
+  --accent: var(--color-accent);
+  --hover: var(--color-accent-hover);
+  --background: var(--color-canvas);
+  --cards: var(--color-surface);
+  --dark: var(--color-nav-bg);
+  --text: var(--color-ink);
+  --white: var(--color-surface);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-hero: clamp(2rem, 3.6vw, 3.1rem);
+  --text-section: clamp(1.45rem, 2.2vw, 1.95rem);
+  --text-title: 1.25rem;
+  --text-lead: 1.0625rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --container-max: 1360px;
+  --nav-height: 64px;
+  --subnav-height: 42px;
+
+  /* Radii (Concentric) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px oklch(0.20 0.02 255 / 0.06);
+  --shadow-md: 0 8px 24px oklch(0.20 0.02 255 / 0.10);
+  --shadow-lg: 0 18px 44px oklch(0.18 0.025 255 / 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+
+  /* Z-Index Ladder */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}

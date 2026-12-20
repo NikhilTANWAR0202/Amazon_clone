@@ -1,156 +1,177 @@
-import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { FaHeart, FaShareAlt, FaStar } from 'react-icons/fa'
+import { FaCube, FaEye, FaHeart, FaRegHeart, FaShoppingCart, FaStar } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
-
 import { useCart } from '../../context/CartContext'
 import { useWishlist } from '../../context/WishlistContext'
 import { formatCurrency } from '../../utils/currency'
 import QuickView from '../QuickView/QuickView'
 import styles from './ProductCard.module.css'
 
-function ProductCard({ product }) {
-  const [open, setOpen] = useState(false)
+export default function ProductCard({ product }) {
+  const [quickOpen, setQuickOpen] = useState(false)
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
 
   const { addToCart } = useCart()
   const { toggle, isIn } = useWishlist()
 
-  const productId = product.id || product._id
+  const productId = String(product.id || product._id)
+  const title = product.title || product.name
+  const rawImg = product.image || product.images?.[0] || product.thumbnail || ''
+  const useStudioPoster = Boolean(
+    product.model3d?.posterUrl && (!rawImg || rawImg.includes('picsum.photos'))
+  )
+  const imgSrc = useStudioPoster
+    ? product.model3d.posterUrl
+    : rawImg || product.model3d?.posterUrl || ''
+  const has3d = Boolean(product.model3d?.modelUrl)
+  const hasDiscount = Boolean(product.oldPrice && product.oldPrice > product.price)
+  const discountPct = hasDiscount
+    ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+    : 0
+  const inStock = (product.stock ?? 0) > 0
+  const lowStock = inStock && product.stock <= 5
+  const wished = isIn(productId)
+  const displayRating = Number(product.averageRating > 0 ? product.averageRating : product.rating || 0)
 
   const handleAddToCart = () => {
-    if ((product.stock || 0) <= 0) {
-      toast.error('Product is out of stock')
+    if (!inStock) {
+      toast.error('This item is currently out of stock')
       return
     }
     addToCart(product, 1)
-    toast.success('Product added to cart')
+    toast.success(`Added ${title} to cart`)
   }
 
-  const handleQuickAdd = (p, q) => {
-    addToCart(p, q)
-    toast.success('Product added to cart')
-    setOpen(false)
+  const handleWishlist = () => {
+    toggle(product)
+    toast(wished ? 'Removed from wishlist' : 'Saved to wishlist')
   }
+
+  const handleMouseMove = (e) => {
+    if (window.matchMedia?.('(pointer: coarse)').matches) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - rect.left) / rect.width - 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ rx: -y * 4.2, ry: x * 4.2 })
+  }
+
+  const resetTilt = () => setTilt({ rx: 0, ry: 0 })
 
   return (
     <>
-      <motion.div
+      <article
         className={styles.card}
-        whileHover={{ y: -6, scale: 1.01 }}
-        transition={{ duration: 0.2 }}
+        style={{
+          '--rx': `${tilt.rx.toFixed(2)}deg`,
+          '--ry': `${tilt.ry.toFixed(2)}deg`
+        }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={resetTilt}
       >
-        <Link
-          to={`/product/${productId}`}
-          className={styles.imageWrap}
-        >
-          <img
-            src={
-              product.images?.[0] ||
-              product.image ||
-              product.thumbnail ||
-              '/images/placeholder.jpg'
-            }
-            alt={product.title || product.name}
-            className={styles.image}
-          />
-        </Link>
+        <div className={`${styles.mediaBox} ${useStudioPoster ? styles.studioMedia : ''}`}>
+          <Link to={`/product/${productId}`} className={styles.mediaLink} aria-label={`Inspect ${title}`}>
+            <img
+              src={imgSrc}
+              alt={`${title} by ${product.brand || 'Aurelia Market'}`}
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              className={`${styles.image} ${useStudioPoster ? styles.studioImage : ''}`}
+            />
+          </Link>
+
+          <div className={styles.badgeStack}>
+            {has3d && (
+              <span className={styles.badge3d}>
+                <FaCube aria-hidden="true" />
+                <span>3D View</span>
+              </span>
+            )}
+            {hasDiscount && discountPct > 0 && (
+              <span className={`${styles.badgeDeal} tnum`}>{discountPct}% off</span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className={`${styles.wishBtn} ${wished ? styles.wished : ''}`}
+            onClick={handleWishlist}
+            aria-label={wished ? `Remove ${title} from wishlist` : `Save ${title} to wishlist`}
+            aria-pressed={wished}
+          >
+            {wished ? <FaHeart aria-hidden="true" /> : <FaRegHeart aria-hidden="true" />}
+          </button>
+        </div>
 
         <div className={styles.body}>
-          <h4 className={styles.title}>
-            {product.title || product.name}
-          </h4>
+          <span className={styles.brand}>{product.brand || product.category || 'Aurelia Market'}</span>
 
-          <div className={styles.meta}>
-            <span className={styles.brand}>
-              {product.brand || 'Generic'}
+          <h3 className={styles.title}>
+            <Link to={`/product/${productId}`} className={styles.titleLink}>
+              {title}
+            </Link>
+          </h3>
+
+          <div className={styles.metaRow}>
+            {displayRating > 0 && (
+              <span className={`${styles.rating} tnum`} aria-label={`Rated ${displayRating.toFixed(1)} out of 5`}>
+                <FaStar aria-hidden="true" className={styles.starIcon} />
+                <span>{displayRating.toFixed(1)}</span>
+                {product.numReviews > 0 && (
+                  <span className={styles.reviewCount}>({product.numReviews})</span>
+                )}
+              </span>
+            )}
+            <span className={inStock ? (lowStock ? styles.stockLow : styles.stockOk) : styles.stockOut}>
+              {!inStock ? 'Out of stock' : lowStock ? `Only ${product.stock} left` : 'In stock'}
             </span>
-
-            <div className={styles.rating}>
-              <FaStar color="#FFB400" />
-              <span>{product.rating || 4.5}</span>
-            </div>
           </div>
 
           <div className={styles.priceRow}>
-            <span className={styles.price}>
-              {formatCurrency(product.price || 0)}
-            </span>
-
-            {product.oldPrice && (
-              <span className={styles.old}>
-                {formatCurrency(product.oldPrice)}
-              </span>
-            )}
-
-            {(product.discountPercentage || product.discount) && (
-              <span className={styles.discount}>
-                {Math.round(
-                  product.discountPercentage ?? product.discount
-                )}
-                % OFF
-              </span>
+            <span className={`${styles.price} tnum`}>{formatCurrency(product.price || 0)}</span>
+            {hasDiscount && (
+              <span className={`${styles.oldPrice} tnum`}>{formatCurrency(product.oldPrice)}</span>
             )}
           </div>
 
           <div className={styles.actions}>
             <button
-              className={styles.cartBtn}
+              type="button"
+              className="btn btn-primary"
+              style={{ flex: 1 }}
               onClick={handleAddToCart}
+              disabled={!inStock}
             >
-              Add to Cart
+              <FaShoppingCart aria-hidden="true" />
+              <span>{inStock ? 'Add to Cart' : 'Unavailable'}</span>
             </button>
-
             <button
-              className={styles.quick}
-              onClick={() => setOpen(true)}
+              type="button"
+              className="btn"
+              onClick={() => setQuickOpen(true)}
+              aria-label={`Quick view ${title}`}
+              title="Quick view"
             >
-              Quick View
+              <FaEye aria-hidden="true" />
             </button>
-          </div>
-
-          <div className={styles.cardFooter}>
-            <button
-              className={styles.iconBtn}
-              onClick={() => toggle(product)}
-            >
-              <FaHeart
-                color={isIn(productId) ? '#EF4444' : '#6B7280'}
-              />
-            </button>
-
-            <button className={styles.iconBtn}>
-              <FaShareAlt />
-            </button>
-
-            <div className={styles.badges}>
-              {product.prime && (
-                <span className={styles.prime}>Prime</span>
-              )}
-
-                {product.stock > 0 ? (
-                  product.stock <= 5 ? (
-                    <span className={styles.low}>Only {product.stock} left</span>
-                  ) : (
-                    <span className={styles.stock}>In Stock</span>
-                  )
-                ) : (
-                  <span className={styles.out}>Out of Stock</span>
-                )}
-            </div>
           </div>
         </div>
-      </motion.div>
+      </article>
 
-      {open && (
+      {quickOpen && (
         <QuickView
           product={product}
-          onClose={() => setOpen(false)}
-          onAdd={handleQuickAdd}
+          onClose={() => setQuickOpen(false)}
+          onAdd={(p, q) => {
+            addToCart(p, q)
+            toast.success(`Added ${title} to cart`)
+            setQuickOpen(false)
+          }}
         />
       )}
     </>
   )
 }
-
-export default ProductCard

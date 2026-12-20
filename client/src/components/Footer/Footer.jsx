@@ -1,37 +1,58 @@
 import { Link } from 'react-router-dom'
-import amazonLogo from '../../assets/amazonLogo.png'
 import styles from './Footer.module.css'
 
-export default function Footer(){
+export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className="container">
-        <div className={styles.top}>
-          <div>
-            <h4>Amazon</h4>
-            <p>Premium marketplace UI built for learning and portfolios.</p>
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.brandCol}>
+          <div className={styles.brandRow}>
+            <span className={styles.mark} aria-hidden="true">AM</span>
+            <strong>Aurelia Market</strong>
           </div>
-          <div>
-            <h5>Help</h5>
-            <ul>
-              <li><Link to="/customer-service">Customer Service</Link></li>
-              <li><Link to="/returns">Returns</Link></li>
-              <li><Link to="/shipping">Shipping</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h5>About</h5>
-            <ul>
-              <li><Link to="/company">Company</Link></li>
-              <li><Link to="/careers">Careers</Link></li>
-              <li><Link to="/press">Press</Link></li>
-            </ul>
-          </div>
+          <p className={styles.disclaimer}>
+            An independent Amazon-inspired full-stack MERN and interactive 3D e-commerce portfolio demonstration. Not affiliated with Amazon.com, Inc.
+          </p>
         </div>
-        <div className={styles.bottom}>© {new Date().getFullYear()} Amazon. All rights reserved.</div>
+
+        <div className={styles.linkCol}>
+          <h3>Shop</h3>
+          <ul>
+            <li><Link to="/products">All Products</Link></li>
+            <li><Link to="/products?has3d=true">Interactive 3D Catalog</Link></li>
+            <li><Link to="/category/Electronics">Electronics</Link></li>
+            <li><Link to="/category/Laptops">Laptops</Link></li>
+            <li><Link to="/category/Mobiles">Mobiles</Link></li>
+          </ul>
+        </div>
+
+        <div className={styles.linkCol}>
+          <h3>Account</h3>
+          <ul>
+            <li><Link to="/profile">Your Profile</Link></li>
+            <li><Link to="/orders">Order History</Link></li>
+            <li><Link to="/cart">Shopping Cart</Link></li>
+            <li><Link to="/wishlist">Saved Wishlist</Link></li>
+            <li><Link to="/admin/login">Admin Dashboard</Link></li>
+          </ul>
+        </div>
+
+        <div className={styles.linkCol}>
+          <h3>Information</h3>
+          <ul>
+            <li><Link to="/about">About Project</Link></li>
+            <li><Link to="/shipping">Shipping Rates</Link></li>
+            <li><Link to="/returns">Returns Policy</Link></li>
+            <li><Link to="/help">Help Center</Link></li>
+          </ul>
+        </div>
       </div>
-      <div className={styles.amazonImg}>
-        <img className={styles.amazonImgFooter} src={amazonLogo} alt="Amazon Logo" />
+
+      <div className={styles.bottom}>
+        <div className={`container ${styles.bottomInner}`}>
+          <span>Built with React 19, Vite 6, Express 4, MongoDB, and React Three Fiber 9.</span>
+          <span>Payments operate in demo / sandbox mode only.</span>
+        </div>
       </div>
     </footer>
   )
