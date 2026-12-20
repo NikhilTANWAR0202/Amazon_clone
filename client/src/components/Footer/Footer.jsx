@@ -11,7 +11,7 @@ export default function Footer() {
             <strong>NOVORA 3D</strong>
           </div>
           <p className={styles.disclaimer}>
-            Champagne Edition — A New Dimension of Shopping. Independent full-stack MERN and interactive React Three Fiber spatial commerce portfolio demonstration.
+            Obsidian Gold — A New Dimension of Shopping. Independent full-stack MERN and interactive React Three Fiber spatial commerce portfolio demonstration.
           </p>
         </div>
 

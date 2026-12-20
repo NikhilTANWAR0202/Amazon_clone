@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer/Footer'
@@ -63,6 +63,17 @@ export default function App() {
   const isShowroomHome = location.pathname === '/'
   const isAdminRoute = location.pathname.startsWith('/admin') && location.pathname !== '/admin/login'
   const hideChrome = isShowroomHome || isAdminRoute
+
+  // Remove dark pre-boot splash immediately on non-showroom routes (showroom hands off to WebGL loader)
+  useEffect(() => {
+    if (!isShowroomHome) {
+      const bootEl = document.getElementById('novora-boot')
+      if (bootEl) {
+        bootEl.style.opacity = '0'
+        setTimeout(() => bootEl.remove(), 180)
+      }
+    }
+  }, [isShowroomHome])
 
   return (
     <div className="app-shell">

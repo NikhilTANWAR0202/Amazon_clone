@@ -1,100 +1,117 @@
 .adminLoginPage {
-  min-height: 100vh;
+  min-height: calc(100vh - 120px);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3f4f6;
+  background: #08090B;
   padding: 2rem 1rem;
 }
 
 .adminLoginCard {
   width: min(460px, 100%);
-  background: white;
-  border-radius: 24px;
-  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
-  padding: 2.5rem;
+  background: #141518;
+  border: 1px solid #35312B;
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  padding: 2.4rem;
 }
 
 .adminLoginHeadline {
-  margin: 0 0 1rem;
-  font-size: 2rem;
-  color: #111827;
-  font-weight: 700;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: #E8E1D6;
+  font-weight: 500;
 }
 
 .adminLoginIntro {
-  margin: 0 0 1.8rem;
-  color: #475569;
+  margin: 0 0 1.7rem;
+  color: #A7A19A;
   line-height: 1.6;
+  font-size: 0.94rem;
 }
 
 .adminAuthField {
   display: grid;
-  gap: 0.6rem;
-  margin-bottom: 1.2rem;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
 }
 
 .adminAuthField label {
-  font-size: 0.95rem;
-  color: #334155;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #C5A572;
+  font-weight: 600;
 }
 
 .adminAuthField input {
   width: 100%;
-  padding: 0.95rem 1rem;
-  border-radius: 14px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #0f172a;
+  padding: 0.88rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #35312B;
+  background: #0D0E11;
+  color: #E8E1D6;
+}
+
+.adminAuthField input:focus {
+  outline: 2px solid #C5A572;
+  outline-offset: 1px;
 }
 
 .adminAuthActions {
   display: grid;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
 }
 
 .adminAuthButton {
   width: 100%;
-  border: none;
-  border-radius: 14px;
-  padding: 0.95rem 1rem;
-  color: white;
-  background: #131921;
+  border: 1px solid #C5A572;
+  border-radius: 6px;
+  padding: 0.92rem 1rem;
+  color: #08090B;
+  background: #C5A572;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 150ms ease;
 }
 
 .adminAuthButton:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(19, 25, 33, 0.18);
+  background: #D4B788;
 }
 
 .adminAuthMeta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1rem;
-  font-size: 0.95rem;
-  color: #64748b;
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: #A7A19A;
 }
 
 .adminAuthLink {
-  color: #131921;
+  color: #C5A572;
   text-decoration: none;
   font-weight: 600;
 }
 
+.adminAuthLink:hover {
+  text-decoration: underline;
+}
+
 .adminAlert {
   margin-bottom: 1.2rem;
-  padding: 1rem 1.2rem;
-  border-radius: 14px;
-  background: #fee2e2;
-  color: #b91c1c;
+  padding: 0.9rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 141, 134, 0.35);
+  background: rgba(155, 58, 50, 0.22);
+  color: #E58D86;
 }
 
 .adminSuccess {
-  background: #dcfce7;
-  color: #166534;
+  background: rgba(47, 111, 78, 0.22);
+  color: #79C79B;
 }
