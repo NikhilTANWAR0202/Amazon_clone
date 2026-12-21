@@ -721,7 +721,73 @@
 
 @media (max-width: 680px) {
   .page {
+    padding-top: 14px;
     padding-bottom: 92px;
+    gap: 14px;
+  }
+  .layout {
+    gap: 16px;
+  }
+  .leftCol {
+    gap: 14px;
+  }
+  .mediaTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .mediaTabs::-webkit-scrollbar,
+  .presetRow::-webkit-scrollbar,
+  .swatchRow::-webkit-scrollbar {
+    display: none;
+  }
+  .mediaTab {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 9.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stageTopBar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .stageBadge {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .stageCanvas {
+    height: clamp(260px, 38svh, 330px);
+  }
+  .stageBottomBar {
+    padding: 10px;
+    gap: 8px;
+  }
+  .presetRow,
+  .swatchRow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .miniBtn,
+  .swatchBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .infoBlock,
+  .buyCard {
+    padding: 16px;
+    gap: 12px;
+  }
+  .specRow {
+    grid-template-columns: 108px minmax(0, 1fr);
+    font-size: 0.82rem;
+  }
+  .specRow dt,
+  .specRow dd {
+    padding: 9px 10px;
   }
   .mobileBar {
     position: fixed;
@@ -732,18 +798,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 10px 14px;
     background: var(--sheet);
     border-top: 1px solid var(--cobalt);
     box-shadow: var(--shadow-lg);
   }
   .mobilePrice {
     display: block;
-    font: 800 1.15rem/1.1 var(--sans);
+    font: 800 1.12rem/1.1 var(--sans);
   }
   .mobileStock {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--muted);
   }
 }

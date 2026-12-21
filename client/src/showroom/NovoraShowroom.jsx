@@ -47,7 +47,7 @@ function NovoraLoadingOverlay({ productsLoaded, forceDemoBoot = false, instant =
 
   // Remove inline HTML #novora-boot seamlessly once React mounts
   useEffect(() => {
-    const bootEl = document.getElementById('novora-boot')
+    const bootEl = document.getElementById('nest-boot') || document.getElementById('novora-boot')
     if (bootEl) {
       bootEl.style.opacity = '0'
       setTimeout(() => bootEl.remove(), 220)

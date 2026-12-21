@@ -1,0 +1,197 @@
+/* NEST — Responsive Paper & Cobalt Catalog Header */
+
+.catalogWrap {
+  background: var(--paper);
+  min-height: calc(100vh - 110px);
+}
+
+.catalogInner {
+  padding-block: 24px 56px;
+  display: grid;
+  gap: 20px;
+}
+
+.catalogHeader {
+  background: var(--sheet);
+  border: 1px solid var(--cobalt-line);
+  border-bottom: 2px solid var(--cobalt);
+  border-radius: 2px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.headerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kicker {
+  display: inline-block;
+  font: 700 10.5px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.heading {
+  margin: 7px 0 4px;
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.06;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.archiveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--cobalt);
+  border-radius: 2px;
+  color: var(--cobalt);
+  text-decoration: none;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.archiveBtn:hover {
+  background: var(--cobalt);
+  color: var(--sheet);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.field {
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 2px;
+  border: 1px solid var(--cobalt-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-family: var(--sans);
+  min-width: 0;
+}
+
+.searchField {
+  flex: 1 1 200px;
+}
+
+.selectPair {
+  display: contents;
+}
+
+.toggleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 2px;
+  border: 1px solid var(--cobalt);
+  background: transparent;
+  color: var(--cobalt);
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn3dActive {
+  background: var(--cobalt);
+  color: var(--sheet);
+}
+
+.stockLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .catalogInner {
+    padding-block: 14px 40px;
+    gap: 14px;
+  }
+  .catalogHeader {
+    padding: 14px;
+    gap: 10px;
+  }
+  .headerTop {
+    align-items: center;
+  }
+  .heading {
+    font-size: 1.4rem;
+    margin: 5px 0 2px;
+  }
+  .subtitle {
+    font-size: 0.84rem;
+  }
+  .archiveBtn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+  .filterRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .searchField {
+    width: 100%;
+  }
+  .selectPair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .field {
+    width: 100%;
+    height: 36px;
+    font-size: 0.82rem;
+  }
+  .toggleRow {
+    display: flex;
+    justify-content: space-between;
+  }
+  .btn3d {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 9.5px;
+  }
+}

@@ -360,7 +360,7 @@ export default function ProductDetails() {
                   <span className={styles.stageBadge}>
                     {activeTab === 'live-blueprint'
                       ? 'LIVE 3D BLUEPRINT · DRAG TO ORBIT'
-                      : '360° STUDIO STAGE · DRAG OR RIGHT-DRAG TO ROTATE'}
+                      : '360° STUDIO STAGE · DRAG TO ROTATE'}
                   </span>
                   <div className={styles.stageControls}>
                     <button

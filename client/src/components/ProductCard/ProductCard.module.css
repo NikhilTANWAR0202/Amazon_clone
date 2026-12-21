@@ -275,6 +275,85 @@
   color: var(--sheet);
 }
 
+@media (max-width: 600px) {
+  .cardHeader {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .skuMeta {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+  }
+  .badge3d,
+  .badgeDeal {
+    padding: 2px 5px;
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+  .badge3d svg {
+    display: none;
+  }
+  .mediaBox {
+    aspect-ratio: 1 / 1;
+  }
+  .mediaLink {
+    padding: 10px;
+  }
+  .wishBtn {
+    bottom: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .body {
+    padding: 9px;
+    gap: 5px;
+  }
+  .title {
+    font-size: 0.84rem;
+    line-height: 1.26;
+    min-height: 2.52em;
+  }
+  .metaRow {
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+  .stockOk,
+  .stockLow,
+  .stockOut {
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+  .priceRow {
+    padding-top: 5px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .price {
+    font-size: 0.96rem;
+  }
+  .oldPrice {
+    font-size: 0.72rem;
+  }
+  .actions {
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .addBtn {
+    height: 34px;
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .quickBtn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+}
+
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .card,
   .card:hover,

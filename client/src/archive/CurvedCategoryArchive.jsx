@@ -136,8 +136,8 @@ export default function CurvedCategoryArchive({
     const W = window.innerWidth
     const U = H * (W < 768 ? 1.05 : 1.3)
     const XS = buildArcIntegral(U)
-    // Compute cy directly in sticky-viewport coordinates (immune to initial scroll translateY!)
-    const cy = window.innerHeight * (W < 768 ? 0.44 : 0.41)
+    // Compute cy directly in sticky-viewport coordinates matching tokens.css mobile ratios!
+    const cy = window.innerHeight * (W < 768 ? (window.innerHeight <= 700 ? 0.35 : 0.39) : 0.41)
 
     stageRef.current.style.setProperty('--ws', `${ws.toFixed(1)}px`)
     stageRef.current.style.setProperty('--d', `${d.toFixed(1)}px`)
@@ -564,14 +564,14 @@ export default function CurvedCategoryArchive({
       {/* Minimal Archival Footer Bar */}
       <footer className="nv-foot">
         <span className="nv-lbl">
-          NEST PRODUCT ARCHIVE · {categories.length} COLLECTIONS ·{' '}
+          NEST ARCHIVE · <span className="nv-hide-sm">{categories.length} COLLECTIONS · </span>
           {categories.reduce((acc, c) => acc + c.count, 0)} OBJECTS
         </span>
-        <span className="nv-lbl" style={{ display: 'flex', gap: 18 }}>
-          <button type="button" onClick={onReturnToTop} style={{ background: 'none', border: 0, color: 'inherit' }}>
+        <span className="nv-lbl" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          <button type="button" onClick={onReturnToTop} style={{ background: 'none', border: 0, color: 'inherit', padding: 0 }}>
             ↑ Top
           </button>
-          <Link to="/products">Classic Catalog</Link>
+          <Link to="/products">Catalog</Link>
         </span>
       </footer>
     </section>

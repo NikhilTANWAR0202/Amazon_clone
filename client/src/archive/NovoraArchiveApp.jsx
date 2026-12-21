@@ -50,7 +50,7 @@ export default function NovoraArchiveApp() {
 
   // Dismiss pre-boot paper overlay cleanly immediately on mount
   useEffect(() => {
-    const bootEl = document.getElementById('novora-boot')
+    const bootEl = document.getElementById('nest-boot') || document.getElementById('novora-boot')
     if (bootEl) {
       bootEl.style.opacity = '0'
       const t = setTimeout(() => bootEl.remove(), 220)

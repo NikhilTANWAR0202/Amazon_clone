@@ -66,11 +66,12 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin') && location.pathname !== '/admin/login'
   const hideChrome = isShowroomHome || isAdminRoute
 
-  // Remove dark pre-boot splash immediately on non-showroom routes (showroom hands off to WebGL loader)
+  // Remove pre-boot paper splash immediately on non-archive routes
   useEffect(() => {
     if (!isShowroomHome) {
-      const bootEl = document.getElementById('novora-boot')
+      const bootEl = document.getElementById('nest-boot') || document.getElementById('novora-boot')
       if (bootEl) {
+        bootEl.style.pointerEvents = 'none'
         bootEl.style.opacity = '0'
         setTimeout(() => bootEl.remove(), 180)
       }

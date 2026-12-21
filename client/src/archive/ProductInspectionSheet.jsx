@@ -422,58 +422,15 @@ export default function ProductInspectionSheet({
             </div>
           </div>
 
-          <div className="nv-stage-viewport">
+          <div className={`nv-stage-viewport${!isLive3dStage ? ' is-doc-mode' : ''}`}>
             {/* Keep the live R3F 3D Canvas mounted across Product / 360 / Live 3D Blueprint / Material modes
                 so switching between realistic PBR and Live 3D Blueprint morphs smoothly with ZERO reload! */}
             <div
+              className="nv-stage-3d-shell"
               style={{
-                position: 'absolute',
-                inset: 0,
-                display: isLive3dStage ? 'block' : 'none'
+                display: isLive3dStage ? 'flex' : 'none'
               }}
             >
-              {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
-              <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
-                <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
-                  <defs>
-                    <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
-                      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
-                      <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
-                    </filter>
-                    <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
-                      <g filter="url(#nvInspectInkF)" ref={blobsRef}>
-                        {INK_BLOBS.map(([x, y], i) => (
-                          <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
-                        ))}
-                      </g>
-                    </mask>
-                  </defs>
-                  <image
-                    href={posterSrc}
-                    x="30"
-                    y="30"
-                    width="540"
-                    height="620"
-                    preserveAspectRatio="xMidYMid meet"
-                    mask="url(#nvInspectInkM)"
-                  />
-                </svg>
-              </div>
-
-              <ProductInspectionScene
-                product={product}
-                variant={activeVariant}
-                blueprintMode={isLiveBlueprint}
-                wireframe={isLiveBlueprint && showWireframe}
-                showGrid={isLiveBlueprint && showGrid}
-                projection={isLiveBlueprint ? projection : 'perspective'}
-                cameraPreset={cameraPreset}
-                autoRotate={animateParts && (viewMode === '360' || viewMode === 'product' || isLiveBlueprint)}
-                resetSignal={resetSignal}
-                zoomCommand={zoomCmd}
-                onReady={() => setModelReady(true)}
-              />
-
               {/* Top HUD Strip: Camera Angle Presets + Live 3D Blueprint Technical Controls */}
               {has3d && (
                 <div className="nv-stage-top-hud">
@@ -548,6 +505,51 @@ export default function ProductInspectionSheet({
                   )}
                 </div>
               )}
+
+              {/* Dedicated 3D Canvas Container (unobstructed on mobile!) */}
+              <div className="nv-stage-canvas-area">
+                {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
+                <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
+                  <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
+                    <defs>
+                      <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
+                        <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
+                        <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
+                      </filter>
+                      <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
+                        <g filter="url(#nvInspectInkF)" ref={blobsRef}>
+                          {INK_BLOBS.map(([x, y], i) => (
+                            <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
+                          ))}
+                        </g>
+                      </mask>
+                    </defs>
+                    <image
+                      href={posterSrc}
+                      x="30"
+                      y="30"
+                      width="540"
+                      height="620"
+                      preserveAspectRatio="xMidYMid meet"
+                      mask="url(#nvInspectInkM)"
+                    />
+                  </svg>
+                </div>
+
+                <ProductInspectionScene
+                  product={product}
+                  variant={activeVariant}
+                  blueprintMode={isLiveBlueprint}
+                  wireframe={isLiveBlueprint && showWireframe}
+                  showGrid={isLiveBlueprint && showGrid}
+                  projection={isLiveBlueprint ? projection : 'perspective'}
+                  cameraPreset={cameraPreset}
+                  autoRotate={animateParts && (viewMode === '360' || viewMode === 'product' || isLiveBlueprint)}
+                  resetSignal={resetSignal}
+                  zoomCommand={zoomCmd}
+                  onReady={() => setModelReady(true)}
+                />
+              </div>
 
               {/* Bottom Studio Controls */}
               {has3d && (

@@ -438,23 +438,60 @@
 }
 
 @media (max-width: 860px) {
+  .topBar {
+    min-height: 0;
+  }
   .menuBtn {
     display: inline-flex;
+    width: 36px;
+    height: 36px;
+    border-radius: 2px;
+  }
+  .brandMark {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+  }
+  .brandText strong {
+    font-size: 0.96rem;
   }
   .desktopOnly {
     display: none;
   }
   .topInner {
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: var(--space-2);
+    row-gap: 7px;
+    padding-block: 7px;
   }
   .searchWrap {
     grid-column: 1 / -1;
     order: 3;
     max-width: none;
   }
+  .searchInput {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 0.82rem;
+  }
+  .searchBtn {
+    width: 40px;
+    height: 36px;
+  }
   .actions {
     justify-self: end;
+  }
+  .actionLink {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+  }
+  .subBar {
+    min-height: 36px;
+  }
+  .catLink {
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 0.7rem;
   }
   .hideSm {
     display: none;

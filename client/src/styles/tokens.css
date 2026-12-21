@@ -139,7 +139,14 @@
 
 @media (max-width: 767px) {
   :root {
-    --H: min(64vw, 39svh);
-    --cy: 44%;
+    --H: min(54vw, 33svh);
+    --cy: 39%;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  :root {
+    --H: min(46vw, 29svh);
+    --cy: 35%;
   }
 }

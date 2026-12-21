@@ -10,8 +10,17 @@ import {
 
 /**
  * Product-proportional physical packaging dimensions (never identical generic cubes! §17)
+ * Adapts cleanly to both desktop widescreen and portrait phone viewports (360px - 430px)
  */
-function productDimensions(product, baseH) {
+function productDimensions(product, baseH, stageW = 1000) {
+  const isCompact = stageW < 640
+  if (isCompact) {
+    const maxW = Math.min(stageW * 0.62, 236)
+    const cardW = Math.max(176, Math.min(maxW, baseH * 0.72))
+    const cardH = Math.max(236, Math.min(baseH * 0.94, 318))
+    const spW = Math.max(36, Math.min(46, cardH * 0.145))
+    return { w: cardW, h: cardH, sp: spW }
+  }
   const hay = `${product?.title || ''} ${product?.category || ''}`.toLowerCase()
   if (/macbook|laptop|xps|pavilion|tv|qled/.test(hay)) {
     return { w: baseH * 0.78, h: baseH * 0.88, sp: baseH * 0.14 }
@@ -47,6 +56,7 @@ export default function CurvedProductArchive({
   const lastClickRef = useRef({ idx: -1, time: 0, x: 0, y: 0 })
 
   const [activeIdx, setActiveIdx] = useState(Math.min(initialIndex, Math.max(0, N - 1)))
+  const [stageDims, setStageDims] = useState({ H: 340, W: 1000 })
 
   const reduceMotion = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
@@ -85,20 +95,34 @@ export default function CurvedProductArchive({
   const measure = useCallback(() => {
     if (!shelfRef.current) return
     const rect = shelfRef.current.getBoundingClientRect()
-    const H = Math.min(rect.height * 0.72, rect.width < 640 ? 290 : 380)
-    const ws = H * 0.16
-    const d = H * 0.68
-    const gap = H * 0.045
-    const W = rect.width
-    const U = H * (W < 640 ? 1.15 : 1.45)
+    const W = Math.max(300, rect.width || window.innerWidth)
+    const isCompact = W < 640
+    const H = isCompact
+      ? Math.max(248, Math.min(rect.height * 0.82, W * 0.92, 336))
+      : Math.max(260, Math.min(rect.height * 0.74, 386))
+    const ws = isCompact ? Math.max(36, H * 0.145) : H * 0.16
+    const d = isCompact ? Math.min(W * 0.62, H * 0.72) : H * 0.68
+    const gap = isCompact ? 11 : H * 0.045
+    const U = isCompact ? Math.max(W * 0.92, H * 1.15) : H * 1.45
     const XS = buildArcIntegral(U)
     animRef.current.geom = { H, ws, d, gap, W, cy: rect.top + rect.height / 2, U, XS, left: rect.left }
+    setStageDims((prev) =>
+      Math.abs(prev.H - H) > 2 || Math.abs(prev.W - W) > 2 ? { H, W } : prev
+    )
   }, [])
 
   useEffect(() => {
     measure()
+    let ro = null
+    if (typeof ResizeObserver !== 'undefined' && shelfRef.current) {
+      ro = new ResizeObserver(() => measure())
+      ro.observe(shelfRef.current)
+    }
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [measure, N])
 
   const openProductAt = useCallback(
@@ -326,7 +350,9 @@ export default function CurvedProductArchive({
   )
 
   const activeProduct = products[activeIdx] || products[0]
-  const baseH = animRef.current.geom.H || 340
+  const baseH = stageDims.H || 340
+  const stageW = stageDims.W || 1000
+  const isCompactStage = stageW < 640
 
   return (
     <div className="nv-prod-stage-wrap">
@@ -340,13 +366,13 @@ export default function CurvedProductArchive({
       >
         <div
           className="nv-floor"
-          style={{ top: 'calc(50% + 140px)', width: 'min(82%, 780px)', height: 78 }}
+          style={{ top: `calc(50% + ${Math.round(baseH * 0.44)}px)`, width: 'min(82%, 780px)', height: 78 }}
           aria-hidden="true"
         />
 
         <div ref={stageRef} className="nv-stage">
           {products.map((prod, idx) => {
-            const dims = productDimensions(prod, baseH)
+            const dims = productDimensions(prod, baseH, stageW)
             const has3d = Boolean(prod.model3d?.modelUrl)
             const imgSrc = prod.model3d?.posterUrl || prod.image
             const stock = Number(prod.stock ?? prod.countInStock ?? 0)
@@ -412,7 +438,7 @@ export default function CurvedProductArchive({
                   </div>
                   <div className="nv-prod-front-media">
                     <img src={imgSrc} alt={prod.title} loading="lazy" />
-                    {has3d && <span className="nv-prod-badge-3d">3D · BLUEPRINT</span>}
+                    {has3d && <span className="nv-prod-badge-3d">{isCompactStage ? '3D · BP' : '3D · BLUEPRINT'}</span>}
                   </div>
                   <div className="nv-prod-front-foot">
                     <div className="nv-prod-front-title">{prod.title}</div>
@@ -442,7 +468,9 @@ export default function CurvedProductArchive({
           </div>
           <div className="nv-prod-cap-actions">
             <span className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
-              Scroll or Drag · Double-Click Any Object to Open
+              {isCompactStage
+                ? 'Swipe · Tap Active or Double-Tap Any Object'
+                : 'Scroll or Drag · Double-Click Any Object to Open'}
             </span>
           </div>
         </div>

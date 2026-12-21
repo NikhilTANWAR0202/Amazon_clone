@@ -140,13 +140,21 @@ export default function CategoryDetailSheet({
       <div className="nv-cat-sheet-body">
         {/* Left Editorial Column with Ink-Bleed Category Case Artwork */}
         <aside className="nv-cat-editorial">
-          <div style={{ display: 'grid', gap: 14 }}>
-            <span className="nv-ln nv-lbl" style={{ color: 'var(--cobalt)' }}>
-              <span>
-                COLLECTION {category.collectionNo} · {category.count}{' '}
-                {category.count === 1 ? 'OBJECT' : 'OBJECTS'}
+          <div className="nv-cat-editorial-top">
+            <div className="nv-cat-kicker-row">
+              <span className="nv-ln nv-lbl" style={{ color: 'var(--cobalt)' }}>
+                <span>
+                  COLLECTION {category.collectionNo} · {category.count}{' '}
+                  {category.count === 1 ? 'OBJECT' : 'OBJECTS'}
+                </span>
               </span>
-            </span>
+              <Link
+                to={`/category/${encodeURIComponent(category.name)}`}
+                className="nv-lbl nv-cat-grid-mobile"
+              >
+                Grid View ↗
+              </Link>
+            </div>
 
             <h2>
               <span className="nv-ln">
@@ -154,7 +162,7 @@ export default function CategoryDetailSheet({
               </span>
             </h2>
 
-            <span className="nv-ln nv-lbl" style={{ color: 'var(--muted)' }}>
+            <span className="nv-ln nv-lbl nv-cat-sub-desktop" style={{ color: 'var(--muted)' }}>
               <span>{category.subtitle}</span>
             </span>
 
@@ -165,7 +173,7 @@ export default function CategoryDetailSheet({
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
+          <div className="nv-cat-editorial-foot">
             {/* Ink-Bleed SVG Masked Category Case Cover */}
             <div className="nv-ink-poster-box" aria-hidden="true">
               <svg viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet">
