@@ -1,0 +1,27 @@
+{
+  "productId": "6b28200b19f46361d0db3b12",
+  "brand": "Apple",
+  "modelNumber": "iPhone 16 Pro",
+  "officialSpecsVerified": {
+    "heightMm": 149.6,
+    "widthMm": 71.5,
+    "depthMm": 8.25,
+    "weightGrams": 199,
+    "displayInches": 6.3,
+    "enclosureMaterial": "Grade 5 Titanium with textured matte back glass & Ceramic Shield front",
+    "rearCameras": "48MP Fusion, 48MP Ultra Wide, 12MP 5x Telephoto, LiDAR Scanner, Adaptive True Tone Flash",
+    "controls": "Side Button, flush sapphire Camera Control (right lower rail), Action Button, Volume Up/Down",
+    "connector": "USB-C (USB 3 up to 10Gb/s)"
+  },
+  "estimatedModelingDimensionsMm": {
+    "note": "Outer chassis height, width, and thickness are Apple-verified exact figures. Camera plateau dimensions, lens ring protrusion, and corner radius are clearly flagged modeling estimates.",
+    "cameraPlateauWidthMm": 35.5,
+    "cameraPlateauHeightMm": 36.8,
+    "depthWithCameraLensMm": 12.6,
+    "cornerRadiusMm": 11.8,
+    "dynamicIslandMm": [
+      18.2,
+      5.4
+    ]
+  }
+}

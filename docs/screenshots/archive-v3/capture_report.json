@@ -1,0 +1,32 @@
+{
+  "url": "http://localhost:5005",
+  "screenshots": [
+    "01_opening_hero_1920x1080.png",
+    "02_scroll_transition_1920x1080.png",
+    "03_curved_category_archive_1920x1080.png",
+    "04a_category_laptops_1920x1080.png",
+    "04b_category_mobiles_1920x1080.png",
+    "05_category_detail_sheet_1920x1080.png",
+    "06_curved_product_archive_1920x1080.png",
+    "07_model_headphones_1920x1080.png",
+    "11_product_inspection_1920x1080.png",
+    "10_blueprint_mode_1920x1080.png",
+    "10b_blueprint_wireframe_1920x1080.png",
+    "12_shopping_bag_1920x1080.png",
+    "08_model_smartphone_1920x1080.png",
+    "09_model_laptop_1920x1080.png",
+    "13a_mobile_opening_390x844.png",
+    "13b_mobile_category_archive_390x844.png",
+    "13c_mobile_inspection_390x844.png"
+  ],
+  "metrics": {
+    "desktopHeroFps": 60.4,
+    "desktopArchiveFps": 60.8,
+    "desktopInspectionFps": 60.5,
+    "mobileArchiveFps": 60.4
+  },
+  "videoDurationSeconds": 52.12,
+  "videoPath": "/Users/nikhiltanwar/.gemini/antigravity/scratch/amazon-clone-3d-upgrade/docs/recordings/novora_curved_archive.mp4",
+  "consoleErrors": [],
+  "pageErrors": []
+}

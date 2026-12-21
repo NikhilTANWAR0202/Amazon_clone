@@ -1,0 +1,29 @@
+{
+  "productId": "6b28200b19f46361d0db3b18",
+  "title": "Sony WH-1000XM6 Wireless Headphones",
+  "brand": "Sony",
+  "modelNumber": "WH-1000XM6",
+  "sources": [
+    {
+      "priority": 1,
+      "type": "Official Manufacturer Product Page",
+      "title": "Sony India \u2014 WH-1000XM6 Wireless Noise Cancelling Headphones",
+      "url": "https://www.sony.co.in/headphones/products/wh-1000xm6",
+      "licenseAndUsageRights": "Manufacturer product documentation cited for factual reference; no copyrighted photos or CAD files redistributed."
+    },
+    {
+      "priority": 2,
+      "type": "Official Technical Specifications",
+      "title": "Sony India Support \u2014 WH-1000XM6 Full Specifications",
+      "url": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+      "licenseAndUsageRights": "Factual technical specifications (weight 254 g, 30 mm driver, 3.5 mm jack, USB-C, Bluetooth 5.3)."
+    },
+    {
+      "priority": 3,
+      "type": "3D Asset Standard",
+      "title": "Khronos Group 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "licenseAndUsageRights": "Apache-2.0 / CC-BY-4.0 Khronos specification (1:1 meter units, metallic-roughness PBR)."
+    }
+  ]
+}

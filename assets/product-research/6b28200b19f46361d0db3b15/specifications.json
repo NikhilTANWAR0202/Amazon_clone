@@ -1,0 +1,31 @@
+{
+  "productId": "6b28200b19f46361d0db3b15",
+  "brand": "Apple",
+  "modelNumber": "MacBook Air 13-inch (M4)",
+  "officialSpecsVerified": {
+    "widthMm": 304.1,
+    "depthMm": 215.0,
+    "closedHeightMm": 11.3,
+    "weightKg": 1.24,
+    "displayInches": 13.6,
+    "cameraNotch": "12MP Center Stage camera notch centered in top display bezel",
+    "enclosure": "Uniform flat CNC anodized aluminum unibody, fanless silent design",
+    "leftPorts": "MagSafe 3 charging port + 2\u00d7 Thunderbolt 4 (USB-C)",
+    "rightPorts": "3.5 mm headphone jack (high-impedance support)",
+    "input": "Backlit Magic Keyboard with full-height function row & Touch ID + Force Touch trackpad"
+  },
+  "estimatedModelingDimensionsMm": {
+    "note": "Outer chassis width, depth, and closed height are Apple-verified exact figures. Individual lid/base thickness split, keyboard well, and trackpad dimensions are labeled modeling estimates.",
+    "baseThicknessMm": 7.5,
+    "lidThicknessMm": 3.8,
+    "cornerRadiusMm": 12.0,
+    "trackpadMm": [
+      124,
+      80
+    ],
+    "keyboardWellMm": [
+      276,
+      106
+    ]
+  }
+}

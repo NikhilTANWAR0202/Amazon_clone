@@ -1,28 +1,29 @@
 /**
- * Central Brand Configuration — NOVORA 3D (Obsidian Gold Edition)
- * Single permanent dark-luxury brand & color source of truth across the
- * 3D architectural showroom, classic shopping mode, checkout, SEO, and admin console.
+ * Central Brand Configuration — NOVORA (Curved 3D Product Archive)
+ * Permanent locked Paper & Cobalt Editorial Archive color and brand source of truth
+ * across the 3D opening sculpture, curved category & product archives, blueprint inspector,
+ * shopping bag, checkout, classic catalog, SEO, and admin console.
  */
 export const BRAND = {
-  name: 'NOVORA 3D',
+  name: 'NOVORA',
+  fullName: 'NOVORA — Product Archive',
   wordmark: 'NOVORA',
-  descriptor: 'SPATIAL COMMERCE',
-  edition: 'Obsidian Gold',
+  descriptor: 'PRODUCT ARCHIVE',
+  edition: 'Paper & Cobalt Archive',
   monogram: 'N',
   tagline: 'A New Dimension of Shopping.',
   description:
-    'NOVORA 3D — Obsidian Gold. A dark luxury architectural virtual flagship showroom powered by React Three Fiber, selective depth of field, and full-stack MERN commerce.',
+    'NOVORA — Curved 3D Product Archive. An editorial tactile paper-and-cobalt 3D spatial product catalog built on MERN + React Three Fiber with Khronos 3D Commerce blueprint models.',
   disclaimer:
-    'Independent full-stack MERN + 3D architectural commerce demonstration. Payments operate in sandbox / demo mode.',
+    'Independent full-stack MERN + 3D spatial product archive demonstration. Payments operate in sandbox / demo mode.',
   palette: {
-    obsidianBg: '#08090B',
-    architecturalSurface: '#141518',
-    stoneSurface: '#292724',
-    champagneGold: '#C5A572',
-    brushedBronze: '#806747',
-    primaryText: '#E8E1D6',
-    secondaryText: '#A7A19A',
-    subtleBorder: '#35312B'
+    paper: '#ECE8E0',
+    sheet: '#F3F0EA',
+    ink: '#141414',
+    muted: '#6D6A63',
+    cobalt: '#1F3FB0',
+    cobaltDark: '#162F8A',
+    rule: 'rgba(20, 20, 20, 0.9)'
   },
   currency: 'INR',
   freeShippingThreshold: 999,

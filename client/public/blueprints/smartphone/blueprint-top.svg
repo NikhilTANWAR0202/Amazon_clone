@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="APPLE IPHONE 16 PRO — BOTTOM &amp; TOP ORTHOGRAPHIC VIEWS Technical Blueprint">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(31,63,176,0.11)" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(31,63,176,0.16)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1F3FB0"/>
+    </marker>
+    <style>
+      .t-title { font: 700 20px "Inter Tight", system-ui, sans-serif; fill: #1F3FB0; letter-spacing: -0.01em; }
+      .t-sub { font: 600 10px "Inter Tight", system-ui, sans-serif; fill: #6D6A63; letter-spacing: 0.14em; text-transform: uppercase; }
+      .t-dim { font: 600 11px ui-monospace, Menlo, monospace; fill: #1F3FB0; }
+      .t-lbl { font: 600 10px "Inter Tight", system-ui, sans-serif; fill: #141414; letter-spacing: 0.08em; text-transform: uppercase; }
+      .t-note { font: 500 9.5px ui-monospace, Menlo, monospace; fill: #6D6A63; }
+      .stroke-main { fill: none; stroke: #1F3FB0; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .stroke-sec { fill: none; stroke: #1F3FB0; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+      .stroke-dash { fill: none; stroke: #1F3FB0; stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.72; }
+      .stroke-dim { fill: none; stroke: #1F3FB0; stroke-width: 1; opacity: 0.88; }
+      .fill-tint { fill: rgba(31,63,176,0.055); stroke: #1F3FB0; stroke-width: 2.1; stroke-linejoin: round; }
+      .fill-tint2 { fill: rgba(31,63,176,0.10); stroke: #1F3FB0; stroke-width: 1.3; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="960" height="680" fill="#F3F0EA"/>
+  <rect x="28" y="28" width="904" height="624" fill="url(#gridMajor)" stroke="#1F3FB0" stroke-width="1.4"/>
+  <line x1="28" y1="84" x2="932" y2="84" stroke="#1F3FB0" stroke-width="1.1"/>
+  <line x1="28" y1="604" x2="932" y2="604" stroke="#1F3FB0" stroke-width="1.1"/>
+  <!-- Header block -->
+  <text x="46" y="54" class="t-title">NOVORA TECHNICAL ARCHIVE — APPLE IPHONE 16 PRO</text>
+  <text x="46" y="72" class="t-sub">Bottom Port Elevation &amp; Top Contoured Rail Profile · BOTTOM &amp; TOP ORTHOGRAPHIC VIEWS</text>
+  <text x="914" y="54" text-anchor="end" class="t-dim">REF: APPLE-IPHONE16PRO</text>
+  <text x="914" y="72" text-anchor="end" class="t-note">UNIT: MM (1:1m GLB)</text>
+  <!-- Center axis hairlines -->
+  <line x1="480" y1="100" x2="480" y2="588" stroke="#1F3FB0" stroke-width="0.7" stroke-dasharray="8 6" opacity="0.32"/>
+  <line x1="60" y1="344" x2="900" y2="344" stroke="#1F3FB0" stroke-width="0.7" stroke-dasharray="8 6" opacity="0.32"/>
+
+  <!-- BOTTOM RAIL (enlarged 4x -> 286px W x 33px D) -->
+  <rect x="337" y="220" width="286" height="36" rx="16" class="fill-tint"/>
+  <!-- Centered USB-C port -->
+  <rect x="462" y="231" width="36" height="14" rx="7" class="fill-tint2"/>
+  <rect x="469" y="236.5" width="22" height="3" rx="1.5" class="stroke-sec"/>
+  <!-- Pentalobe screws -->
+  <circle cx="446" cy="238" r="2.2" class="stroke-sec"/>
+  <circle cx="514" cy="238" r="2.2" class="stroke-sec"/>
+  <!-- Speaker & mic acoustic grilles -->
+  <circle cx="380" cy="238" r="2.6" class="fill-tint2"/><circle cx="391" cy="238" r="2.6" class="fill-tint2"/><circle cx="402" cy="238" r="2.6" class="fill-tint2"/><circle cx="413" cy="238" r="2.6" class="fill-tint2"/>
+  <circle cx="536" cy="238" r="2.6" class="fill-tint2"/><circle cx="547" cy="238" r="2.6" class="fill-tint2"/><circle cx="558" cy="238" r="2.6" class="fill-tint2"/><circle cx="569" cy="238" r="2.6" class="fill-tint2"/><circle cx="580" cy="238" r="2.6" class="fill-tint2"/>
+  <text x="480" y="282" text-anchor="middle" class="t-lbl">BOTTOM EDGE — USB-C (10Gb/s) &amp; ACOUSTIC PERFORATIONS</text>
+
+  <!-- TOP RAIL (enlarged 4x) -->
+  <rect x="337" y="388" width="286" height="36" rx="16" class="fill-tint"/>
+  <!-- Camera bump visible behind top rail -->
+  <rect x="364" y="370" width="142" height="18" rx="4" class="fill-tint2"/>
+  <rect x="378" y="362" width="42" height="8" rx="2" class="fill-tint"/>
+  <rect x="448" y="362" width="42" height="8" rx="2" class="fill-tint"/>
+  <text x="480" y="452" text-anchor="middle" class="t-lbl">TOP EDGE — GRADE 5 TITANIUM CONTOURED CHAMFER</text>
+
+  <line x1="337" y1="220" x2="337" y2="178" class="stroke-dim" opacity="0.45"/>
+  <line x1="623" y1="220" x2="623" y2="178" class="stroke-dim" opacity="0.45"/>
+  <line x1="337" y1="178" x2="623" y2="178" class="stroke-dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="385.2" y="168" width="189.6" height="18" fill="#F3F0EA"/>
+  <text x="480.0" y="181" text-anchor="middle" class="t-dim">71.5 mm WIDTH (VERIFIED)</text>
+  <line x1="337" y1="220" x2="286" y2="220" class="stroke-dim" opacity="0.45"/>
+  <line x1="337" y1="256" x2="286" y2="256" class="stroke-dim" opacity="0.45"/>
+  <line x1="286" y1="220" x2="286" y2="256" class="stroke-dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <g transform="translate(276, 238.0) rotate(-90)">
+  <rect x="-31.9" y="-11" width="63.8" height="18" fill="#F3F0EA"/>
+  <text x="0" y="2" text-anchor="middle" class="t-dim">8.25 mm</text></g>
+
+  <circle cx="480" cy="238" r="3" fill="#1F3FB0"/><polyline points="480,238 668,200" class="stroke-dim"/><line x1="668" y1="200" x2="692" y2="200" class="stroke-dim"/><text x="696" y="203.5" text-anchor="start" class="t-lbl">USB-C CONNECTOR (USB 3, VERIFIED)</text>
+  <circle cx="558" cy="238" r="3" fill="#1F3FB0"/><polyline points="558,238 668,254" class="stroke-dim"/><line x1="668" y1="254" x2="692" y2="254" class="stroke-dim"/><text x="696" y="257.5" text-anchor="start" class="t-lbl">BOTTOM STEREO SPEAKER GRILLE</text>
+  <circle cx="420" cy="368" r="3" fill="#1F3FB0"/><polyline points="420,368 668,360" class="stroke-dim"/><line x1="668" y1="360" x2="692" y2="360" class="stroke-dim"/><text x="696" y="363.5" text-anchor="start" class="t-lbl">REAR TRIPLE-CAMERA PLATEAU</text>
+  <!-- Footer title block -->
+  <text x="46" y="625" class="t-note">ORIGINAL MODELING REFERENCE SHEET — BOTTOM/TOP ENLARGED 4:1 FOR PORT CLARITY; OVERALL 71.5 × 8.25 mm APPLE VERIFIED.</text>
+  <text x="46" y="641" class="t-note">PROJECTION: THIRD-ANGLE ORTHOGRAPHIC · KHRONOS 3D COMMERCE PBR / REAL-WORLD METER SCALE</text>
+  <text x="914" y="633" text-anchor="end" class="t-dim">NOVORA PRODUCT ARCHIVE</text>
+</svg>

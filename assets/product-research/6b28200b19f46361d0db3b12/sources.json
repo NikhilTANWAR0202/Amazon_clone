@@ -1,0 +1,29 @@
+{
+  "productId": "6b28200b19f46361d0db3b12",
+  "title": "Apple iPhone 16 Pro",
+  "brand": "Apple",
+  "modelNumber": "iPhone 16 Pro (A3293)",
+  "sources": [
+    {
+      "priority": 1,
+      "type": "Official Manufacturer Product Page",
+      "title": "Apple \u2014 iPhone 16 Pro Technical Specifications",
+      "url": "https://www.apple.com/iphone-16-pro/specs/",
+      "licenseAndUsageRights": "Official Apple dimensional & hardware specification cited for factual modeling accuracy."
+    },
+    {
+      "priority": 2,
+      "type": "Official Support Specification Archive",
+      "title": "Apple Support \u2014 iPhone 16 Pro Technical Specifications (HT 121031)",
+      "url": "https://support.apple.com/en-in/121031",
+      "licenseAndUsageRights": "Verified exact dimensions: 149.6 \u00d7 71.5 \u00d7 8.25 mm, weight 199 g, 6.3-inch OLED."
+    },
+    {
+      "priority": 3,
+      "type": "3D Asset Standard",
+      "title": "Khronos Group 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "licenseAndUsageRights": "Apache-2.0 / CC-BY-4.0 Khronos real-world meter & PBR standard."
+    }
+  ]
+}

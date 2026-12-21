@@ -1,118 +1,212 @@
 [
   {
     "id": "headphones",
-    "title": "Studio Reference Headphones (Illustrative 3D Concept)",
+    "productId": "6b28200b19f46361d0db3b18",
+    "title": "Sony WH-1000XM6 Wireless Headphones (Blueprint-Rebuilt 3D Model)",
     "modelUrl": "/models/headphones.glb",
     "posterUrl": "/models/posters/headphones.png",
-    "sizeBytes": 614456,
-    "sizeKB": 600.1,
-    "triangles": 12100,
-    "meshes": 23,
+    "sizeBytes": 467700,
+    "sizeKB": 456.7,
+    "triangles": 9184,
+    "meshes": 30,
+    "boundingBoxMmXYZ": [
+      183.9,
+      104,
+      83.2
+    ],
+    "verifiedDimsMm": {
+      "weightGrams": 254,
+      "driverMm": 30
+    },
+    "estimatedDimsMm": {
+      "width": 176,
+      "depth": 82,
+      "height": 202
+    },
     "materials": [
-      "accent_trim",
       "accent_metal",
+      "primary_body",
+      "primary_body",
       "accent_metal",
       "primary_body",
       "cushion",
-      "accent_trim",
-      "accent_trim",
+      "keys",
+      "accent_metal",
+      "accent_metal",
       "cushion",
-      "accent_trim",
-      "keys"
+      "keys",
+      "accent_metal",
+      "accent_metal",
+      "accent_metal",
+      "primary_body"
     ],
-    "generator": "sculta-core 0.4.8-dev"
-  },
-  {
-    "id": "smartwatch",
-    "title": "Precision Architectural Smartwatch (Illustrative 3D Concept)",
-    "modelUrl": "/models/smartwatch.glb",
-    "posterUrl": "/models/posters/smartwatch.png",
-    "sizeBytes": 115984,
-    "sizeKB": 113.3,
-    "triangles": 1784,
-    "meshes": 11,
-    "materials": [
-      "accent_metal",
-      "primary_body",
-      "accent_metal",
-      "accent_trim",
-      "accent_trim",
-      "accent_trim",
-      "screen_glass",
-      "accent_metal",
-      "keys",
-      "strap"
-    ],
-    "generator": "sculta-core 0.4.8-dev"
-  },
-  {
-    "id": "laptop",
-    "title": "Ultrabook Aluminum Laptop (Illustrative 3D Concept)",
-    "modelUrl": "/models/laptop.glb",
-    "posterUrl": "/models/posters/laptop.png",
-    "sizeBytes": 135800,
-    "sizeKB": 132.6,
-    "triangles": 1264,
-    "meshes": 28,
-    "materials": [
-      "primary_body",
-      "accent_trim",
-      "keys",
-      "screen_glass",
-      "keys",
-      "accent_trim",
-      "keys",
-      "keys",
-      "keys",
-      "keys",
-      "keys",
-      "keys",
-      "accent_metal",
-      "accent_trim",
-      "accent_trim"
-    ],
-    "generator": "sculta-core 0.4.8-dev"
-  },
-  {
-    "id": "speaker",
-    "title": "Architectural Acoustic Speaker (Illustrative 3D Concept)",
-    "modelUrl": "/models/speaker.glb",
-    "posterUrl": "/models/posters/speaker.png",
-    "sizeBytes": 337740,
-    "sizeKB": 329.8,
-    "triangles": 6552,
-    "meshes": 10,
-    "materials": [
-      "primary_body",
-      "accent_metal",
-      "accent_metal",
-      "accent_trim",
-      "keys",
-      "accent_trim"
-    ],
+    "khronosCompliantScale": "1:1 meters (glTF 2.0 Metallic-Roughness PBR)",
     "generator": "sculta-core 0.4.8-dev"
   },
   {
     "id": "smartphone",
-    "title": "Flagship Pro Smartphone (Illustrative 3D Concept)",
+    "productId": "6b28200b19f46361d0db3b12",
+    "title": "Apple iPhone 16 Pro (Blueprint-Rebuilt 3D Model)",
     "modelUrl": "/models/smartphone.glb",
     "posterUrl": "/models/posters/smartphone.png",
-    "sizeBytes": 100228,
-    "sizeKB": 97.9,
-    "triangles": 1296,
-    "meshes": 16,
+    "sizeBytes": 197112,
+    "sizeKB": 192.5,
+    "triangles": 2556,
+    "meshes": 31,
+    "boundingBoxMmXYZ": [
+      71.5,
+      149.6,
+      8.2
+    ],
+    "verifiedDimsMm": {
+      "width": 71.5,
+      "depth": 8.25,
+      "height": 149.6,
+      "weightGrams": 199
+    },
+    "estimatedDimsMm": {
+      "cameraPlateau": [
+        35.5,
+        36.8
+      ],
+      "depthWithLens": 12.6
+    },
     "materials": [
-      "accent_metal",
-      "accent_metal",
-      "accent_trim",
+      "keys",
       "primary_body",
       "keys",
+      "accent_metal",
+      "keys",
+      "accent_trim",
+      "primary_body",
+      "screen_glass",
       "keys",
       "keys",
       "cushion",
       "accent_trim",
+      "screen_glass",
+      "keys",
+      "keys",
+      "keys"
+    ],
+    "khronosCompliantScale": "1:1 meters (glTF 2.0 Metallic-Roughness PBR)",
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "laptop",
+    "productId": "6b28200b19f46361d0db3b15",
+    "title": "Apple MacBook Air 13-inch M4 (Blueprint-Rebuilt 3D Model)",
+    "modelUrl": "/models/laptop.glb",
+    "posterUrl": "/models/posters/laptop.png",
+    "sizeBytes": 182860,
+    "sizeKB": 178.6,
+    "triangles": 1884,
+    "meshes": 30,
+    "boundingBoxMmXYZ": [
+      304.1,
+      203.9,
+      215
+    ],
+    "verifiedDimsMm": {
+      "width": 304.1,
+      "depth": 215,
+      "closedHeight": 11.3,
+      "weightKg": 1.24
+    },
+    "estimatedDimsMm": {
+      "baseThickness": 7.5,
+      "lidThickness": 3.8,
+      "trackpad": [
+        124,
+        80
+      ]
+    },
+    "materials": [
+      "primary_body",
+      "keys",
+      "screen_glass",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "accent_metal",
+      "accent_metal",
+      "accent_metal",
+      "keys",
       "screen_glass"
     ],
+    "khronosCompliantScale": "1:1 meters (glTF 2.0 Metallic-Roughness PBR)",
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "smartwatch",
+    "productId": "6b28200b19f46361d0db3b1c",
+    "title": "Precision Smartwatch (Illustrative Concept — Neutral Studio Finish)",
+    "modelUrl": "/models/smartwatch.glb",
+    "posterUrl": "/models/posters/smartwatch.png",
+    "sizeBytes": 109920,
+    "sizeKB": 107.3,
+    "triangles": 1760,
+    "meshes": 9,
+    "boundingBoxMmXYZ": [
+      41,
+      60,
+      60
+    ],
+    "verifiedDimsMm": null,
+    "estimatedDimsMm": {
+      "width": 42,
+      "depth": 11.5,
+      "height": 46
+    },
+    "materials": [
+      "keys",
+      "primary_body",
+      "accent_metal",
+      "accent_metal",
+      "accent_trim",
+      "screen_glass",
+      "keys",
+      "strap"
+    ],
+    "khronosCompliantScale": "1:1 meters (glTF 2.0 Metallic-Roughness PBR)",
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "speaker",
+    "productId": "6b28200b19f46361d0db3b27",
+    "title": "Portable Acoustic Speaker (Illustrative Concept — Neutral Studio Finish)",
+    "modelUrl": "/models/speaker.glb",
+    "posterUrl": "/models/posters/speaker.png",
+    "sizeBytes": 274288,
+    "sizeKB": 267.9,
+    "triangles": 5400,
+    "meshes": 9,
+    "boundingBoxMmXYZ": [
+      140,
+      156,
+      140
+    ],
+    "verifiedDimsMm": null,
+    "estimatedDimsMm": {
+      "width": 136,
+      "depth": 136,
+      "height": 174
+    },
+    "materials": [
+      "primary_body",
+      "accent_metal",
+      "accent_metal",
+      "accent_trim",
+      "keys",
+      "accent_trim"
+    ],
+    "khronosCompliantScale": "1:1 meters (glTF 2.0 Metallic-Roughness PBR)",
     "generator": "sculta-core 0.4.8-dev"
   }
 ]

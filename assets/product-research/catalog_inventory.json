@@ -1,0 +1,950 @@
+[
+  {
+    "id": "6b28200b19f46361d0db3b22",
+    "title": "Fiction Best Seller Novel",
+    "brand": "Penguin",
+    "category": "Books",
+    "price": 19,
+    "originalPrice": 24,
+    "stock": 1000,
+    "rating": 4.3,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/fiction-best-seller-novel.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Engaging storytelling from a celebrated author.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b21",
+    "title": "Kindle Paperwhite",
+    "brand": "Amazon",
+    "category": "Books",
+    "price": 139,
+    "originalPrice": 159,
+    "stock": 125,
+    "rating": 4.7,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/kindle-paperwhite.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Waterproof e-reader with a high-resolution display and weeks of battery life.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b26",
+    "title": "Amazon Echo Dot",
+    "brand": "Amazon",
+    "category": "Electronics",
+    "price": 49,
+    "originalPrice": 59,
+    "stock": 230,
+    "rating": 4.4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/amazon-echo-dot.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/speaker.glb",
+      "posterUrl": "/models/posters/speaker.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 8.6,
+      "cameraPosition": [
+        0,
+        0.85,
+        3.1
+      ],
+      "variants": [
+        {
+          "name": "Charcoal Fabric",
+          "color": "#2b3240",
+          "metalness": 0.12,
+          "roughness": 0.84
+        },
+        {
+          "name": "Stone Gray",
+          "color": "#7a8290",
+          "metalness": 0.1,
+          "roughness": 0.86
+        },
+        {
+          "name": "Deep Navy",
+          "color": "#1a273d",
+          "metalness": 0.15,
+          "roughness": 0.82
+        }
+      ]
+    },
+    "description": "Smart speaker with Alexa voice control for music, smart home, and more.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1c",
+    "title": "Apple Watch Series 10",
+    "brand": "Apple",
+    "category": "Electronics",
+    "price": 399,
+    "originalPrice": 449,
+    "stock": 68,
+    "rating": 4.7,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/apple-watch-series-10.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/smartwatch.glb",
+      "posterUrl": "/models/posters/smartwatch.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 12.5,
+      "cameraPosition": [
+        0,
+        1.35,
+        2.8
+      ],
+      "variants": [
+        {
+          "name": "Obsidian Titanium",
+          "color": "#2b323d",
+          "metalness": 0.88,
+          "roughness": 0.24
+        },
+        {
+          "name": "Natural Titanium",
+          "color": "#b8bec8",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "name": "Deep Bronze",
+          "color": "#7b4827",
+          "metalness": 0.84,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Smartwatch with health monitoring and seamless Apple ecosystem integration.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1e",
+    "title": "Canon EOS Pro Mirrorless Camera",
+    "brand": "Canon",
+    "category": "Electronics",
+    "price": 1199,
+    "originalPrice": 1299,
+    "stock": 42,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/canon-eos-pro-mirrorless-camera.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Professional mirrorless camera with outstanding image quality and autofocus.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b27",
+    "title": "JBL Charge 5 Portable Speaker",
+    "brand": "JBL",
+    "category": "Electronics",
+    "price": 179,
+    "originalPrice": 199,
+    "stock": 80,
+    "rating": 4.5,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/jbl-charge-5-portable-speaker.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/speaker.glb",
+      "posterUrl": "/models/posters/speaker.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 8.6,
+      "cameraPosition": [
+        0,
+        0.85,
+        3.1
+      ],
+      "variants": [
+        {
+          "name": "Charcoal Fabric",
+          "color": "#2b3240",
+          "metalness": 0.12,
+          "roughness": 0.84
+        },
+        {
+          "name": "Stone Gray",
+          "color": "#7a8290",
+          "metalness": 0.1,
+          "roughness": 0.86
+        },
+        {
+          "name": "Deep Navy",
+          "color": "#1a273d",
+          "metalness": 0.15,
+          "roughness": 0.82
+        }
+      ]
+    },
+    "description": "Waterproof speaker with long battery life.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1b",
+    "title": "Logitech MX Master 3S Mouse",
+    "brand": "Logitech",
+    "category": "Electronics",
+    "price": 99,
+    "originalPrice": 129,
+    "stock": 125,
+    "rating": 4.8,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/logitech-mx-master-3s-mouse.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Ergonomic mouse built for productivity with precision tracking.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2a",
+    "title": "Noise Cancelling Earbuds",
+    "brand": "SoundPro",
+    "category": "Electronics",
+    "price": 79,
+    "originalPrice": 99,
+    "stock": 260,
+    "rating": 4,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/noise-cancelling-earbuds.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Compact earbuds with strong ANC and clear call quality.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2f",
+    "title": "Portable Projector Mini",
+    "brand": "ViewSonic",
+    "category": "Electronics",
+    "price": 199,
+    "originalPrice": 249,
+    "stock": 45,
+    "rating": 4.1,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/portable-projector-mini.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Compact projector for home entertainment on-the-go.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1d",
+    "title": "Samsung 55-inch QLED Smart TV",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "price": 899,
+    "originalPrice": 1099,
+    "stock": 34,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/samsung-55-inch-qled-smart-tv.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Crisp QLED display with smart features and immersive audio.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2b",
+    "title": "Smartwatch Series 8",
+    "brand": "WatchCo",
+    "category": "Electronics",
+    "price": 249,
+    "originalPrice": 299,
+    "stock": 110,
+    "rating": 4.4,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/smartwatch-series-8.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/smartwatch.glb",
+      "posterUrl": "/models/posters/smartwatch.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 12.5,
+      "cameraPosition": [
+        0,
+        1.35,
+        2.8
+      ],
+      "variants": [
+        {
+          "name": "Obsidian Titanium",
+          "color": "#2b323d",
+          "metalness": 0.88,
+          "roughness": 0.24
+        },
+        {
+          "name": "Natural Titanium",
+          "color": "#b8bec8",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "name": "Deep Bronze",
+          "color": "#7b4827",
+          "metalness": 0.84,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Health tracking and notifications in a stylish package.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b18",
+    "title": "Sony WH-1000XM6 Wireless Headphones",
+    "brand": "Sony",
+    "category": "Electronics",
+    "price": 349,
+    "originalPrice": 399,
+    "stock": 75,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/sony-wh-1000xm6-wireless-headphones.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/headphones.glb",
+      "posterUrl": "/models/posters/headphones.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 7.8,
+      "cameraPosition": [
+        0.95,
+        0.35,
+        3
+      ],
+      "variants": [
+        {
+          "name": "Warm Charcoal",
+          "color": "#292622",
+          "metalness": 0.58,
+          "roughness": 0.3
+        },
+        {
+          "name": "Brushed Champagne",
+          "color": "#B79B76",
+          "metalness": 0.86,
+          "roughness": 0.24
+        },
+        {
+          "name": "Burnished Bronze",
+          "color": "#806448",
+          "metalness": 0.82,
+          "roughness": 0.26
+        },
+        {
+          "name": "Soft Sand",
+          "color": "#DED5C5",
+          "metalness": 0.45,
+          "roughness": 0.38
+        }
+      ]
+    },
+    "description": "Noise cancelling headphones with premium sound and extended battery life.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b29",
+    "title": "Wireless Charging Pad",
+    "brand": "Anker",
+    "category": "Electronics",
+    "price": 29,
+    "originalPrice": 39,
+    "stock": 420,
+    "rating": 4.3,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/wireless-charging-pad.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Fast wireless charger, compact and travel-friendly.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1f",
+    "title": "Adidas Essentials Hoodie",
+    "brand": "Adidas",
+    "category": "Fashion",
+    "price": 69,
+    "originalPrice": 89,
+    "stock": 140,
+    "rating": 4.5,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/adidas-essentials-hoodie.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Comfortable hoodie for everyday wear with a relaxed fit.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b34",
+    "title": "Men Formal Shirt Slim Fit",
+    "brand": "Formals",
+    "category": "Fashion",
+    "price": 39,
+    "originalPrice": 59,
+    "stock": 520,
+    "rating": 4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/men-formal-shirt-slim-fit.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Crisp shirt ideal for office and formal events.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b20",
+    "title": "Nike Air Force 1",
+    "brand": "Nike",
+    "category": "Fashion",
+    "price": 99,
+    "originalPrice": 129,
+    "stock": 120,
+    "rating": 4.4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/nike-air-force-1.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Classic sneakers with timeless style and all-day comfort.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b35",
+    "title": "Women Classic Handbag",
+    "brand": "Elegance",
+    "category": "Fashion",
+    "price": 89,
+    "originalPrice": 129,
+    "stock": 140,
+    "rating": 4.3,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/women-classic-handbag.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Stylish handbag with multiple compartments.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b1a",
+    "title": "PlayStation 5 Console",
+    "brand": "Sony",
+    "category": "Gaming",
+    "price": 499,
+    "originalPrice": 549,
+    "stock": 18,
+    "rating": 4.8,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/playstation-5-console.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Next-gen console with immersive gaming experiences and ultra-fast loading.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b28",
+    "title": "Razer DeathAdder V3 Pro",
+    "brand": "Razer",
+    "category": "Gaming",
+    "price": 129,
+    "originalPrice": 149,
+    "stock": 160,
+    "rating": 4.7,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/razer-deathadder-v3-pro.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Wireless gaming mouse with top-tier sensor.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b19",
+    "title": "Sony PlayStation DualSense Controller",
+    "brand": "Sony",
+    "category": "Gaming",
+    "price": 69,
+    "originalPrice": 79,
+    "stock": 95,
+    "rating": 4.7,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/sony-playstation-dualsense-controller.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Next-gen controller with adaptive triggers and haptic feedback.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b30",
+    "title": "Desk Lamp with USB",
+    "brand": "Bright",
+    "category": "Home",
+    "price": 29,
+    "originalPrice": 39,
+    "stock": 300,
+    "rating": 4.1,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/desk-lamp-with-usb.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Adjustable desk lamp with warm/cool light modes.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b31",
+    "title": "Himalayan Salt Lamp",
+    "brand": "Glow",
+    "category": "Home",
+    "price": 39,
+    "originalPrice": 49,
+    "stock": 400,
+    "rating": 4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/himalayan-salt-lamp.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Ambient lamp for cozy home lighting.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b33",
+    "title": "Memory Foam Pillow",
+    "brand": "SleepWell",
+    "category": "Home",
+    "price": 49,
+    "originalPrice": 69,
+    "stock": 400,
+    "rating": 4.2,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/memory-foam-pillow.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Adaptive foam pillow for better neck support.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b24",
+    "title": "Breville Espresso Machine",
+    "brand": "Breville",
+    "category": "Kitchen",
+    "price": 699,
+    "originalPrice": 749,
+    "stock": 30,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/breville-espresso-machine.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Barista-quality espresso with easy controls.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b23",
+    "title": "KitchenAid Stand Mixer",
+    "brand": "KitchenAid",
+    "category": "Kitchen",
+    "price": 399,
+    "originalPrice": 449,
+    "stock": 40,
+    "rating": 4.8,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/kitchenaid-stand-mixer.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Versatile stand mixer for baking and cooking.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b25",
+    "title": "Philips Air Fryer XXL",
+    "brand": "Philips",
+    "category": "Kitchen",
+    "price": 199,
+    "originalPrice": 249,
+    "stock": 90,
+    "rating": 4.4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/philips-air-fryer-xxl.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Large-capacity air fryer for healthier meals with crisp results.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b32",
+    "title": "Portable Blender",
+    "brand": "BlendIt",
+    "category": "Kitchen",
+    "price": 39,
+    "originalPrice": 59,
+    "stock": 220,
+    "rating": 4,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/portable-blender.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Rechargeable blender for smoothies on-the-go.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b16",
+    "title": "Dell XPS 15 Laptop",
+    "brand": "Dell",
+    "category": "Laptops",
+    "price": 1449,
+    "originalPrice": 1699,
+    "stock": 29,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/dell-xps-15-laptop.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/laptop.glb",
+      "posterUrl": "/models/posters/laptop.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 4.9,
+      "cameraPosition": [
+        0.6,
+        1.1,
+        3.1
+      ],
+      "variants": [
+        {
+          "name": "Anodized Silver",
+          "color": "#bcc2cc",
+          "metalness": 0.88,
+          "roughness": 0.24
+        },
+        {
+          "name": "Space Charcoal",
+          "color": "#2d333d",
+          "metalness": 0.85,
+          "roughness": 0.28
+        },
+        {
+          "name": "Midnight Ink",
+          "color": "#1b2433",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Ultra-premium laptop with a stunning display and powerful performance.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b17",
+    "title": "HP Pavilion 15 Laptop",
+    "brand": "HP",
+    "category": "Laptops",
+    "price": 749,
+    "originalPrice": 849,
+    "stock": 55,
+    "rating": 4.3,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/hp-pavilion-15-laptop.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/laptop.glb",
+      "posterUrl": "/models/posters/laptop.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 4.9,
+      "cameraPosition": [
+        0.6,
+        1.1,
+        3.1
+      ],
+      "variants": [
+        {
+          "name": "Anodized Silver",
+          "color": "#bcc2cc",
+          "metalness": 0.88,
+          "roughness": 0.24
+        },
+        {
+          "name": "Space Charcoal",
+          "color": "#2d333d",
+          "metalness": 0.85,
+          "roughness": 0.28
+        },
+        {
+          "name": "Midnight Ink",
+          "color": "#1b2433",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Reliable everyday laptop with fast performance and vibrant display.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b15",
+    "title": "MacBook Air M4",
+    "brand": "Apple",
+    "category": "Laptops",
+    "price": 1299,
+    "originalPrice": 1499,
+    "stock": 58,
+    "rating": 4.9,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/macbook-air-m4.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/laptop.glb",
+      "posterUrl": "/models/posters/laptop.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 4.9,
+      "cameraPosition": [
+        0.6,
+        1.1,
+        3.1
+      ],
+      "variants": [
+        {
+          "name": "Anodized Silver",
+          "color": "#bcc2cc",
+          "metalness": 0.88,
+          "roughness": 0.24
+        },
+        {
+          "name": "Space Charcoal",
+          "color": "#2d333d",
+          "metalness": 0.85,
+          "roughness": 0.28
+        },
+        {
+          "name": "Midnight Ink",
+          "color": "#1b2433",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Thin, light laptop with Apple M4 performance and long battery life.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b12",
+    "title": "Apple iPhone 16 Pro",
+    "brand": "Apple",
+    "category": "Mobiles",
+    "price": 1299,
+    "originalPrice": 1499,
+    "stock": 48,
+    "rating": 4.8,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/apple-iphone-16-pro.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/smartphone.glb",
+      "posterUrl": "/models/posters/smartphone.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 10.2,
+      "cameraPosition": [
+        1.6,
+        0.55,
+        2.7
+      ],
+      "variants": [
+        {
+          "name": "Graphite Titanium",
+          "color": "#303742",
+          "metalness": 0.86,
+          "roughness": 0.24
+        },
+        {
+          "name": "Silver Titanium",
+          "color": "#c4c9d1",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "name": "Desert Amber",
+          "color": "#9c6644",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "A powerful smartphone with advanced camera and cutting-edge performance.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b14",
+    "title": "OnePlus 13",
+    "brand": "OnePlus",
+    "category": "Mobiles",
+    "price": 799,
+    "originalPrice": 899,
+    "stock": 64,
+    "rating": 4.6,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/oneplus-13.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/smartphone.glb",
+      "posterUrl": "/models/posters/smartphone.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 10.2,
+      "cameraPosition": [
+        1.6,
+        0.55,
+        2.7
+      ],
+      "variants": [
+        {
+          "name": "Graphite Titanium",
+          "color": "#303742",
+          "metalness": 0.86,
+          "roughness": 0.24
+        },
+        {
+          "name": "Silver Titanium",
+          "color": "#c4c9d1",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "name": "Desert Amber",
+          "color": "#9c6644",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "High-performance smartphone with fluid display and fast charging.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b13",
+    "title": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "category": "Mobiles",
+    "price": 1199,
+    "originalPrice": 1399,
+    "stock": 35,
+    "rating": 4.7,
+    "numReviews": 0,
+    "featured": true,
+    "image": "/studio-assets/samsung-galaxy-s25-ultra.png",
+    "has3dModel": true,
+    "model3d": {
+      "modelUrl": "/models/smartphone.glb",
+      "posterUrl": "/models/posters/smartphone.png",
+      "label": "Interactive 3D Concept Model",
+      "scale": 10.2,
+      "cameraPosition": [
+        1.6,
+        0.55,
+        2.7
+      ],
+      "variants": [
+        {
+          "name": "Graphite Titanium",
+          "color": "#303742",
+          "metalness": 0.86,
+          "roughness": 0.24
+        },
+        {
+          "name": "Silver Titanium",
+          "color": "#c4c9d1",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "name": "Desert Amber",
+          "color": "#9c6644",
+          "metalness": 0.82,
+          "roughness": 0.26
+        }
+      ]
+    },
+    "description": "Premium Android smartphone with a stunning display and powerful camera.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2c",
+    "title": "Road Bike Helmet",
+    "brand": "CycleSafe",
+    "category": "Sports",
+    "price": 59,
+    "originalPrice": 79,
+    "stock": 210,
+    "rating": 4.1,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/road-bike-helmet.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Lightweight helmet certified for road cycling.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2e",
+    "title": "Running Socks 6-pack",
+    "brand": "Stride",
+    "category": "Sports",
+    "price": 19,
+    "originalPrice": 24,
+    "stock": 1000,
+    "rating": 4.2,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/running-socks-6-pack.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Breathable socks made for runners.",
+    "specifications": []
+  },
+  {
+    "id": "6b28200b19f46361d0db3b2d",
+    "title": "The Complete Yoga Mat",
+    "brand": "Yogi",
+    "category": "Sports",
+    "price": 29,
+    "originalPrice": 39,
+    "stock": 500,
+    "rating": 4.2,
+    "numReviews": 0,
+    "featured": false,
+    "image": "/studio-assets/the-complete-yoga-mat.png",
+    "has3dModel": false,
+    "model3d": null,
+    "description": "Non-slip mat with cushioning for daily practice.",
+    "specifications": []
+  }
+]

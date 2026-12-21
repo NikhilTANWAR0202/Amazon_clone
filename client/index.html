@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" style="background:#08090B;color:#E8E1D6;">
+<html lang="en" style="background:#ECE8E0;color:#141414;">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090B" />
+    <meta name="theme-color" content="#ECE8E0" />
     <link rel="icon" type="image/svg+xml" href="/novora-favicon.svg" />
-    <title>NOVORA 3D — Obsidian Gold Spatial Commerce</title>
+    <title>NOVORA — Curved 3D Product Archive</title>
     <style>
       html, body {
         margin: 0;
         padding: 0;
-        background: #08090B;
-        color: #E8E1D6;
+        background: #ECE8E0;
+        color: #141414;
       }
       #novora-boot {
         position: fixed;
@@ -21,39 +21,39 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 14px;
-        background: radial-gradient(circle at 50% 42%, #181715 0%, #08090B 72%);
-        transition: opacity 420ms ease;
+        gap: 12px;
+        background: #ECE8E0;
+        transition: opacity 260ms cubic-bezier(.2, .8, .2, 1);
       }
       #novora-boot .wm {
-        font-family: "Didot", "Bodoni 72", "Iowan Old Style", Georgia, serif;
-        font-size: 28px;
-        letter-spacing: 0.42em;
-        padding-left: 0.42em;
-        background: linear-gradient(105deg, #806747 18%, #E8DFCA 48%, #C5A572 62%, #806747 88%);
-        background-size: 220% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: novoraSheen 2.4s ease-in-out infinite;
+        font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+        color: #1F3FB0;
+      }
+      #novora-boot .rule {
+        width: 48px;
+        height: 1px;
+        background: #1F3FB0;
+        opacity: 0.7;
       }
       #novora-boot .sub {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
         font-size: 10px;
-        letter-spacing: 0.34em;
-        color: #A7A19A;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        color: #6D6A63;
         text-transform: uppercase;
-      }
-      @keyframes novoraSheen {
-        0% { background-position: 120% 0; }
-        100% { background-position: -120% 0; }
       }
     </style>
   </head>
   <body>
     <div id="novora-boot" aria-hidden="true">
       <div class="wm">NOVORA</div>
-      <div class="sub">Initializing Flagship Showroom</div>
+      <div class="rule"></div>
+      <div class="sub">Product Archive</div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

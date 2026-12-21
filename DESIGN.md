@@ -1,42 +1,52 @@
-# DESIGN.md — NOVORA 3D (Obsidian Gold Edition)
+# NOVORA — Curved 3D Product Archive Design System (`DESIGN.md`)
 
-> Single permanent visual identity governing the 3D architectural showroom, classic shopping mode, product inspection interface, shopping bag, checkout, and admin console.
+## 1. Visual Identity & Creative Philosophy
+- **Brand Name:** **NOVORA**
+- **Secondary Descriptor:** **PRODUCT ARCHIVE**
+- **Tagline:** **A New Dimension of Shopping.**
+- **Art Direction:** Tactile printed museum catalog meets interactive curved 3D spatial product archive (inspired by the Leon Vasari Curved Archive structural grammar, re-engineered completely for physical product collections, Khronos 3D Commerce PBR hardware models, and full-stack MERN commerce).
+- **Zero Legacy Clutter:** No dark obsidian showroom walls, no champagne gold gradients, no neon glows, no generic card-grid homepage, no VHS tapes, and no random Japanese lettering.
 
-## 1. Brand Identity
-- **Brand:** `NOVORA 3D`
-- **3D Architectural Wordmark:** `NOVORA` + secondary descriptor `SPATIAL COMMERCE`
-- **Edition:** `Obsidian Gold`
-- **Tagline:** `A New Dimension of Shopping.`
-- **Philosophy:** Dark luxury architectural flagship retail, cinematic studio lighting, responsive camera choreography, real camera-based depth of field, and intelligent product motion. Zero theme switchers, zero neon gaming aesthetics, zero Amazon clone patterns.
+## 2. Permanent Locked Color System
+```css
+:root {
+  --paper: #ECE8E0;   /* Primary tactile paper background */
+  --sheet: #F3F0EA;   /* Expanded paper detail sheet, product inspector & shopping bag */
+  --ink: #141414;     /* Primary descriptive editorial typography & crisp rules */
+  --muted: #6D6A63;   /* Secondary cataloging metadata, stock & dates */
+  --cobalt: #1F3FB0;  /* Brand sculpture, navigation, headings, arrows, ruler, blueprints & primary actions */
+  --rule: rgba(20, 20, 20, 0.9);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+```
+- **Product Material Fidelity:** Physical 3D products and studio plates ALWAYS retain their authentic real-world colors (Sony Black / Platinum Silver, Apple Grade 5 Titanium, Apple Sky Blue Aluminum). Semantic status colors (`#1F6B43` success, `#8F5A12` warning, `#A62822` danger) are restricted to functional inventory, validation, and order badges.
 
-## 2. Locked Permanent Color System (75 / 15 / 10 Proportion)
-| Role | Token | Hex | Proportion |
-|---|---|---|---|
-| Main Background | `--novora-bg` | `#08090B` | ~45% |
-| Architectural Surfaces | `--novora-surface` | `#141518` | ~30% |
-| Stone & Secondary Surfaces | `--novora-stone` | `#292724` | ~15% |
-| Champagne Gold Accent | `--novora-gold` | `#C5A572` | ~7% |
-| Brushed Bronze Accent | `--novora-bronze` | `#806747` | ~3% |
-| Primary Typography | `--novora-ivory` | `#E8E1D6` | Ink on dark |
-| Secondary Typography | `--novora-muted` | `#A7A19A` | Secondary ink |
-| Subtle Hairline Borders | `--novora-border` | `#35312B` | Structural rules |
+## 3. Paper Grain Texture
+Applied globally via a fixed non-interactive `PaperGrainOverlay` (`pointer-events: none; mix-blend-mode: multiply; opacity: 0.56`) using a 220×220px stitchable SVG `<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>` with warm neutral `<feColorMatrix>`. Never applied directly onto WebGL product PBR shaders.
 
-- Real products retain their authentic material colors; dark hardware is separated cleanly with controlled studio key, fill, and golden rim lighting.
-- Functional stock, warning, and error states use restrained, WCAG-AA dark-surface semantic tones (`#79C79B`, `#E0B774`, `#E58D86`).
+## 4. Typography System (Self-Hosted SIL OFL 1.1)
+- **Display, Navigation, Captions & Labels:** `Inter Tight` (variable weight `100–900`, `/fonts/inter-tight-regular.woff2`) — oversized cobalt headings (`clamp(28px, 3.4vw, 46px)` shelf, `clamp(40px, 4.6vw, 72px)` detail sheet), tight display tracking (`-0.02em`), crisp small uppercase cataloging labels (`10.5px`, `0.14em` tracking).
+- **Editorial Descriptions & Technical Notes:** `Newsreader` (variable weight `200–800`, regular & italic, `/fonts/newsreader-regular.woff2`, `/fonts/newsreader-italic.woff2`).
+- **Engineering Dimensions & Blueprints:** System monospace (`ui-monospace, Menlo, monospace`).
 
-## 3. Architectural Language & Display Systems
-- **Shell:** Double-height (`9.2m`) dark basalt & matte obsidian flagship nave with sweeping curved rear apse, 3 recessed warm-gold skylight coffers, graphite colonnade with champagne collars, honed dark stone floor inlaid with brass-champagne strips, and a `0.95m`-thick pierced obsidian entrance arch framed by smoked glass sidelights.
-- **Fixture 1 — Recessed Arched Wall Alcoves:** Matte obsidian wall pierced with 3 semicircular arched niches backed with dark walnut architectural fluting, champagne cove lights, and individual product spotlight halos.
-- **Fixture 2 — Capsule-Curved Demonstration Table:** Dark fluted timber apron topped with honed dark basalt slab, stepped slate risers, and suspended smoked-bronze signage blade.
-- **Fixture 3 — Smoked-Glass Vitrines:** Brushed bronze-framed dark display vitrines on monolithic basalt plinths with warm concealed gallery top-lighting.
-- **Central Exhibition Island:** Multi-tier dark basalt & champagne-reveal sculpture island hosting 3–4 dynamically animated featured/bestseller exhibits (backed by real MongoDB order/featured data).
+## 5. Curved 3D Spatial Mathematics (`P = 1400`)
+Both the **Curved Category Archive** (all 9 real MongoDB categories) and **Curved Individual-Product Archive** use CSS 3D `preserve-3d` with `perspective: 1400px` and the exact reference equations:
+- Depth scale falloff: `scl(u) = 1 / (1 + Math.pow(Math.abs(u) / U, 1.6))`
+- Cumulative screen-space arc-length integral `XS` ensuring receding spines pack naturally tighter toward the wings.
+- Smooth center expansion `B(r)` and `F(r)` opening `90°` (`rotY = ... - 90 * o`) to reveal the active front face without overlapping neighbors.
+- Physical 5-face collector cases (`front cover`, `spine`, `back`, `top`, `bottom`) with perspective-aware shading (`--shade`) and soft radial floor contact shadow.
 
-## 4. Camera Choreography & Depth of Field
-- **Fast Responsive Timings:** Logo response `150–250ms`, entrance glide `900ms`, department/rack transition `650–800ms`, product selection zoom `650–800ms`, synchronized product info panel reveal `220ms` *after* camera settles, return to showroom `700ms`. All transitions are immediately interruptible.
-- **Multiple Inspection Angles:** `Three-Quarter`, `Side Profile`, `Low Hero`, and `Material Macro` camera angles calibrated to product scale.
-- **Real Camera-Based Depth of Field:** `@react-three/postprocessing` `DepthOfField` dynamically targets the selected product's world coordinates on High/Medium quality tiers while dimming surrounding gallery lighting; Low quality falls back gracefully to spotlight isolation without post-processing overhead.
+## 6. Motion & Interaction Grammar
+- **No Crossfades:** Text swaps use clipped mask slides (`translateY(105%)` → `0%`, `cubic-bezier(.2, .8, .2, 1)`).
+- **Expanding Paper Sheet:** Opening a category or product reads `getBoundingClientRect()` and expands a `--sheet` (`#F3F0EA`) layer via `clip-path: inset(...)` (`~680ms`, interruptible) followed by SVG `feTurbulence`/`feDisplacementMap` **ink-bleed** artwork reveal.
+- **Scroll Transition:** Opening 3D `NOVORA` sculpture transitions smoothly into the curved category archive via continuous scroll-linked progress (`0–25%` perspective/shadow shift → `25–60%` rise & scale-out + halftone backdrop reveal → `60–100%` curved shelf settle; fully reversible scrolling up; never traps vertical page scroll).
+- **Reduced Motion:** `prefers-reduced-motion: reduce` instantly settles springs, disables idle turntable animations, and eliminates sweeping transitions.
 
-## 5. Featured Product Animation Rules
-- **Data Integrity:** `"Bestseller"` badge appears strictly when backed by completed/paid MongoDB orders; otherwise admin-curated `isFeatured` items carry the honest `"Featured"` label.
-- **Type-Aware Motion:** Headphones (slow float + 360° showcase + gentle tilt), Laptops (smooth physical hinge opening/closing + illuminated OLED screen), Smartphones (vertical float + front-to-back rotation showing triple camera & live screen), Smartwatches (floating showcase + luminous dial), Speakers (subtle pedestal turn + halo pulse).
-- **Zero Conflict:** Regular shelf products stay still until hovered/selected; manual drag or `prefers-reduced-motion` immediately suspends idle motion.
+## 7. Hybrid Rendering & Performance Architecture
+- **DOM + CSS 3D** for the curved category & product archives (60 FPS even without WebGL).
+- **React Three Fiber + Three.js** mounted lazily for the interactive **NOVORA 3D cobalt wordmark** (right-click + left-drag + touch rotation + spring return) and the **Full-Screen Product Inspection Studio** (real Khronos 3DC 1:1 meter GLB models + selective Depth of Field + **Cobalt Blueprint View** with orthographic SVG drawings and live 3D wireframe toggle).
+- **Custom Circular Desktop Cursor (`ArchiveCursor`):** Thin ink circle normally; smaller on spines/buttons; solid cobalt circle labeled `EXPLORE` over active category cover and `VIEW` over active product; automatically disabled on touch pointers.
+
+## 8. Accessibility, Mobile & Classic Commerce
+- Responsive mobile sizing (`--H: min(64vw, 39svh)`, `--cy: 44%`), touch dragging, scrollable detail sheets, full keyboard arrow/Enter/Escape navigation.
+- Complete MERN checkout, cart, orders, profile, SEO metadata, and admin dashboard preserved cleanly in the same warm paper & cobalt system.

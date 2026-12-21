@@ -1,0 +1,24 @@
+{
+  "productId": "6b28200b19f46361d0db3b18",
+  "brand": "Sony",
+  "modelNumber": "WH-1000XM6",
+  "officialSpecsVerified": {
+    "headphoneType": "Closed, dynamic, circumaural (over-ear)",
+    "weightGrams": 254,
+    "driverMm": 30,
+    "foldingMechanism": "Inward-folding metal hinge knuckles + 90-degree swivel-flat earcups",
+    "bluetoothVersion": "5.3 (SBC, AAC, LDAC, LC3)",
+    "wiredJack": "3.5 mm stereo mini jack (passive wired playback supported)",
+    "chargingPort": "USB Type-C (PD fast charging)",
+    "microphones": "12-microphone multi-noise sensor beamforming array (HD NC Processor QN3)"
+  },
+  "estimatedModelingDimensionsMm": {
+    "note": "Sony official specification sheets publish weight (254 g) and driver size (30 mm) but omit exterior CAD L\u00d7W\u00d7H numbers. These dimensions are clearly labeled modeling estimates derived from official product photography.",
+    "overallHeightMm": 202,
+    "overallWidthMm": 176,
+    "earcupHeightMm": 96,
+    "earcupWidthMm": 78,
+    "earcupPlusCushionDepthMm": 44,
+    "headbandWidthMm": 34
+  }
+}

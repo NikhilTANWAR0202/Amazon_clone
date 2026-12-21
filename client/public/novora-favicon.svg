@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#08090B"/>
-  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#C5A572" stroke-width="1.8"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Didot, Georgia, serif" font-size="34" font-weight="600" fill="#E8E1D6">N</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#ECE8E0"/>
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#1F3FB0" stroke-width="2"/>
+  <path d="M18 46V18h6.2l15.6 19.8V18H46v28h-6.1L24.2 26.2V46H18z" fill="#1F3FB0"/>
 </svg>

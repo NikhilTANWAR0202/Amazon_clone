@@ -134,16 +134,32 @@ const modelsStaticPath = isProd
 const studioAssetsPath = isProd
   ? path.join(clientDistPath, 'studio-assets')
   : path.join(__dirname, '../client/public/studio-assets')
+const blueprintsPath = isProd
+  ? path.join(clientDistPath, 'blueprints')
+  : path.join(__dirname, '../client/public/blueprints')
+const archiveCasesPath = isProd
+  ? path.join(clientDistPath, 'archive-cases')
+  : path.join(__dirname, '../client/public/archive-cases')
+const fontsPath = isProd
+  ? path.join(clientDistPath, 'fonts')
+  : path.join(__dirname, '../client/public/fonts')
 
-app.use(
-  '/studio-assets',
-  express.static(studioAssetsPath, {
-    setHeaders: (res) => {
-      res.setHeader('X-Content-Type-Options', 'nosniff')
-      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
-    }
-  })
-)
+for (const [mount, dir] of [
+  ['/studio-assets', studioAssetsPath],
+  ['/blueprints', blueprintsPath],
+  ['/archive-cases', archiveCasesPath],
+  ['/fonts', fontsPath]
+]) {
+  app.use(
+    mount,
+    express.static(dir, {
+      setHeaders: (res) => {
+        res.setHeader('X-Content-Type-Options', 'nosniff')
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
+    })
+  )
+}
 
 app.use(
   '/models',

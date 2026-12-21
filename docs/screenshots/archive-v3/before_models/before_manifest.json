@@ -1,0 +1,118 @@
+[
+  {
+    "id": "headphones",
+    "title": "Studio Reference Headphones (Illustrative 3D Concept)",
+    "modelUrl": "/models/headphones.glb",
+    "posterUrl": "/models/posters/headphones.png",
+    "sizeBytes": 614456,
+    "sizeKB": 600.1,
+    "triangles": 12100,
+    "meshes": 23,
+    "materials": [
+      "accent_trim",
+      "accent_metal",
+      "accent_metal",
+      "primary_body",
+      "cushion",
+      "accent_trim",
+      "accent_trim",
+      "cushion",
+      "accent_trim",
+      "keys"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "smartwatch",
+    "title": "Precision Architectural Smartwatch (Illustrative 3D Concept)",
+    "modelUrl": "/models/smartwatch.glb",
+    "posterUrl": "/models/posters/smartwatch.png",
+    "sizeBytes": 115984,
+    "sizeKB": 113.3,
+    "triangles": 1784,
+    "meshes": 11,
+    "materials": [
+      "accent_metal",
+      "primary_body",
+      "accent_metal",
+      "accent_trim",
+      "accent_trim",
+      "accent_trim",
+      "screen_glass",
+      "accent_metal",
+      "keys",
+      "strap"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "laptop",
+    "title": "Ultrabook Aluminum Laptop (Illustrative 3D Concept)",
+    "modelUrl": "/models/laptop.glb",
+    "posterUrl": "/models/posters/laptop.png",
+    "sizeBytes": 135800,
+    "sizeKB": 132.6,
+    "triangles": 1264,
+    "meshes": 28,
+    "materials": [
+      "primary_body",
+      "accent_trim",
+      "keys",
+      "screen_glass",
+      "keys",
+      "accent_trim",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "keys",
+      "accent_metal",
+      "accent_trim",
+      "accent_trim"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "speaker",
+    "title": "Architectural Acoustic Speaker (Illustrative 3D Concept)",
+    "modelUrl": "/models/speaker.glb",
+    "posterUrl": "/models/posters/speaker.png",
+    "sizeBytes": 337740,
+    "sizeKB": 329.8,
+    "triangles": 6552,
+    "meshes": 10,
+    "materials": [
+      "primary_body",
+      "accent_metal",
+      "accent_metal",
+      "accent_trim",
+      "keys",
+      "accent_trim"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  },
+  {
+    "id": "smartphone",
+    "title": "Flagship Pro Smartphone (Illustrative 3D Concept)",
+    "modelUrl": "/models/smartphone.glb",
+    "posterUrl": "/models/posters/smartphone.png",
+    "sizeBytes": 100228,
+    "sizeKB": 97.9,
+    "triangles": 1296,
+    "meshes": 16,
+    "materials": [
+      "accent_metal",
+      "accent_metal",
+      "accent_trim",
+      "primary_body",
+      "keys",
+      "keys",
+      "keys",
+      "cushion",
+      "accent_trim",
+      "screen_glass"
+    ],
+    "generator": "sculta-core 0.4.8-dev"
+  }
+]

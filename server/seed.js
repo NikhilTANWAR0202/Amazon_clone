@@ -27,14 +27,13 @@ const MODEL_CATALOG = [
     model3d: {
       modelUrl: '/models/headphones.glb',
       posterUrl: '/models/posters/headphones.png',
-      label: 'Interactive 3D Concept Model',
+      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
       scale: 7.8,
       cameraPosition: [0.95, 0.35, 3.0],
       variants: [
-        { name: 'Warm Charcoal', color: '#292622', metalness: 0.58, roughness: 0.30 },
-        { name: 'Brushed Champagne', color: '#B79B76', metalness: 0.86, roughness: 0.24 },
-        { name: 'Burnished Bronze', color: '#806448', metalness: 0.82, roughness: 0.26 },
-        { name: 'Soft Sand', color: '#DED5C5', metalness: 0.45, roughness: 0.38 }
+        { name: 'Black', color: '#1F2022', metalness: 0.08, roughness: 0.48 },
+        { name: 'Platinum Silver', color: '#D8D4CC', metalness: 0.14, roughness: 0.44 },
+        { name: 'Midnight Blue', color: '#243248', metalness: 0.10, roughness: 0.48 }
       ]
     }
   },
@@ -47,9 +46,9 @@ const MODEL_CATALOG = [
       scale: 12.5,
       cameraPosition: [0, 1.35, 2.8],
       variants: [
-        { name: 'Obsidian Titanium', color: '#2b323d', metalness: 0.88, roughness: 0.24 },
-        { name: 'Natural Titanium', color: '#b8bec8', metalness: 0.90, roughness: 0.20 },
-        { name: 'Deep Bronze', color: '#7b4827', metalness: 0.84, roughness: 0.26 }
+        { name: 'Natural Titanium', color: '#C2C4C8', metalness: 0.90, roughness: 0.20 },
+        { name: 'Slate Titanium', color: '#2E3138', metalness: 0.88, roughness: 0.24 },
+        { name: 'Cobalt Edition', color: '#1F3FB0', metalness: 0.65, roughness: 0.26 }
       ]
     }
   },
@@ -58,13 +57,14 @@ const MODEL_CATALOG = [
     model3d: {
       modelUrl: '/models/laptop.glb',
       posterUrl: '/models/posters/laptop.png',
-      label: 'Interactive 3D Concept Model',
+      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
       scale: 4.9,
       cameraPosition: [0.6, 1.1, 3.1],
       variants: [
-        { name: 'Anodized Silver', color: '#bcc2cc', metalness: 0.88, roughness: 0.24 },
-        { name: 'Space Charcoal', color: '#2d333d', metalness: 0.85, roughness: 0.28 },
-        { name: 'Midnight Ink', color: '#1b2433', metalness: 0.82, roughness: 0.26 }
+        { name: 'Sky Blue', color: '#C6D5E3', metalness: 0.88, roughness: 0.24 },
+        { name: 'Midnight', color: '#272E3C', metalness: 0.84, roughness: 0.26 },
+        { name: 'Starlight', color: '#E5DEC9', metalness: 0.88, roughness: 0.24 },
+        { name: 'Silver', color: '#D8D9DB', metalness: 0.90, roughness: 0.22 }
       ]
     }
   },
@@ -77,9 +77,9 @@ const MODEL_CATALOG = [
       scale: 8.6,
       cameraPosition: [0, 0.85, 3.1],
       variants: [
-        { name: 'Charcoal Fabric', color: '#2b3240', metalness: 0.12, roughness: 0.84 },
-        { name: 'Stone Gray', color: '#7a8290', metalness: 0.10, roughness: 0.86 },
-        { name: 'Deep Navy', color: '#1a273d', metalness: 0.15, roughness: 0.82 }
+        { name: 'Graphite Fabric', color: '#282A2F', metalness: 0.08, roughness: 0.84 },
+        { name: 'Stone Gray', color: '#8A8D93', metalness: 0.08, roughness: 0.86 },
+        { name: 'Cobalt Blue', color: '#1F3FB0', metalness: 0.12, roughness: 0.80 }
       ]
     }
   },
@@ -88,13 +88,14 @@ const MODEL_CATALOG = [
     model3d: {
       modelUrl: '/models/smartphone.glb',
       posterUrl: '/models/posters/smartphone.png',
-      label: 'Interactive 3D Concept Model',
+      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
       scale: 10.2,
       cameraPosition: [1.6, 0.55, 2.7],
       variants: [
-        { name: 'Graphite Titanium', color: '#303742', metalness: 0.86, roughness: 0.24 },
-        { name: 'Silver Titanium', color: '#c4c9d1', metalness: 0.90, roughness: 0.20 },
-        { name: 'Desert Amber', color: '#9c6644', metalness: 0.82, roughness: 0.26 }
+        { name: 'Natural Titanium', color: '#B6B1A8', metalness: 0.90, roughness: 0.24 },
+        { name: 'Desert Titanium', color: '#C7B299', metalness: 0.88, roughness: 0.24 },
+        { name: 'Black Titanium', color: '#2B2B2D', metalness: 0.88, roughness: 0.26 },
+        { name: 'White Titanium', color: '#ECEAE5', metalness: 0.82, roughness: 0.22 }
       ]
     }
   }

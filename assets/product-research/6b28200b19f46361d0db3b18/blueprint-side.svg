@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="SONY WH-1000XM6 — LEFT-SIDE ORTHOGRAPHIC ELEVATION Technical Blueprint">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(31,63,176,0.11)" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(31,63,176,0.16)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1F3FB0"/>
+    </marker>
+    <style>
+      .t-title { font: 700 20px "Inter Tight", system-ui, sans-serif; fill: #1F3FB0; letter-spacing: -0.01em; }
+      .t-sub { font: 600 10px "Inter Tight", system-ui, sans-serif; fill: #6D6A63; letter-spacing: 0.14em; text-transform: uppercase; }
+      .t-dim { font: 600 11px ui-monospace, Menlo, monospace; fill: #1F3FB0; }
+      .t-lbl { font: 600 10px "Inter Tight", system-ui, sans-serif; fill: #141414; letter-spacing: 0.08em; text-transform: uppercase; }
+      .t-note { font: 500 9.5px ui-monospace, Menlo, monospace; fill: #6D6A63; }
+      .stroke-main { fill: none; stroke: #1F3FB0; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .stroke-sec { fill: none; stroke: #1F3FB0; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+      .stroke-dash { fill: none; stroke: #1F3FB0; stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.72; }
+      .stroke-dim { fill: none; stroke: #1F3FB0; stroke-width: 1; opacity: 0.88; }
+      .fill-tint { fill: rgba(31,63,176,0.055); stroke: #1F3FB0; stroke-width: 2.1; stroke-linejoin: round; }
+      .fill-tint2 { fill: rgba(31,63,176,0.10); stroke: #1F3FB0; stroke-width: 1.3; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="960" height="680" fill="#F3F0EA"/>
+  <rect x="28" y="28" width="904" height="624" fill="url(#gridMajor)" stroke="#1F3FB0" stroke-width="1.4"/>
+  <line x1="28" y1="84" x2="932" y2="84" stroke="#1F3FB0" stroke-width="1.1"/>
+  <line x1="28" y1="604" x2="932" y2="604" stroke="#1F3FB0" stroke-width="1.1"/>
+  <!-- Header block -->
+  <text x="46" y="54" class="t-title">NOVORA TECHNICAL ARCHIVE — SONY WH-1000XM6</text>
+  <text x="46" y="72" class="t-sub">Left Earcup Profile · Controls, Ports &amp; 12-Mic Beamforming Ports · LEFT-SIDE ORTHOGRAPHIC ELEVATION</text>
+  <text x="914" y="54" text-anchor="end" class="t-dim">REF: SONY-WH1000XM6</text>
+  <text x="914" y="72" text-anchor="end" class="t-note">UNIT: MM (1:1m GLB)</text>
+  <!-- Center axis hairlines -->
+  <line x1="480" y1="100" x2="480" y2="588" stroke="#1F3FB0" stroke-width="0.7" stroke-dasharray="8 6" opacity="0.32"/>
+  <line x1="60" y1="344" x2="900" y2="344" stroke="#1F3FB0" stroke-width="0.7" stroke-dasharray="8 6" opacity="0.32"/>
+
+  <!-- Headband side profile -->
+  <rect x="444" y="142" width="72" height="162" rx="18" class="fill-tint"/>
+  <rect x="454" y="150" width="52" height="136" rx="12" class="stroke-dash"/>
+  <!-- Foldable hinge knuckle & swivel collar -->
+  <rect x="456" y="294" width="48" height="28" rx="6" class="fill-tint2"/>
+  <circle cx="480" cy="322" r="11" class="fill-tint2"/>
+  <path d="M 468 332 L 456 382 L 504 382 L 492 332 Z" class="fill-tint"/>
+
+  <!-- Oval Earcup Shell (~96mm H x 78mm W est.) -->
+  <ellipse cx="480" cy="454" rx="78" ry="96" class="fill-tint"/>
+  <ellipse cx="480" cy="454" rx="62" ry="78" class="stroke-sec"/>
+  <!-- Recessed acoustic contour -->
+  <ellipse cx="480" cy="454" rx="44" ry="58" class="stroke-dash"/>
+
+  <!-- External beamforming mic apertures (front/top/rear mesh ports) -->
+  <rect x="470" y="372" width="20" height="5" rx="2.5" class="fill-tint2"/>
+  <rect x="414" y="446" width="6" height="16" rx="3" class="fill-tint2"/>
+  <rect x="540" y="446" width="6" height="16" rx="3" class="fill-tint2"/>
+
+  <!-- Tactile Left-Cup Controls: Circular Power button (recessed) + Elongated NC/AMB button -->
+  <circle cx="534" cy="494" r="7" class="fill-tint2"/>
+  <rect x="514" y="514" width="18" height="7" rx="3.5" class="fill-tint2"/>
+  <!-- 3.5 mm stereo jack bottom rear -->
+  <circle cx="492" cy="542" r="5" class="fill-tint2"/>
+
+  <line x1="402" y1="460" x2="402" y2="578" class="stroke-dim" opacity="0.45"/>
+  <line x1="558" y1="460" x2="558" y2="578" class="stroke-dim" opacity="0.45"/>
+  <line x1="402" y1="578" x2="558" y2="578" class="stroke-dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="377.8" y="568" width="204.4" height="18" fill="#F3F0EA"/>
+  <text x="480.0" y="581" text-anchor="middle" class="t-dim">~78 mm EARCUP DEPTH (EST.)</text>
+  <line x1="404" y1="358" x2="320" y2="358" class="stroke-dim" opacity="0.45"/>
+  <line x1="404" y1="550" x2="320" y2="550" class="stroke-dim" opacity="0.45"/>
+  <line x1="320" y1="358" x2="320" y2="550" class="stroke-dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <g transform="translate(310, 454.0) rotate(-90)">
+  <rect x="-105.9" y="-11" width="211.8" height="18" fill="#F3F0EA"/>
+  <text x="0" y="2" text-anchor="middle" class="t-dim">~96 mm EARCUP HEIGHT (EST.)</text></g>
+  <line x1="444" y1="150" x2="444" y2="114" class="stroke-dim" opacity="0.45"/>
+  <line x1="516" y1="150" x2="516" y2="114" class="stroke-dim" opacity="0.45"/>
+  <line x1="444" y1="114" x2="516" y2="114" class="stroke-dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="370.4" y="104" width="219.2" height="18" fill="#F3F0EA"/>
+  <text x="480.0" y="117" text-anchor="middle" class="t-dim">~34 mm HEADBAND WIDTH (EST.)</text>
+
+  <circle cx="480" cy="322" r="3" fill="#1F3FB0"/><polyline points="480,322 624,290" class="stroke-dim"/><line x1="624" y1="290" x2="648" y2="290" class="stroke-dim"/><text x="652" y="293.5" text-anchor="start" class="t-lbl">MULTI-AXIS SWIVEL &amp; FOLD JOINT</text>
+  <circle cx="480" cy="374" r="3" fill="#1F3FB0"/><polyline points="480,374 624,356" class="stroke-dim"/><line x1="624" y1="356" x2="648" y2="356" class="stroke-dim"/><text x="652" y="359.5" text-anchor="start" class="t-lbl">BEAMFORMING MIC APERTURE (12-MIC SYSTEM)</text>
+  <circle cx="534" cy="494" r="3" fill="#1F3FB0"/><polyline points="534,494 634,480" class="stroke-dim"/><line x1="634" y1="480" x2="658" y2="480" class="stroke-dim"/><text x="662" y="483.5" text-anchor="start" class="t-lbl">RECESSED POWER / BT BUTTON (TACTILE)</text>
+  <circle cx="523" cy="518" r="3" fill="#1F3FB0"/><polyline points="523,518 634,520" class="stroke-dim"/><line x1="634" y1="520" x2="658" y2="520" class="stroke-dim"/><text x="662" y="523.5" text-anchor="start" class="t-lbl">NC / AMBIENT MODE BUTTON</text>
+  <circle cx="492" cy="542" r="3" fill="#1F3FB0"/><polyline points="492,542 634,562" class="stroke-dim"/><line x1="634" y1="562" x2="658" y2="562" class="stroke-dim"/><text x="662" y="565.5" text-anchor="start" class="t-lbl">3.5 MM ANALOG AUDIO JACK (LEFT)</text>
+  <circle cx="416" cy="454" r="3" fill="#1F3FB0"/><polyline points="416,454 270,454" class="stroke-dim"/><line x1="270" y1="454" x2="246" y2="454" class="stroke-dim"/><text x="242" y="457.5" text-anchor="end" class="t-lbl">MATTE SOFT-TOUCH ACOUSTIC SHELL</text>
+  <!-- Footer title block -->
+  <text x="46" y="625" class="t-note">ORIGINAL MODELING REFERENCE SHEET — CONTROLS &amp; PORTS MATCH SONY WH-1000XM6 DOCUMENTATION; SHELL MM ESTIMATED.</text>
+  <text x="46" y="641" class="t-note">PROJECTION: THIRD-ANGLE ORTHOGRAPHIC · KHRONOS 3D COMMERCE PBR / REAL-WORLD METER SCALE</text>
+  <text x="914" y="633" text-anchor="end" class="t-dim">NOVORA PRODUCT ARCHIVE</text>
+</svg>

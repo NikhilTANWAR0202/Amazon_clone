@@ -3,11 +3,12 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer/Footer'
 import Navbar from './components/Navbar/Navbar'
+import PaperGrainOverlay from './archive/PaperGrainOverlay'
 import AdminRoute from './routes/AdminRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
 
-// Primary immersive NOVORA 3D — Champagne Edition flagship showroom
-const NovoraShowroom = lazy(() => import('./showroom/NovoraShowroom'))
+// Primary NOVORA — Curved 3D Product Archive experience
+const NovoraArchiveApp = lazy(() => import('./archive/NovoraArchiveApp'))
 const Home = lazy(() => import('./pages/Home/Home'))
 
 const Products = lazy(() => import('./pages/Products/Products'))
@@ -77,12 +78,13 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <PaperGrainOverlay />
       {!hideChrome && <Navbar />}
 
       <main id="main-content" className="app-main">
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
-            <Route path="/" element={<NovoraShowroom />} />
+            <Route path="/" element={<NovoraArchiveApp />} />
             <Route path="/classic" element={<Home />} />
             <Route path="/concept-lab" element={<Navigate to="/" replace />} />
             <Route path="/products" element={<Products />} />

@@ -1,0 +1,29 @@
+{
+  "productId": "6b28200b19f46361d0db3b15",
+  "title": "MacBook Air M4",
+  "brand": "Apple",
+  "modelNumber": "MacBook Air 13-inch (M4, 2025)",
+  "sources": [
+    {
+      "priority": 1,
+      "type": "Official Manufacturer Product Page",
+      "title": "Apple \u2014 MacBook Air (M4) Technical Specifications",
+      "url": "https://www.apple.com/macbook-air/specs/",
+      "licenseAndUsageRights": "Official Apple dimensional, display, and port specification cited for factual accuracy."
+    },
+    {
+      "priority": 2,
+      "type": "Official Support Specification Archive",
+      "title": "Apple Support \u2014 MacBook Air (13-inch, M4) Technical Specifications",
+      "url": "https://support.apple.com/en-in/122209",
+      "licenseAndUsageRights": "Verified exact dimensions: 304.1 \u00d7 215.0 \u00d7 11.3 mm, weight 1.24 kg, MagSafe 3 + 2\u00d7 TB4 + 3.5mm."
+    },
+    {
+      "priority": 3,
+      "type": "3D Asset Standard",
+      "title": "Khronos Group 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "licenseAndUsageRights": "Apache-2.0 / CC-BY-4.0 Khronos 1:1 meter & PBR real-time asset guidelines."
+    }
+  ]
+}
