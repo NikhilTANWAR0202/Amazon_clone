@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b1b",
+  "slug": "logitech-mx-master-3s-mouse",
+  "title": "Logitech MX Master 3S Mouse",
+  "brand": "Logitech",
+  "modelNumber": "LOGI-MX-MASTER-3S",
+  "category": "Electronics",
+  "builder": "mx_master_mouse",
+  "animationType": "mouse_wheel",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    84.3,
+    124.9,
+    51.0
+  ],
+  "compiledBboxMm": [
+    83.0,
+    126.3,
+    47.8
+  ],
+  "meshes": 9,
+  "trianglesHigh": 2448,
+  "trianglesOptimized": 2448,
+  "trianglesMobile": 1896,
+  "bytesHigh": 51176,
+  "bytesOptimized": 51176,
+  "bytesMobile": 41240,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b1b/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1b/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b1b/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b1b/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b1b/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b1b/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1b/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Graphite",
+      "color": "#2B2D32",
+      "metalness": 0.12,
+      "roughness": 0.56
+    },
+    {
+      "name": "Pale Gray",
+      "color": "#D6D5D1",
+      "metalness": 0.12,
+      "roughness": 0.52
+    }
+  ]
+}

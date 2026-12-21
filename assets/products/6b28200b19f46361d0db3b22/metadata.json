@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b22",
+  "slug": "fiction-best-seller-novel",
+  "title": "Fiction Best Seller Novel",
+  "brand": "Penguin",
+  "modelNumber": "PENGUIN-HC-TRADE",
+  "category": "Books",
+  "builder": "hardcover_book",
+  "animationType": "book_cover",
+  "dimensionStatus": "STANDARD",
+  "targetDimsMm": [
+    152.0,
+    34.0,
+    229.0
+  ],
+  "compiledBboxMm": [
+    159.0,
+    36.9,
+    240.2
+  ],
+  "meshes": 14,
+  "trianglesHigh": 504,
+  "trianglesOptimized": 504,
+  "trianglesMobile": 504,
+  "bytesHigh": 22360,
+  "bytesOptimized": 22360,
+  "bytesMobile": 22360,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b22/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b22/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b22/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b22/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b22/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b22/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b22/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b22/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b22/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b22/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b22/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b22/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b22/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b22/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Archival Cobalt Cloth",
+      "color": "#1F3FB0",
+      "metalness": 0.04,
+      "roughness": 0.82
+    },
+    {
+      "name": "Warm Linen Ivory",
+      "color": "#E4DEC9",
+      "metalness": 0.03,
+      "roughness": 0.86
+    },
+    {
+      "name": "Classic Charcoal Cloth",
+      "color": "#26282C",
+      "metalness": 0.04,
+      "roughness": 0.84
+    }
+  ]
+}

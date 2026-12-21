@@ -90,119 +90,85 @@ export const CATEGORY_DEFINITIONS = [
 ]
 
 /**
- * Technical Blueprint & Verified Manufacturer Specification Registry
- * Strictly distinguishes VERIFIED official specs from ESTIMATED modeling tolerances.
+ * Dynamic 36/36 Technical Blueprint & Verified Specification Resolver
+ * Reads strictly from each product's own MongoDB `model3d` record — ZERO unrelated fallback models!
  */
-export const PRODUCT_BLUEPRINTS = {
-  headphones: {
-    match: /wh-1000|headphone/i,
-    modelNumber: 'SONY WH-1000XM6',
-    slug: 'headphones',
-    accuracyBadge: 'Blueprint-Rebuilt · Khronos 3DC 1:1m',
-    disclaimer:
-      'Original modeling reference sheet derived from Sony India official specifications and product photography. Exterior mm are labeled estimates; not an official manufacturer CAD drawing.',
-    views: [
-      { id: 'front', label: 'Front Elevation', url: '/blueprints/headphones/blueprint-front.svg' },
-      { id: 'side', label: 'Left Side Profile', url: '/blueprints/headphones/blueprint-side.svg' },
-      { id: 'top', label: 'Top Plan View', url: '/blueprints/headphones/blueprint-top.svg' }
-    ],
-    referenceSheetUrl: '/blueprints/headphones/reference-sheet.webp',
-    sourceUrl: 'https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications',
-    sourceLabel: 'Sony India Official Specifications',
-    specs: [
-      { label: 'Weight', value: 'Approx. 254 g', status: 'VERIFIED' },
-      { label: 'Driver Unit', value: '30 mm Dome (Carbon Fiber)', status: 'VERIFIED' },
-      { label: 'Folding Hinge', value: 'Inward-folding + 90° swivel-flat metal knuckles', status: 'VERIFIED' },
-      { label: 'Connectivity', value: 'Bluetooth 5.3 · USB-C · 3.5 mm stereo jack', status: 'VERIFIED' },
-      { label: 'Overall Height × Width', value: '~202 × 176 mm (unfolded)', status: 'ESTIMATED' },
-      { label: 'Oval Earcup Shell', value: '~96 × 78 × 44 mm (with cushion)', status: 'ESTIMATED' },
-      { label: 'GLB Mesh Budget', value: '9,184 tris · 30 meshes · 456.7 KB', status: 'AUDITED' }
-    ],
-    components: [
-      'Wider asymmetric padded headband arch',
-      'Inward-folding machined metal hinge knuckles',
-      'Contoured oval earcup shells + 12-mic beamforming apertures',
-      'Left cup: Recessed circular Power/BT, NC/AMB button, 3.5 mm jack',
-      'Right cup: Capacitive touch faceplate + USB-C PD charging port'
-    ]
-  },
-  smartphone: {
-    match: /iphone 16 pro|iphone|galaxy|oneplus|smartphone/i,
-    modelNumber: 'APPLE IPHONE 16 PRO',
-    slug: 'smartphone',
-    accuracyBadge: 'Blueprint-Rebuilt · Exact Apple Dimensions',
-    disclaimer:
-      'Outer chassis dimensions (149.6 × 71.5 × 8.25 mm) and weight (199 g) are verified against Apple official technical specifications. Camera plateau tolerances are labeled estimates.',
-    views: [
-      { id: 'front', label: 'Front & Rear', url: '/blueprints/smartphone/blueprint-front.svg' },
-      { id: 'side', label: 'Titanium Rails', url: '/blueprints/smartphone/blueprint-side.svg' },
-      { id: 'top', label: 'Bottom USB-C & Top', url: '/blueprints/smartphone/blueprint-top.svg' }
-    ],
-    referenceSheetUrl: '/blueprints/smartphone/reference-sheet.webp',
-    sourceUrl: 'https://www.apple.com/iphone-16-pro/specs/',
-    sourceLabel: 'Apple Official Technical Specs',
-    specs: [
-      { label: 'Height', value: '149.6 mm', status: 'VERIFIED' },
-      { label: 'Width', value: '71.5 mm', status: 'VERIFIED' },
-      { label: 'Body Depth', value: '8.25 mm (Grade 5 Titanium)', status: 'VERIFIED' },
-      { label: 'Weight', value: '199 g', status: 'VERIFIED' },
-      { label: 'Display', value: '6.3-inch Super Retina XDR OLED · Dynamic Island', status: 'VERIFIED' },
-      { label: 'Camera Control', value: 'Flush sapphire-crystal button (lower-right rail)', status: 'VERIFIED' },
-      { label: 'Camera Plateau / Total Depth', value: '~35.5 × 36.8 mm · ~12.6 mm at lens ring', status: 'ESTIMATED' },
-      { label: 'GLB Mesh Budget', value: '2,556 tris · 31 meshes · 192.5 KB (71.5×149.6×8.2 mm)', status: 'AUDITED' }
-    ],
-    components: [
-      'Grade 5 Titanium micro-contoured perimeter rails',
-      '6.3-inch Ceramic Shield display with Dynamic Island',
-      'Lower-right flush sapphire Camera Control + Side button',
-      'Left rail: Action Button + Volume Up / Down',
-      'Rear triple-lens Pro plateau (48MP + 48MP + 5× Telephoto) + LiDAR + Flash',
-      'Bottom USB-C (USB 3, 10Gb/s) + stereo acoustic perforations'
-    ]
-  },
-  laptop: {
-    match: /macbook air|macbook|laptop|xps|pavilion/i,
-    modelNumber: 'APPLE MACBOOK AIR 13" (M4)',
-    slug: 'laptop',
-    accuracyBadge: 'Blueprint-Rebuilt · Exact Apple Dimensions',
-    disclaimer:
-      'Outer chassis width (304.1 mm), depth (215.0 mm), closed height (11.3 mm), weight (1.24 kg), and port layout are Apple-verified. Internal lid/base split and trackpad sizes are labeled estimates.',
-    views: [
-      { id: 'front', label: 'Front & Closed', url: '/blueprints/laptop/blueprint-front.svg' },
-      { id: 'side', label: 'Side Ports & Hinge', url: '/blueprints/laptop/blueprint-side.svg' },
-      { id: 'top', label: 'Top Deck Plan', url: '/blueprints/laptop/blueprint-top.svg' }
-    ],
-    referenceSheetUrl: '/blueprints/laptop/reference-sheet.webp',
-    sourceUrl: 'https://www.apple.com/macbook-air/specs/',
-    sourceLabel: 'Apple Official Technical Specs',
-    specs: [
-      { label: 'Width', value: '304.1 mm', status: 'VERIFIED' },
-      { label: 'Depth', value: '215.0 mm', status: 'VERIFIED' },
-      { label: 'Closed Height', value: '11.3 mm (uniform flat slab)', status: 'VERIFIED' },
-      { label: 'Weight', value: '1.24 kg (fanless CNC aluminum)', status: 'VERIFIED' },
-      { label: 'Display', value: '13.6-inch Liquid Retina · 12MP Center Stage notch', status: 'VERIFIED' },
-      { label: 'Left / Right Ports', value: 'MagSafe 3 + 2× Thunderbolt 4 / 3.5 mm jack', status: 'VERIFIED' },
-      { label: 'Base / Lid Split & Trackpad', value: '~7.5 mm base · ~3.8 mm lid · ~124×80 mm pad', status: 'ESTIMATED' },
-      { label: 'GLB Mesh Budget', value: '1,884 tris · 30 meshes · 178.6 KB (304.1×215.0 mm)', status: 'AUDITED' }
-    ],
-    components: [
-      'Uniform CNC anodized aluminum unibody (zero side fan vents)',
-      'Left edge: Recessed MagSafe 3 + 2× Thunderbolt 4 (USB-C)',
-      'Right edge: 3.5 mm high-impedance headphone jack',
-      'Black anodized Magic Keyboard well + full-height Fn row + Touch ID ring',
-      'Centered Force Touch glass trackpad + front thumb opening scoop',
-      'Articulated 13.6-inch display lid with centered 12MP camera notch'
-    ]
-  }
-}
-
 export function getProductBlueprint(product) {
   if (!product) return null
-  const hay = `${product.title || ''} ${product.name || ''} ${product.model3d?.modelUrl || ''}`
-  for (const entry of Object.values(PRODUCT_BLUEPRINTS)) {
-    if (entry.match.test(hay)) return entry
+  const m = product.model3d
+  if (!m) return null
+  const bps = m.blueprints || {}
+  const completeUrl = bps.complete || m.blueprintUrl || ''
+  if (!completeUrl && !bps.front) return null
+
+  const dims = Array.isArray(m.dimensionsMm) && m.dimensionsMm.length === 3 ? m.dimensionsMm : null
+  const bbox = Array.isArray(m.compiledBboxMm) && m.compiledBboxMm.length === 3 ? m.compiledBboxMm : null
+  const status = m.dimensionStatus || 'STANDARD'
+
+  const views = [
+    bps.front && { id: 'front', label: 'Front', url: bps.front },
+    bps.rear && { id: 'rear', label: 'Rear', url: bps.rear },
+    bps.left && { id: 'left', label: 'Left Side', url: bps.left },
+    bps.right && { id: 'right', label: 'Right Side', url: bps.right },
+    bps.top && { id: 'top', label: 'Top Plan', url: bps.top },
+    bps.bottom && { id: 'bottom', label: 'Bottom', url: bps.bottom }
+  ].filter(Boolean)
+
+  const specs = []
+  if (dims) {
+    specs.push({
+      label: 'Dimensions (W × D × H)',
+      value: `${dims[0]} × ${dims[1]} × ${dims[2]} mm`,
+      status
+    })
   }
-  return null
+  if (bbox) {
+    specs.push({
+      label: '3D Mesh Bounding Box',
+      value: `${bbox[0]} × ${bbox[1]} × ${bbox[2]} mm`,
+      status: 'AUDITED'
+    })
+  }
+  if (m.weight) {
+    specs.push({ label: 'Mass / Weight', value: m.weight, status })
+  }
+  if (m.modelNumber) {
+    specs.push({ label: 'Model Identifier', value: m.modelNumber, status: 'VERIFIED' })
+  }
+  if (m.trianglesHigh) {
+    const optKb = m.bytesOptimized ? `${(m.bytesOptimized / 1024).toFixed(1)} KB` : 'Optimized'
+    const mobKb = m.bytesMobile ? `${(m.bytesMobile / 1024).toFixed(1)} KB` : ''
+    specs.push({
+      label: 'GLB Geometry & LOD Budget',
+      value: `${m.trianglesHigh.toLocaleString()} tris · ${optKb} desktop${mobKb ? ` / ${mobKb} mobile` : ''}`,
+      status: 'AUDITED'
+    })
+  }
+  if (m.animationType) {
+    specs.push({
+      label: 'Interactive Motion Rig',
+      value: m.animationType.replace(/_/g, ' ').toUpperCase(),
+      status: 'AUDITED'
+    })
+  }
+
+  return {
+    modelNumber: m.modelNumber || `${product.brand || 'NOVORA'} · ${String(product._id).slice(-6).toUpperCase()}`,
+    accuracyBadge: m.label || `NOVORA Verified 3D Model (${status} · 1:1m)`,
+    dimensionStatus: status,
+    dimensionsMm: dims,
+    compiledBboxMm: bbox,
+    disclaimer:
+      m.limitations ||
+      'Exact orthographic blueprint projected directly from the verified Blender 3D product mesh. Reconstructed technical reference; not an official factory CAD file.',
+    views,
+    referenceSheetUrl: completeUrl || bps.front,
+    sourceUrl: m.researchSourceUrl || '',
+    sourceLabel: m.researchSourceLabel || 'Technical Specification Reference',
+    specs,
+    components: Array.isArray(m.components) ? m.components : [],
+    materials: Array.isArray(m.materialsSummary) ? m.materialsSummary : []
+  }
 }
 
 /**

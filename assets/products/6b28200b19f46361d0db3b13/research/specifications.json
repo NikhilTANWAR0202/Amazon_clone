@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b13",
+  "slug": "samsung-galaxy-s25-ultra",
+  "title": "Samsung Galaxy S25 Ultra",
+  "brand": "Samsung",
+  "modelNumber": "SM-S938B",
+  "category": "Mobiles",
+  "priceInr": 1199,
+  "stock": 35,
+  "dimensionsMm": {
+    "width": 77.6,
+    "depth": 8.2,
+    "height": 162.8,
+    "status": "VERIFIED"
+  },
+  "weight": "218 g (verified)",
+  "materials": [
+    "Flat Grade 5 Titanium architectural rails with subtly softened Ultra corners",
+    "Corning Gorilla Armor 2 anti-reflective 6.9-inch flat OLED display",
+    "Satin frosted rear glass with 5 individual floating concentric textured lens rings"
+  ],
+  "colorways": [
+    {
+      "name": "Titanium Silverblue",
+      "color": "#C2CBD6",
+      "metalness": 0.86,
+      "roughness": 0.26
+    },
+    {
+      "name": "Titanium Black",
+      "color": "#242529",
+      "metalness": 0.86,
+      "roughness": 0.28
+    },
+    {
+      "name": "Titanium Gray",
+      "color": "#A6A39B",
+      "metalness": 0.88,
+      "roughness": 0.24
+    }
+  ],
+  "components": [
+    "162.8 x 77.6 x 8.2 mm exact Samsung-verified Ultra slab",
+    "Zero-plateau rear camera array: 3 large vertical lenses + 2 secondary sensor/telephoto rings + flash",
+    "Bottom-left recessed click-eject S-Pen stylus silo + USB-C + speaker slit",
+    "Right-rail Power & Volume rocker + tiny top-center punch-hole front camera"
+  ],
+  "animationType": "phone_turn",
+  "limitations": "Verified exact outer dimensions, weight, floating 5-ring layout, and S-Pen silo position from Samsung."
+}

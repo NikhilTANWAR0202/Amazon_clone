@@ -492,4 +492,68 @@ describe('NOVORA 3D Backend API, Security & SEO Integration Tests', () => {
       assert.ok(res.setCookie.some((c) => c.includes('token=;') || c.includes('Expires=Thu, 01 Jan 1970')))
     })
   })
+
+  describe('6. Admin 3D Product Asset Management & Security Validation', () => {
+    it('blocks non-admin access to GET /api/admin/3d-assets and PUT 3d-config (403)', async () => {
+      const r1 = await request('/api/admin/3d-assets', { cookie: customer2Cookie })
+      assert.equal(r1.status, 403)
+
+      const r2 = await request(`/api/admin/products/${seededProduct._id}/3d-config`, {
+        method: 'PUT',
+        cookie: customer2Cookie,
+        body: { scale: 1.2 }
+      })
+      assert.equal(r2.status, 403)
+    })
+
+    it('returns live 3D asset audit overview and updates 3D config for admin', async () => {
+      const overview = await request('/api/admin/3d-assets', { cookie: adminCookie })
+      assert.equal(overview.status, 200)
+      assert.ok(overview.data.summary.totalProducts >= 1)
+      assert.ok(Array.isArray(overview.data.items))
+
+      const upd = await request(`/api/admin/products/${seededProduct._id}/3d-config`, {
+        method: 'PUT',
+        cookie: adminCookie,
+        body: {
+          scale: 1.15,
+          modelRotation: [0, 30, 0],
+          animationType: 'mouse_wheel',
+          dimensionStatus: 'VERIFIED'
+        }
+      })
+      assert.equal(upd.status, 200)
+      assert.equal(upd.data.product.model3d.scale, 1.15)
+      assert.equal(upd.data.product.model3d.animationType, 'mouse_wheel')
+    })
+
+    it('rejects out-of-range scale and disguised non-GLB / malicious SVG uploads (400)', async () => {
+      const badScale = await request(`/api/admin/products/${seededProduct._id}/3d-config`, {
+        method: 'PUT',
+        cookie: adminCookie,
+        body: { scale: 999 }
+      })
+      assert.equal(badScale.status, 400)
+
+      // Test spoofed .glb binary header via native FormData
+      const fakeGlb = new FormData()
+      fakeGlb.append('asset', new Blob(['NOT_A_REAL_GLTF_BINARY'], { type: 'model/gltf-binary' }), 'spoof.glb')
+      const spoofRes = await fetch(`${baseUrl}/api/admin/products/${seededProduct._id}/upload-3d`, {
+        method: 'POST',
+        headers: { cookie: adminCookie, origin: baseUrl },
+        body: fakeGlb
+      })
+      assert.equal(spoofRes.status, 400)
+
+      // Test malicious SVG containing <script> tag
+      const badSvg = new FormData()
+      badSvg.append('asset', new Blob(['<svg><script>alert(1)</script></svg>'], { type: 'image/svg+xml' }), 'xss.svg')
+      const xssRes = await fetch(`${baseUrl}/api/admin/products/${seededProduct._id}/upload-3d`, {
+        method: 'POST',
+        headers: { cookie: adminCookie, origin: baseUrl },
+        body: badSvg
+      })
+      assert.equal(xssRes.status, 400)
+    })
+  })
 })

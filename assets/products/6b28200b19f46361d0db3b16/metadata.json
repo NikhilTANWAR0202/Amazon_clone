@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b16",
+  "slug": "dell-xps-15-laptop",
+  "title": "Dell XPS 15 Laptop",
+  "brand": "Dell",
+  "modelNumber": "DELL-XPS-15-9530",
+  "category": "Laptops",
+  "builder": "dell_xps_15",
+  "animationType": "laptop_hinge",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    344.7,
+    230.1,
+    18.0
+  ],
+  "compiledBboxMm": [
+    347.5,
+    288.0,
+    226.9
+  ],
+  "meshes": 27,
+  "trianglesHigh": 1476,
+  "trianglesOptimized": 1476,
+  "trianglesMobile": 1476,
+  "bytesHigh": 44408,
+  "bytesOptimized": 44408,
+  "bytesMobile": 44408,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b16/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b16/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b16/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b16/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b16/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b16/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b16/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b16/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b16/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b16/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b16/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b16/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b16/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b16/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Platinum Silver & Carbon",
+      "color": "#C9CDD2",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Graphite CNC Aluminum",
+      "color": "#3C3F46",
+      "metalness": 0.86,
+      "roughness": 0.26
+    }
+  ]
+}

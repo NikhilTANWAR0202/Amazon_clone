@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b27",
+  "slug": "jbl-charge-5-portable-speaker",
+  "title": "JBL Charge 5 Portable Speaker",
+  "brand": "JBL",
+  "modelNumber": "JBL-CHARGE5",
+  "category": "Electronics",
+  "priceInr": 179,
+  "stock": 80,
+  "dimensionsMm": {
+    "width": 223.0,
+    "depth": 94.0,
+    "height": 96.5,
+    "status": "VERIFIED"
+  },
+  "weight": "960 g (verified)",
+  "materials": [
+    "Rugged IP67 woven acoustic mesh cylinder wrap",
+    "Dual rubberized end-cap bumpers shielding exposed passive bass radiators",
+    "Molded silicone bottom stability foot + rear waterproof USB-C / USB-A flap"
+  ],
+  "colorways": [
+    {
+      "name": "Black Fabric",
+      "color": "#23252A",
+      "metalness": 0.08,
+      "roughness": 0.82
+    },
+    {
+      "name": "Squad Cobalt Blue",
+      "color": "#1E3C96",
+      "metalness": 0.08,
+      "roughness": 0.8
+    },
+    {
+      "name": "Stone Gray",
+      "color": "#8E9197",
+      "metalness": 0.08,
+      "roughness": 0.84
+    }
+  ],
+  "components": [
+    "223 x 96.5 x 94 mm horizontal tapered cylindrical body",
+    "Left & right recessed oscillating passive bass radiator cones",
+    "Top raised tactile controls (BT, Vol-, Power, PartyBoost, Vol+, Play)",
+    "Front vertical battery LED strip & signature bold badge plate"
+  ],
+  "animationType": "turntable",
+  "limitations": "Overall length, diameter, and weight verified; passive radiator bevel depth estimated from official press images."
+}

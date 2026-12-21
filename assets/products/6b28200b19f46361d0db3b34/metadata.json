@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b34",
+  "slug": "men-formal-shirt-slim-fit",
+  "title": "Men Formal Shirt Slim Fit",
+  "brand": "Formals",
+  "modelNumber": "FORMALS-SLIM-M",
+  "category": "Fashion",
+  "builder": "formal_shirt",
+  "animationType": "cloth_sway",
+  "dimensionStatus": "STANDARD",
+  "targetDimsMm": [
+    520.0,
+    170.0,
+    750.0
+  ],
+  "compiledBboxMm": [
+    757.7,
+    202.8,
+    693.5
+  ],
+  "meshes": 20,
+  "trianglesHigh": 4756,
+  "trianglesOptimized": 4756,
+  "trianglesMobile": 3870,
+  "bytesHigh": 95044,
+  "bytesOptimized": 95044,
+  "bytesMobile": 79092,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b34/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b34/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b34/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b34/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b34/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b34/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b34/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b34/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b34/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b34/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b34/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b34/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b34/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b34/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Crisp Archival White",
+      "color": "#F0EFEA",
+      "metalness": 0.02,
+      "roughness": 0.84
+    },
+    {
+      "name": "Oxford Pale Blue",
+      "color": "#C6D6E8",
+      "metalness": 0.02,
+      "roughness": 0.85
+    },
+    {
+      "name": "Midnight Navy",
+      "color": "#1F2B44",
+      "metalness": 0.02,
+      "roughness": 0.86
+    }
+  ]
+}

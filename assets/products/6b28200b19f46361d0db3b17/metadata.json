@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b17",
+  "slug": "hp-pavilion-15-laptop",
+  "title": "HP Pavilion 15 Laptop",
+  "brand": "HP",
+  "modelNumber": "HP-PAVILION-15-EG",
+  "category": "Laptops",
+  "builder": "hp_pavilion_15",
+  "animationType": "laptop_hinge",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    360.2,
+    234.0,
+    17.9
+  ],
+  "compiledBboxMm": [
+    362.9,
+    292.6,
+    230.7
+  ],
+  "meshes": 31,
+  "trianglesHigh": 1924,
+  "trianglesOptimized": 1924,
+  "trianglesMobile": 1924,
+  "bytesHigh": 52212,
+  "bytesOptimized": 52212,
+  "bytesMobile": 52212,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b17/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b17/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b17/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b17/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b17/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b17/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b17/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b17/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b17/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b17/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b17/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b17/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b17/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b17/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Natural Silver",
+      "color": "#D4D7DC",
+      "metalness": 0.8,
+      "roughness": 0.28
+    },
+    {
+      "name": "Fog Blue Aluminum",
+      "color": "#7F94AD",
+      "metalness": 0.74,
+      "roughness": 0.3
+    },
+    {
+      "name": "Warm Gold Silver",
+      "color": "#DDD5C6",
+      "metalness": 0.78,
+      "roughness": 0.28
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b24",
+  "slug": "breville-espresso-machine",
+  "title": "Breville Espresso Machine",
+  "brand": "Breville",
+  "modelNumber": "BREVILLE-BES870XL",
+  "category": "Kitchen",
+  "priceInr": 699,
+  "stock": 30,
+  "dimensionsMm": {
+    "width": 312.8,
+    "depth": 337.6,
+    "height": 406.8,
+    "status": "VERIFIED"
+  },
+  "weight": "10.4 kg (verified)",
+  "materials": [
+    "Brushed 304 stainless-steel housing & removable perforated drip tray grille",
+    "Tinted clear conical bean hopper with sealed black lid",
+    "Chrome-plated 54 mm group head, articulating steam wand & pressure gauge bezel",
+    "Heavy stainless portafilter with ergonomic matte black handle"
+  ],
+  "colorways": [
+    {
+      "name": "Brushed Stainless Steel",
+      "color": "#C8CCD1",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Black Sesame",
+      "color": "#26282C",
+      "metalness": 0.45,
+      "roughness": 0.36
+    },
+    {
+      "name": "Damson Cobalt Blue",
+      "color": "#243D85",
+      "metalness": 0.55,
+      "roughness": 0.32
+    }
+  ],
+  "components": [
+    "312.8 x 337.6 x 406.8 mm chassis including top conical bean hopper",
+    "Analog front espresso pressure gauge + single/double-shot & grind dials",
+    "54 mm commercial-style group head with angled portafilter & ceramic demitasse cup",
+    "Right-side articulated stainless milk-frothing steam wand + removable drip tray"
+  ],
+  "animationType": "turntable",
+  "limitations": "Outer height, width, depth, and weight verified from Breville BES870 documentation; internal thermocoil not exposed."
+}

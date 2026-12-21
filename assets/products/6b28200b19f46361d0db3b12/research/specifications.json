@@ -1,0 +1,56 @@
+{
+  "productId": "6b28200b19f46361d0db3b12",
+  "slug": "apple-iphone-16-pro",
+  "title": "Apple iPhone 16 Pro",
+  "brand": "Apple",
+  "modelNumber": "APPLE-IPHONE16PRO",
+  "category": "Mobiles",
+  "priceInr": 1299,
+  "stock": 48,
+  "dimensionsMm": {
+    "width": 71.5,
+    "depth": 8.25,
+    "height": 149.6,
+    "status": "VERIFIED"
+  },
+  "weight": "199 g (verified)",
+  "materials": [
+    "Grade 5 Titanium micro-blasted perimeter rails with contoured edges",
+    "Color-infused matte textured rear glass + Ceramic Shield front OLED",
+    "Polished titanium lens rings + sapphire optical glass + flush Camera Control"
+  ],
+  "colorways": [
+    {
+      "name": "Natural Titanium",
+      "color": "#B6B1A8",
+      "metalness": 0.9,
+      "roughness": 0.24
+    },
+    {
+      "name": "Desert Titanium",
+      "color": "#C7B299",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Black Titanium",
+      "color": "#2B2B2D",
+      "metalness": 0.88,
+      "roughness": 0.26
+    },
+    {
+      "name": "White Titanium",
+      "color": "#ECEAE5",
+      "metalness": 0.82,
+      "roughness": 0.22
+    }
+  ],
+  "components": [
+    "149.6 x 71.5 x 8.25 mm exact Apple-verified titanium frame",
+    "Triangular triple-lens Pro camera plateau + LiDAR + True Tone Flash",
+    "Right lower flush sapphire Camera Control + Side button; Left Action & Vol buttons",
+    "Front 6.3-inch OLED + Dynamic Island + bottom USB-C & speaker holes"
+  ],
+  "animationType": "phone_turn",
+  "limitations": "Outer height, width, thickness, and weight Apple-verified; camera plateau tolerances estimated."
+}

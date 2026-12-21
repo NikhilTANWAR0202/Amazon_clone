@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b1a",
+  "slug": "playstation-5-console",
+  "title": "PlayStation 5 Console",
+  "brand": "Sony",
+  "modelNumber": "SONY-PS5-CFI1200",
+  "category": "Gaming",
+  "builder": "ps5_console",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    104.0,
+    260.0,
+    390.0
+  ],
+  "compiledBboxMm": [
+    155.2,
+    260.0,
+    390.0
+  ],
+  "meshes": 9,
+  "trianglesHigh": 1428,
+  "trianglesOptimized": 1428,
+  "trianglesMobile": 1092,
+  "bytesHigh": 35188,
+  "bytesOptimized": 35188,
+  "bytesMobile": 29136,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b1a/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1a/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b1a/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b1a/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b1a/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b1a/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1a/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Glacier White & Gloss Core",
+      "color": "#ECECE8",
+      "metalness": 0.04,
+      "roughness": 0.36
+    },
+    {
+      "name": "Midnight Black Plates",
+      "color": "#1E2024",
+      "metalness": 0.06,
+      "roughness": 0.42
+    },
+    {
+      "name": "Cobalt Blue Plates",
+      "color": "#1F3FB0",
+      "metalness": 0.08,
+      "roughness": 0.38
+    }
+  ]
+}

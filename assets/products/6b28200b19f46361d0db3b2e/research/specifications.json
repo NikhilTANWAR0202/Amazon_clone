@@ -1,0 +1,43 @@
+{
+  "productId": "6b28200b19f46361d0db3b2e",
+  "slug": "running-socks-6-pack",
+  "title": "Running Socks 6-pack",
+  "brand": "Stride",
+  "modelNumber": "STRIDE-PERF-6PK",
+  "category": "Sports",
+  "priceInr": 19,
+  "stock": 1000,
+  "dimensionsMm": {
+    "width": 210.0,
+    "depth": 130.0,
+    "height": 145.0,
+    "status": "ESTIMATED"
+  },
+  "weight": "Approx. 280 g 6-pair bundle (est.)",
+  "materials": [
+    "Cushioned breathable cotton-nylon ribbed athletic knit fabric",
+    "Elasticated arch-compression midfoot bands & reinforced heel/toe tabs",
+    "Printed archival kraft/cobalt paper belly-band wrapper binding 6 rolled pairs"
+  ],
+  "colorways": [
+    {
+      "name": "Tri-Tone Archival Pack",
+      "color": "#EAE8E2",
+      "metalness": 0.01,
+      "roughness": 0.94
+    },
+    {
+      "name": "Charcoal & Cobalt Pack",
+      "color": "#2A2D34",
+      "metalness": 0.01,
+      "roughness": 0.94
+    }
+  ],
+  "components": [
+    "6 neatly bundled, sculpted 3D cushioned low-cut running sock pairs in 2x3 retail presentation",
+    "Distinct heel-tab cuffs, ribbed knit texture & color-coded pairs (white, slate, cobalt)",
+    "Wrapped archival paperboard band holding the 6-pack bundle together"
+  ],
+  "animationType": "turntable",
+  "limitations": "Catalog brand 'Stride' is a demonstration brand; bundle dimensions (~210 x 130 x 145 mm) are modeling estimates."
+}

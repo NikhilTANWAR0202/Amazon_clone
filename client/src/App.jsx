@@ -47,6 +47,7 @@ const Dashboard = lazy(() => import('./pages/admin/Dashboard'))
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'))
 const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'))
 const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'))
+const Admin3DAssets = lazy(() => import('./pages/admin/Admin3DAssets'))
 const AddProduct = lazy(() => import('./pages/admin/AddProduct'))
 const EditProduct = lazy(() => import('./pages/admin/EditProduct'))
 
@@ -109,6 +110,7 @@ export default function App() {
             <Route path="/admin/users" element={<AdminRoute><AdminUsers /></AdminRoute>} />
             <Route path="/admin/orders" element={<AdminRoute><AdminOrders /></AdminRoute>} />
             <Route path="/admin/products" element={<AdminRoute><AdminProducts /></AdminRoute>} />
+            <Route path="/admin/3d-assets" element={<AdminRoute><Admin3DAssets /></AdminRoute>} />
             <Route path="/admin/add-product" element={<AdminRoute><AddProduct /></AdminRoute>} />
             <Route path="/admin/edit-product/:id" element={<AdminRoute><EditProduct /></AdminRoute>} />
 

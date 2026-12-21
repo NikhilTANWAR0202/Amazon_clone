@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b21",
+  "slug": "kindle-paperwhite",
+  "title": "Kindle Paperwhite",
+  "brand": "Amazon",
+  "modelNumber": "KINDLE-PW-12TH",
+  "category": "Books",
+  "builder": "ereader",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    117.0,
+    8.2,
+    169.0
+  ],
+  "compiledBboxMm": [
+    117.0,
+    9.2,
+    169.0
+  ],
+  "meshes": 13,
+  "trianglesHigh": 412,
+  "trianglesOptimized": 412,
+  "trianglesMobile": 412,
+  "bytesHigh": 20164,
+  "bytesOptimized": 20164,
+  "bytesMobile": 20164,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b21/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b21/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b21/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b21/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b21/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b21/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b21/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b21/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b21/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b21/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b21/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b21/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b21/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b21/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Black Soft-Touch",
+      "color": "#222428",
+      "metalness": 0.06,
+      "roughness": 0.62
+    },
+    {
+      "name": "Metallic Jade",
+      "color": "#4A665B",
+      "metalness": 0.35,
+      "roughness": 0.42
+    },
+    {
+      "name": "Raspberry",
+      "color": "#8E3A4A",
+      "metalness": 0.3,
+      "roughness": 0.45
+    }
+  ]
+}

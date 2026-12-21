@@ -1,0 +1,43 @@
+{
+  "productId": "6b28200b19f46361d0db3b33",
+  "slug": "memory-foam-pillow",
+  "title": "Memory Foam Pillow",
+  "brand": "SleepWell",
+  "modelNumber": "SLEEPWELL-CONTOUR-STD",
+  "category": "Home",
+  "priceInr": 49,
+  "stock": 400,
+  "dimensionsMm": {
+    "width": 600.0,
+    "depth": 380.0,
+    "height": 125.0,
+    "status": "STANDARD"
+  },
+  "weight": "Approx. 1.2 kg high-density foam (est.)",
+  "materials": [
+    "Breathable quilted bamboo-viscose knit zippered outer cover",
+    "Ergonomic dual-height cervical wave-contoured memory foam silhouette",
+    "Piped perimeter seam & concealed rear zipper pull"
+  ],
+  "colorways": [
+    {
+      "name": "Natural Bamboo Knit",
+      "color": "#ECE9E2",
+      "metalness": 0.01,
+      "roughness": 0.92
+    },
+    {
+      "name": "Dove Gray Knit",
+      "color": "#C9CACD",
+      "metalness": 0.01,
+      "roughness": 0.9
+    }
+  ],
+  "components": [
+    "Standard orthopedic contour profile (~600 x 380 x 125 mm)",
+    "Dual-lobe ergonomic neck support wave contour (higher & lower bolster)",
+    "Subtle quilted dimple relief & perimeter corded seam piping"
+  ],
+  "animationType": "turntable",
+  "limitations": "Modeled to standard queen/orthopedic contour pillow dimensions; internal open-cell foam hidden inside quilted cover."
+}

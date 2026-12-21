@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b18",
+  "slug": "sony-wh-1000xm6-wireless-headphones",
+  "title": "Sony WH-1000XM6 Wireless Headphones",
+  "brand": "Sony",
+  "modelNumber": "SONY-WH1000XM6",
+  "category": "Electronics",
+  "builder": "sony_headphones",
+  "animationType": "headphones_float",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    176.0,
+    82.0,
+    202.0
+  ],
+  "compiledBboxMm": [
+    189.8,
+    81.4,
+    218.0
+  ],
+  "meshes": 28,
+  "trianglesHigh": 8716,
+  "trianglesOptimized": 8716,
+  "trianglesMobile": 5086,
+  "bytesHigh": 153732,
+  "bytesOptimized": 153732,
+  "bytesMobile": 96468,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b18/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b18/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b18/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b18/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b18/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b18/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b18/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b18/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b18/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b18/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b18/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b18/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b18/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b18/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Black",
+      "color": "#1E1F22",
+      "metalness": 0.08,
+      "roughness": 0.48
+    },
+    {
+      "name": "Platinum Silver",
+      "color": "#D6D2CA",
+      "metalness": 0.14,
+      "roughness": 0.44
+    },
+    {
+      "name": "Midnight Blue",
+      "color": "#23324B",
+      "metalness": 0.1,
+      "roughness": 0.48
+    }
+  ]
+}

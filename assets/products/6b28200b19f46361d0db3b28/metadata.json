@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b28",
+  "slug": "razer-deathadder-v3-pro",
+  "title": "Razer DeathAdder V3 Pro",
+  "brand": "Razer",
+  "modelNumber": "RZ01-04630100",
+  "category": "Gaming",
+  "builder": "razer_mouse",
+  "animationType": "mouse_wheel",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    68.0,
+    128.0,
+    44.0
+  ],
+  "compiledBboxMm": [
+    68.6,
+    128.2,
+    44.5
+  ],
+  "meshes": 28,
+  "trianglesHigh": 5224,
+  "trianglesOptimized": 5224,
+  "trianglesMobile": 2752,
+  "bytesHigh": 120244,
+  "bytesOptimized": 120244,
+  "bytesMobile": 75740,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b28/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b28/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b28/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b28/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b28/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b28/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b28/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b28/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b28/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b28/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b28/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b28/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b28/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b28/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Smooth-Touch Black",
+      "color": "#1B1C1F",
+      "metalness": 0.08,
+      "roughness": 0.56
+    },
+    {
+      "name": "Matte White",
+      "color": "#ECEBE6",
+      "metalness": 0.06,
+      "roughness": 0.52
+    }
+  ]
+}

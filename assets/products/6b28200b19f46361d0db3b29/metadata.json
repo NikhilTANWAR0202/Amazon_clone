@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b29",
+  "slug": "wireless-charging-pad",
+  "title": "Wireless Charging Pad",
+  "brand": "Anker",
+  "modelNumber": "ANKER-POWERWAVE-313",
+  "category": "Electronics",
+  "builder": "charging_pad",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    96.0,
+    96.0,
+    12.2
+  ],
+  "compiledBboxMm": [
+    96.0,
+    97.0,
+    14.5
+  ],
+  "meshes": 5,
+  "trianglesHigh": 3420,
+  "trianglesOptimized": 3420,
+  "trianglesMobile": 2478,
+  "bytesHigh": 66988,
+  "bytesOptimized": 66988,
+  "bytesMobile": 50036,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b29/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b29/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b29/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b29/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b29/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b29/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b29/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b29/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b29/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b29/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b29/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b29/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b29/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b29/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Matte Black",
+      "color": "#222428",
+      "metalness": 0.16,
+      "roughness": 0.54
+    },
+    {
+      "name": "Chalk White",
+      "color": "#E6E4DE",
+      "metalness": 0.12,
+      "roughness": 0.5
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b2f",
+  "slug": "portable-projector-mini",
+  "title": "Portable Projector Mini",
+  "brand": "ViewSonic",
+  "modelNumber": "VIEWSONIC-M1-MINI",
+  "category": "Electronics",
+  "builder": "mini_projector",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    110.0,
+    104.0,
+    27.0
+  ],
+  "compiledBboxMm": [
+    114.5,
+    111.6,
+    33.6
+  ],
+  "meshes": 20,
+  "trianglesHigh": 1300,
+  "trianglesOptimized": 1300,
+  "trianglesMobile": 1124,
+  "bytesHigh": 42056,
+  "bytesOptimized": 42056,
+  "bytesMobile": 38888,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b2f/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2f/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b2f/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b2f/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b2f/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b2f/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2f/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Brushed Silver & Slate",
+      "color": "#C9CDD2",
+      "metalness": 0.65,
+      "roughness": 0.3
+    },
+    {
+      "name": "Midnight Cobalt Plate",
+      "color": "#253D84",
+      "metalness": 0.45,
+      "roughness": 0.34
+    }
+  ]
+}

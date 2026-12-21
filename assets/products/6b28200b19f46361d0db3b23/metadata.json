@@ -1,0 +1,72 @@
+{
+  "productId": "6b28200b19f46361d0db3b23",
+  "slug": "kitchenaid-stand-mixer",
+  "title": "KitchenAid Stand Mixer",
+  "brand": "KitchenAid",
+  "modelNumber": "KITCHENAID-5KSM150",
+  "category": "Kitchen",
+  "builder": "stand_mixer",
+  "animationType": "mixer_tilt",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    240.0,
+    370.0,
+    360.0
+  ],
+  "compiledBboxMm": [
+    292.0,
+    374.0,
+    360.0
+  ],
+  "meshes": 11,
+  "trianglesHigh": 2324,
+  "trianglesOptimized": 2324,
+  "trianglesMobile": 2026,
+  "bytesHigh": 51648,
+  "bytesOptimized": 51648,
+  "bytesMobile": 46284,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b23/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b23/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b23/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b23/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b23/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b23/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b23/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b23/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b23/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b23/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b23/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b23/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b23/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b23/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Empire Red",
+      "color": "#B32428",
+      "metalness": 0.32,
+      "roughness": 0.18
+    },
+    {
+      "name": "Archival Cobalt Blue",
+      "color": "#1F3FB0",
+      "metalness": 0.32,
+      "roughness": 0.18
+    },
+    {
+      "name": "Almond Cream",
+      "color": "#EAE4D6",
+      "metalness": 0.22,
+      "roughness": 0.22
+    },
+    {
+      "name": "Matte Black",
+      "color": "#222428",
+      "metalness": 0.26,
+      "roughness": 0.42
+    }
+  ]
+}

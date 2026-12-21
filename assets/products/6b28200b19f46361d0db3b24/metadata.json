@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b24",
+  "slug": "breville-espresso-machine",
+  "title": "Breville Espresso Machine",
+  "brand": "Breville",
+  "modelNumber": "BREVILLE-BES870XL",
+  "category": "Kitchen",
+  "builder": "espresso_machine",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    312.8,
+    337.6,
+    406.8
+  ],
+  "compiledBboxMm": [
+    312.8,
+    405.9,
+    407.0
+  ],
+  "meshes": 18,
+  "trianglesHigh": 2244,
+  "trianglesOptimized": 2244,
+  "trianglesMobile": 2018,
+  "bytesHigh": 49740,
+  "bytesOptimized": 49740,
+  "bytesMobile": 45672,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b24/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b24/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b24/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b24/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b24/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b24/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b24/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b24/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b24/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b24/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b24/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b24/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b24/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b24/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Brushed Stainless Steel",
+      "color": "#C8CCD1",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Black Sesame",
+      "color": "#26282C",
+      "metalness": 0.45,
+      "roughness": 0.36
+    },
+    {
+      "name": "Damson Cobalt Blue",
+      "color": "#243D85",
+      "metalness": 0.55,
+      "roughness": 0.32
+    }
+  ]
+}

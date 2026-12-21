@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b19",
+  "slug": "sony-playstation-dualsense-controller",
+  "title": "Sony PlayStation DualSense Controller",
+  "brand": "Sony",
+  "modelNumber": "SONY-CFI-ZCT1W",
+  "category": "Gaming",
+  "builder": "dualsense_controller",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    160.0,
+    106.0,
+    66.0
+  ],
+  "compiledBboxMm": [
+    171.5,
+    106.3,
+    59.3
+  ],
+  "meshes": 23,
+  "trianglesHigh": 3428,
+  "trianglesOptimized": 3428,
+  "trianglesMobile": 2892,
+  "bytesHigh": 66704,
+  "bytesOptimized": 66704,
+  "bytesMobile": 59144,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b19/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b19/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b19/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b19/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b19/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b19/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b19/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b19/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b19/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b19/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b19/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b19/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b19/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b19/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Two-Tone White",
+      "color": "#EFEFE9",
+      "metalness": 0.06,
+      "roughness": 0.42
+    },
+    {
+      "name": "Midnight Black",
+      "color": "#1E2025",
+      "metalness": 0.08,
+      "roughness": 0.46
+    },
+    {
+      "name": "Cobalt Blue",
+      "color": "#1F3FB0",
+      "metalness": 0.25,
+      "roughness": 0.34
+    }
+  ]
+}

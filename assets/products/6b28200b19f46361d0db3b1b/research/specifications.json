@@ -1,0 +1,45 @@
+{
+  "productId": "6b28200b19f46361d0db3b1b",
+  "slug": "logitech-mx-master-3s-mouse",
+  "title": "Logitech MX Master 3S Mouse",
+  "brand": "Logitech",
+  "modelNumber": "LOGI-MX-MASTER-3S",
+  "category": "Electronics",
+  "priceInr": 99,
+  "stock": 125,
+  "dimensionsMm": {
+    "width": 84.3,
+    "depth": 124.9,
+    "height": 51.0,
+    "status": "VERIFIED"
+  },
+  "weight": "141 g (verified)",
+  "materials": [
+    "Matte sculpted soft-touch polymer palm shell + ribbed thumb rest wing",
+    "CNC machined stainless-steel MagSpeed electromagnetic scroll wheel",
+    "Anodized aluminum horizontal thumb scroll wheel",
+    "Low-friction dark PTFE glide feet + 8K DPI optical sensor window"
+  ],
+  "colorways": [
+    {
+      "name": "Graphite",
+      "color": "#2B2D32",
+      "metalness": 0.12,
+      "roughness": 0.56
+    },
+    {
+      "name": "Pale Gray",
+      "color": "#D6D5D1",
+      "metalness": 0.12,
+      "roughness": 0.52
+    }
+  ],
+  "components": [
+    "124.9 x 84.3 x 51.0 mm asymmetric sculpted ergonomic shell with flared thumb rest",
+    "Spinning machined steel top MagSpeed scroll wheel + mode-shift button",
+    "Left-side horizontal metal thumb wheel + Back/Forward buttons",
+    "Front recessed USB-C charging port + underside optical sensor & Easy-Switch"
+  ],
+  "animationType": "mouse_wheel",
+  "limitations": "Length, width, height, and weight verified; organic thumb-rest curve sculpted from official multi-angle product imagery."
+}

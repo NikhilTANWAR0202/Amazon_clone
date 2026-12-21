@@ -1,0 +1,44 @@
+{
+  "productId": "6b28200b19f46361d0db3b28",
+  "slug": "razer-deathadder-v3-pro",
+  "title": "Razer DeathAdder V3 Pro",
+  "brand": "Razer",
+  "modelNumber": "RZ01-04630100",
+  "category": "Gaming",
+  "priceInr": 129,
+  "stock": 160,
+  "dimensionsMm": {
+    "width": 68.0,
+    "depth": 128.0,
+    "height": 44.0,
+    "status": "VERIFIED"
+  },
+  "weight": "63 g Black / 64 g White (verified)",
+  "materials": [
+    "Ultra-lightweight 63 g smooth-touch matte polymer shell (zero RGB glare)",
+    "Tactile notched rubberized elastomer scroll wheel",
+    "100% pure white virgin-grade PTFE glide skates underneath"
+  ],
+  "colorways": [
+    {
+      "name": "Smooth-Touch Black",
+      "color": "#1B1C1F",
+      "metalness": 0.08,
+      "roughness": 0.56
+    },
+    {
+      "name": "Matte White",
+      "color": "#ECEBE6",
+      "metalness": 0.06,
+      "roughness": 0.52
+    }
+  ],
+  "components": [
+    "128.0 x 68.0 x 44.0 mm ergonomic right-handed asymmetric esports shell",
+    "Split sculpted left & right optical-switch finger grooves",
+    "Spinning notched tactile scroll wheel + front recessed USB-C port",
+    "2 left-side thumb buttons + underside Focus Pro 30K optical sensor & PTFE skates"
+  ],
+  "animationType": "mouse_wheel",
+  "limitations": "Verified exact L x W x H and weight from Razer; eliminates the previous incorrect headphones placeholder 100%."
+}

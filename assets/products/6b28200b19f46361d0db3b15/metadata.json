@@ -1,0 +1,72 @@
+{
+  "productId": "6b28200b19f46361d0db3b15",
+  "slug": "macbook-air-m4",
+  "title": "MacBook Air M4",
+  "brand": "Apple",
+  "modelNumber": "APPLE-MBA13-M4",
+  "category": "Laptops",
+  "builder": "macbook_air_m4",
+  "animationType": "laptop_hinge",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    304.1,
+    215.0,
+    11.3
+  ],
+  "compiledBboxMm": [
+    306.0,
+    268.4,
+    208.0
+  ],
+  "meshes": 24,
+  "trianglesHigh": 1692,
+  "trianglesOptimized": 1692,
+  "trianglesMobile": 1584,
+  "bytesHigh": 46352,
+  "bytesOptimized": 46352,
+  "bytesMobile": 44408,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b15/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b15/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b15/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b15/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b15/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b15/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b15/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b15/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b15/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b15/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b15/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b15/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b15/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b15/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Sky Blue",
+      "color": "#C6D5E3",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Midnight",
+      "color": "#272E3C",
+      "metalness": 0.84,
+      "roughness": 0.26
+    },
+    {
+      "name": "Starlight",
+      "color": "#E5DEC9",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Silver",
+      "color": "#D8D9DB",
+      "metalness": 0.9,
+      "roughness": 0.22
+    }
+  ]
+}

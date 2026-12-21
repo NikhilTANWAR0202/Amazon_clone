@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b32",
+  "slug": "portable-blender",
+  "title": "Portable Blender",
+  "brand": "BlendIt",
+  "modelNumber": "BLENDIT-USB-380",
+  "category": "Kitchen",
+  "priceInr": 39,
+  "stock": 220,
+  "dimensionsMm": {
+    "width": 82.0,
+    "depth": 82.0,
+    "height": 238.0,
+    "status": "ESTIMATED"
+  },
+  "weight": "Approx. 490 g (est.)",
+  "materials": [
+    "Clear BPA-free Tritan / borosilicate cylindrical blending tumbler",
+    "Matte silicone-grip rechargeable motor base with illuminated power button",
+    "304 stainless-steel 6-wing spinning blade assembly",
+    "Leak-proof screw cap with flexible silicone carry strap loop"
+  ],
+  "colorways": [
+    {
+      "name": "Matte Slate & Clear",
+      "color": "#2E323A",
+      "metalness": 0.14,
+      "roughness": 0.44
+    },
+    {
+      "name": "Archival Cobalt Base",
+      "color": "#1F3FB0",
+      "metalness": 0.14,
+      "roughness": 0.4
+    },
+    {
+      "name": "Warm Ivory Base",
+      "color": "#E5E0D5",
+      "metalness": 0.1,
+      "roughness": 0.46
+    }
+  ],
+  "components": [
+    "~82 mm diameter x 238 mm height travel bottle silhouette",
+    "Translucent blending cup revealing internal spinning stainless blade hub",
+    "Motorized base with front circular LED power ring & sealed USB-C port",
+    "Threaded top lid with arched flexible carry loop"
+  ],
+  "animationType": "blade_spin",
+  "limitations": "Catalog brand 'BlendIt' is a demonstration store brand; outer bottle dimensions (~82 x 82 x 238 mm) are labeled estimates."
+}

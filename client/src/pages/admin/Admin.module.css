@@ -1,16 +1,16 @@
 :root {
-  --admin-bg: #08090B;
-  --admin-panel: #141518;
-  --admin-surface: #0D0E11;
-  --admin-surface-strong: #08090B;
-  --admin-border: #35312B;
-  --admin-text: #E8E1D6;
-  --admin-muted: #A7A19A;
-  --admin-primary: #C5A572;
-  --admin-accent: #C5A572;
-  --admin-success: #79C79B;
-  --admin-warning: #E0B774;
-  --admin-danger: #E58D86;
+  --admin-bg: #ECE8E0;
+  --admin-panel: #F3F0EA;
+  --admin-surface: #F3F0EA;
+  --admin-surface-strong: #E4DFD5;
+  --admin-border: rgba(20, 20, 20, 0.16);
+  --admin-text: #141414;
+  --admin-muted: #6D6A63;
+  --admin-primary: #1F3FB0;
+  --admin-accent: #1F3FB0;
+  --admin-success: #166534;
+  --admin-warning: #92400E;
+  --admin-danger: #991B1B;
 }
 
 .adminShell {
@@ -33,23 +33,23 @@
 
 .adminBrand {
   padding: 24px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--admin-border);
 }
 
 .adminBrandTitle {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
-  color: #ffffff;
+  color: var(--admin-primary);
 }
 
 .adminBrandSubtitle {
   margin: 6px 0 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
+  color: var(--admin-muted);
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
 }
 
 .adminNav {
@@ -94,9 +94,9 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #fecaca;
+  background: rgba(153, 27, 27, 0.08);
+  border: 1px solid rgba(153, 27, 27, 0.28);
+  color: #991B1B;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
@@ -213,16 +213,16 @@
 }
 
 .adminTable th {
-  background: #1C1B19;
-  color: var(--admin-muted);
-  font-size: 0.78rem;
+  background: #E7E2D8;
+  color: var(--admin-primary);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .adminTable tbody tr:hover {
-  background: #1B1A18;
+  background: rgba(31, 63, 176, 0.05);
 }
 
 .productCell {
@@ -251,11 +251,11 @@
   font-weight: 600;
 }
 
-.badgePrimary { background: rgba(197, 165, 114, 0.16); color: #C5A572; }
-.badgeSuccess { background: rgba(47, 111, 78, 0.24); color: #79C79B; }
-.badgeWarning { background: rgba(140, 98, 35, 0.26); color: #E0B774; }
-.badgeDanger  { background: rgba(155, 58, 50, 0.26); color: #E58D86; }
-.badgeAdmin   { background: #292724; color: #E8E1D6; }
+.badgePrimary { background: rgba(31, 63, 176, 0.12); color: #1F3FB0; }
+.badgeSuccess { background: rgba(22, 101, 52, 0.14); color: #166534; }
+.badgeWarning { background: rgba(146, 64, 14, 0.14); color: #92400E; }
+.badgeDanger  { background: rgba(153, 27, 27, 0.14); color: #991B1B; }
+.badgeAdmin   { background: #1F3FB0; color: #F3F0EA; }
 
 .tableActions {
   display: flex;
@@ -284,10 +284,10 @@
   cursor: not-allowed;
 }
 
-.buttonPrimary { background: var(--admin-primary); color: #08090B; }
-.buttonSecondary { background: #292724; color: var(--admin-text); border: 1px solid var(--admin-border); }
-.buttonDanger { background: #8E362E; color: #E8E1D6; }
-.buttonOutline { background: transparent; border: 1px solid var(--admin-border); color: var(--admin-text); }
+.buttonPrimary { background: var(--admin-primary); color: #F3F0EA; }
+.buttonSecondary { background: #E7E2D8; color: var(--admin-text); border: 1px solid var(--admin-border); }
+.buttonDanger { background: #991B1B; color: #F3F0EA; }
+.buttonOutline { background: transparent; border: 1px solid rgba(31, 63, 176, 0.45); color: var(--admin-primary); }
 
 .modalBackdrop {
   position: fixed;
@@ -355,7 +355,7 @@
   padding: 10px 13px;
   border-radius: 8px;
   border: 1px solid var(--admin-border);
-  background: #1C1B19;
+  background: #ECE8E0;
   font-size: 0.92rem;
   color: var(--admin-text);
 }

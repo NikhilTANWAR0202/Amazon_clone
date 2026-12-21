@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b35",
+  "slug": "women-classic-handbag",
+  "title": "Women Classic Handbag",
+  "brand": "Elegance",
+  "modelNumber": "ELEGANCE-TOTE-CLASSIC",
+  "category": "Fashion",
+  "builder": "classic_handbag",
+  "animationType": "turntable",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    310.0,
+    130.0,
+    235.0
+  ],
+  "compiledBboxMm": [
+    301.3,
+    144.9,
+    341.3
+  ],
+  "meshes": 15,
+  "trianglesHigh": 3840,
+  "trianglesOptimized": 3840,
+  "trianglesMobile": 3184,
+  "bytesHigh": 69076,
+  "bytesOptimized": 69076,
+  "bytesMobile": 62196,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b35/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b35/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b35/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b35/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b35/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b35/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b35/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b35/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b35/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b35/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b35/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b35/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b35/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b35/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Warm Saddle Tan",
+      "color": "#8E5B3A",
+      "metalness": 0.06,
+      "roughness": 0.56
+    },
+    {
+      "name": "Noir Pebbled Leather",
+      "color": "#1E1F22",
+      "metalness": 0.06,
+      "roughness": 0.52
+    },
+    {
+      "name": "Archival Cobalt Leather",
+      "color": "#1F3FB0",
+      "metalness": 0.06,
+      "roughness": 0.54
+    }
+  ]
+}

@@ -1,0 +1,2330 @@
+[
+  {
+    "productId": "6b28200b19f46361d0db3b22",
+    "slug": "fiction-best-seller-novel",
+    "title": "Fiction Best Seller Novel",
+    "brand": "Penguin",
+    "modelNumber": "PENGUIN-HC-TRADE",
+    "category": "Books",
+    "builder": "hardcover_book",
+    "animationType": "book_cover",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      152.0,
+      34.0,
+      229.0
+    ],
+    "compiledBboxMm": [
+      159.0,
+      36.9,
+      240.2
+    ],
+    "meshes": 14,
+    "trianglesHigh": 504,
+    "trianglesOptimized": 504,
+    "trianglesMobile": 504,
+    "bytesHigh": 22360,
+    "bytesOptimized": 22360,
+    "bytesMobile": 22360,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b22/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b22/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b22/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b22/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b22/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b22/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b22/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b22/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b22/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b22/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b22/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b22/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b22/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b22/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Archival Cobalt Cloth",
+        "color": "#1F3FB0",
+        "metalness": 0.04,
+        "roughness": 0.82
+      },
+      {
+        "name": "Warm Linen Ivory",
+        "color": "#E4DEC9",
+        "metalness": 0.03,
+        "roughness": 0.86
+      },
+      {
+        "name": "Classic Charcoal Cloth",
+        "color": "#26282C",
+        "metalness": 0.04,
+        "roughness": 0.84
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b21",
+    "slug": "kindle-paperwhite",
+    "title": "Kindle Paperwhite",
+    "brand": "Amazon",
+    "modelNumber": "KINDLE-PW-12TH",
+    "category": "Books",
+    "builder": "ereader",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      117.0,
+      8.2,
+      169.0
+    ],
+    "compiledBboxMm": [
+      117.0,
+      9.2,
+      169.0
+    ],
+    "meshes": 13,
+    "trianglesHigh": 412,
+    "trianglesOptimized": 412,
+    "trianglesMobile": 412,
+    "bytesHigh": 20164,
+    "bytesOptimized": 20164,
+    "bytesMobile": 20164,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b21/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b21/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b21/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b21/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b21/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b21/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b21/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b21/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b21/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b21/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b21/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b21/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b21/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b21/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Black Soft-Touch",
+        "color": "#222428",
+        "metalness": 0.06,
+        "roughness": 0.62
+      },
+      {
+        "name": "Metallic Jade",
+        "color": "#4A665B",
+        "metalness": 0.35,
+        "roughness": 0.42
+      },
+      {
+        "name": "Raspberry",
+        "color": "#8E3A4A",
+        "metalness": 0.3,
+        "roughness": 0.45
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b26",
+    "slug": "amazon-echo-dot",
+    "title": "Amazon Echo Dot",
+    "brand": "Amazon",
+    "modelNumber": "ECHO-DOT-5TH",
+    "category": "Electronics",
+    "builder": "echo_dot",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      100.0,
+      100.0,
+      89.0
+    ],
+    "compiledBboxMm": [
+      100.0,
+      100.0,
+      96.2
+    ],
+    "meshes": 8,
+    "trianglesHigh": 5160,
+    "trianglesOptimized": 5160,
+    "trianglesMobile": 2502,
+    "bytesHigh": 98712,
+    "bytesOptimized": 98712,
+    "bytesMobile": 50856,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b26/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b26/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b26/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b26/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b26/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b26/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b26/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b26/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b26/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b26/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b26/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b26/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b26/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b26/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Charcoal Fabric",
+        "color": "#2C2F36",
+        "metalness": 0.04,
+        "roughness": 0.88
+      },
+      {
+        "name": "Glacier White",
+        "color": "#E4E3DF",
+        "metalness": 0.04,
+        "roughness": 0.86
+      },
+      {
+        "name": "Deep Sea Blue",
+        "color": "#233658",
+        "metalness": 0.04,
+        "roughness": 0.86
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1c",
+    "slug": "apple-watch-series-10",
+    "title": "Apple Watch Series 10",
+    "brand": "Apple",
+    "modelNumber": "APPLE-WATCH-S10-46",
+    "category": "Electronics",
+    "builder": "apple_watch",
+    "animationType": "watch_turn",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      39.0,
+      9.7,
+      46.0
+    ],
+    "compiledBboxMm": [
+      43.3,
+      67.3,
+      59.1
+    ],
+    "meshes": 8,
+    "trianglesHigh": 2296,
+    "trianglesOptimized": 2296,
+    "trianglesMobile": 1810,
+    "bytesHigh": 48672,
+    "bytesOptimized": 48672,
+    "bytesMobile": 39924,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1c/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1c/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1c/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1c/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1c/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1c/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1c/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Jet Black Aluminum",
+        "color": "#191A1E",
+        "metalness": 0.92,
+        "roughness": 0.14
+      },
+      {
+        "name": "Silver Aluminum",
+        "color": "#D4D6DA",
+        "metalness": 0.9,
+        "roughness": 0.22
+      },
+      {
+        "name": "Rose Gold Aluminum",
+        "color": "#D8B9A8",
+        "metalness": 0.88,
+        "roughness": 0.22
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1e",
+    "slug": "canon-eos-pro-mirrorless-camera",
+    "title": "Canon EOS Pro Mirrorless Camera",
+    "brand": "Canon",
+    "modelNumber": "CANON-EOS-R5-CLASS",
+    "category": "Electronics",
+    "builder": "mirrorless_camera",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      138.5,
+      148.0,
+      97.5
+    ],
+    "compiledBboxMm": [
+      144.0,
+      154.0,
+      105.0
+    ],
+    "meshes": 15,
+    "trianglesHigh": 5092,
+    "trianglesOptimized": 5092,
+    "trianglesMobile": 2836,
+    "bytesHigh": 100068,
+    "bytesOptimized": 100068,
+    "bytesMobile": 63788,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1e/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1e/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1e/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1e/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1e/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1e/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1e/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Magnesium Black",
+        "color": "#1E1F23",
+        "metalness": 0.32,
+        "roughness": 0.44
+      },
+      {
+        "name": "Graphite Pro",
+        "color": "#34373F",
+        "metalness": 0.42,
+        "roughness": 0.38
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b27",
+    "slug": "jbl-charge-5-portable-speaker",
+    "title": "JBL Charge 5 Portable Speaker",
+    "brand": "JBL",
+    "modelNumber": "JBL-CHARGE5",
+    "category": "Electronics",
+    "builder": "jbl_speaker",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      223.0,
+      94.0,
+      96.5
+    ],
+    "compiledBboxMm": [
+      226.0,
+      98.0,
+      97.8
+    ],
+    "meshes": 15,
+    "trianglesHigh": 6960,
+    "trianglesOptimized": 6960,
+    "trianglesMobile": 3712,
+    "bytesHigh": 126504,
+    "bytesOptimized": 126504,
+    "bytesMobile": 71828,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b27/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b27/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b27/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b27/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b27/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b27/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b27/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b27/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b27/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b27/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b27/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b27/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b27/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b27/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Black Fabric",
+        "color": "#23252A",
+        "metalness": 0.08,
+        "roughness": 0.82
+      },
+      {
+        "name": "Squad Cobalt Blue",
+        "color": "#1E3C96",
+        "metalness": 0.08,
+        "roughness": 0.8
+      },
+      {
+        "name": "Stone Gray",
+        "color": "#8E9197",
+        "metalness": 0.08,
+        "roughness": 0.84
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1b",
+    "slug": "logitech-mx-master-3s-mouse",
+    "title": "Logitech MX Master 3S Mouse",
+    "brand": "Logitech",
+    "modelNumber": "LOGI-MX-MASTER-3S",
+    "category": "Electronics",
+    "builder": "mx_master_mouse",
+    "animationType": "mouse_wheel",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      84.3,
+      124.9,
+      51.0
+    ],
+    "compiledBboxMm": [
+      83.0,
+      126.3,
+      47.8
+    ],
+    "meshes": 9,
+    "trianglesHigh": 2448,
+    "trianglesOptimized": 2448,
+    "trianglesMobile": 1896,
+    "bytesHigh": 51176,
+    "bytesOptimized": 51176,
+    "bytesMobile": 41240,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1b/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1b/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1b/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1b/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1b/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1b/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1b/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1b/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Graphite",
+        "color": "#2B2D32",
+        "metalness": 0.12,
+        "roughness": 0.56
+      },
+      {
+        "name": "Pale Gray",
+        "color": "#D6D5D1",
+        "metalness": 0.12,
+        "roughness": 0.52
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2a",
+    "slug": "noise-cancelling-earbuds",
+    "title": "Noise Cancelling Earbuds",
+    "brand": "SoundPro",
+    "modelNumber": "SOUNDPRO-ANC-TWS",
+    "category": "Electronics",
+    "builder": "anc_earbuds",
+    "animationType": "case_lid",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      62.0,
+      26.0,
+      48.0
+    ],
+    "compiledBboxMm": [
+      61.3,
+      39.7,
+      58.6
+    ],
+    "meshes": 13,
+    "trianglesHigh": 4252,
+    "trianglesOptimized": 4252,
+    "trianglesMobile": 3200,
+    "bytesHigh": 81344,
+    "bytesOptimized": 81344,
+    "bytesMobile": 69448,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2a/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2a/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2a/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2a/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2a/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2a/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2a/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Ceramic White",
+        "color": "#EEECE6",
+        "metalness": 0.08,
+        "roughness": 0.18
+      },
+      {
+        "name": "Obsidian Matte",
+        "color": "#232529",
+        "metalness": 0.1,
+        "roughness": 0.42
+      },
+      {
+        "name": "Cobalt Slate",
+        "color": "#263B7A",
+        "metalness": 0.14,
+        "roughness": 0.36
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2f",
+    "slug": "portable-projector-mini",
+    "title": "Portable Projector Mini",
+    "brand": "ViewSonic",
+    "modelNumber": "VIEWSONIC-M1-MINI",
+    "category": "Electronics",
+    "builder": "mini_projector",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      110.0,
+      104.0,
+      27.0
+    ],
+    "compiledBboxMm": [
+      114.5,
+      111.6,
+      33.6
+    ],
+    "meshes": 20,
+    "trianglesHigh": 1300,
+    "trianglesOptimized": 1300,
+    "trianglesMobile": 1124,
+    "bytesHigh": 42056,
+    "bytesOptimized": 42056,
+    "bytesMobile": 38888,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2f/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2f/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2f/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2f/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2f/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2f/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2f/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2f/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Brushed Silver & Slate",
+        "color": "#C9CDD2",
+        "metalness": 0.65,
+        "roughness": 0.3
+      },
+      {
+        "name": "Midnight Cobalt Plate",
+        "color": "#253D84",
+        "metalness": 0.45,
+        "roughness": 0.34
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1d",
+    "slug": "samsung-55-inch-qled-smart-tv",
+    "title": "Samsung 55-inch QLED Smart TV",
+    "brand": "Samsung",
+    "modelNumber": "SAMSUNG-Q60D-55",
+    "category": "Electronics",
+    "builder": "qled_tv",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      1232.1,
+      249.1,
+      773.8
+    ],
+    "compiledBboxMm": [
+      1232.1,
+      249.1,
+      774.2
+    ],
+    "meshes": 11,
+    "trianglesHigh": 804,
+    "trianglesOptimized": 804,
+    "trianglesMobile": 804,
+    "bytesHigh": 19852,
+    "bytesOptimized": 19852,
+    "bytesMobile": 19852,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1d/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1d/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1d/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1d/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1d/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1d/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1d/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Titan Gray AirSlim",
+        "color": "#2C2E33",
+        "metalness": 0.52,
+        "roughness": 0.32
+      },
+      {
+        "name": "Brushed Silver Bezel",
+        "color": "#9FA4AD",
+        "metalness": 0.72,
+        "roughness": 0.26
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2b",
+    "slug": "smartwatch-series-8",
+    "title": "Smartwatch Series 8",
+    "brand": "WatchCo",
+    "modelNumber": "WATCHCO-S8-44",
+    "category": "Electronics",
+    "builder": "round_smartwatch",
+    "animationType": "watch_turn",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      44.0,
+      11.4,
+      44.0
+    ],
+    "compiledBboxMm": [
+      48.2,
+      70.4,
+      61.5
+    ],
+    "meshes": 12,
+    "trianglesHigh": 4492,
+    "trianglesOptimized": 4492,
+    "trianglesMobile": 3442,
+    "bytesHigh": 88848,
+    "bytesOptimized": 88848,
+    "bytesMobile": 69952,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2b/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2b/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2b/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2b/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2b/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2b/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2b/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2b/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Graphite Steel",
+        "color": "#34373D",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Brushed Silver",
+        "color": "#C9CCD1",
+        "metalness": 0.9,
+        "roughness": 0.2
+      },
+      {
+        "name": "Cobalt Bezel",
+        "color": "#1F3FB0",
+        "metalness": 0.74,
+        "roughness": 0.24
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b18",
+    "slug": "sony-wh-1000xm6-wireless-headphones",
+    "title": "Sony WH-1000XM6 Wireless Headphones",
+    "brand": "Sony",
+    "modelNumber": "SONY-WH1000XM6",
+    "category": "Electronics",
+    "builder": "sony_headphones",
+    "animationType": "headphones_float",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      176.0,
+      82.0,
+      202.0
+    ],
+    "compiledBboxMm": [
+      189.8,
+      81.4,
+      218.0
+    ],
+    "meshes": 28,
+    "trianglesHigh": 8716,
+    "trianglesOptimized": 8716,
+    "trianglesMobile": 5086,
+    "bytesHigh": 153732,
+    "bytesOptimized": 153732,
+    "bytesMobile": 96468,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b18/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b18/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b18/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b18/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b18/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b18/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b18/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b18/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b18/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b18/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b18/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b18/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b18/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b18/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Black",
+        "color": "#1E1F22",
+        "metalness": 0.08,
+        "roughness": 0.48
+      },
+      {
+        "name": "Platinum Silver",
+        "color": "#D6D2CA",
+        "metalness": 0.14,
+        "roughness": 0.44
+      },
+      {
+        "name": "Midnight Blue",
+        "color": "#23324B",
+        "metalness": 0.1,
+        "roughness": 0.48
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b29",
+    "slug": "wireless-charging-pad",
+    "title": "Wireless Charging Pad",
+    "brand": "Anker",
+    "modelNumber": "ANKER-POWERWAVE-313",
+    "category": "Electronics",
+    "builder": "charging_pad",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      96.0,
+      96.0,
+      12.2
+    ],
+    "compiledBboxMm": [
+      96.0,
+      97.0,
+      14.5
+    ],
+    "meshes": 5,
+    "trianglesHigh": 3420,
+    "trianglesOptimized": 3420,
+    "trianglesMobile": 2478,
+    "bytesHigh": 66988,
+    "bytesOptimized": 66988,
+    "bytesMobile": 50036,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b29/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b29/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b29/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b29/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b29/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b29/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b29/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b29/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b29/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b29/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b29/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b29/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b29/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b29/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Matte Black",
+        "color": "#222428",
+        "metalness": 0.16,
+        "roughness": 0.54
+      },
+      {
+        "name": "Chalk White",
+        "color": "#E6E4DE",
+        "metalness": 0.12,
+        "roughness": 0.5
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1f",
+    "slug": "adidas-essentials-hoodie",
+    "title": "Adidas Essentials Hoodie",
+    "brand": "Adidas",
+    "modelNumber": "ADIDAS-ESS-FLEECE-M",
+    "category": "Fashion",
+    "builder": "hoodie_garment",
+    "animationType": "cloth_sway",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      578.0,
+      195.0,
+      743.0
+    ],
+    "compiledBboxMm": [
+      843.6,
+      299.9,
+      740.4
+    ],
+    "meshes": 22,
+    "trianglesHigh": 11080,
+    "trianglesOptimized": 11080,
+    "trianglesMobile": 5592,
+    "bytesHigh": 197300,
+    "bytesOptimized": 197300,
+    "bytesMobile": 110100,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1f/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1f/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1f/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1f/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1f/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1f/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1f/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1f/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Heather Charcoal",
+        "color": "#2F3238",
+        "metalness": 0.01,
+        "roughness": 0.92
+      },
+      {
+        "name": "Collegiate Cobalt",
+        "color": "#1F3FB0",
+        "metalness": 0.01,
+        "roughness": 0.92
+      },
+      {
+        "name": "Warm Oat Fleece",
+        "color": "#DBD4C7",
+        "metalness": 0.01,
+        "roughness": 0.94
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b34",
+    "slug": "men-formal-shirt-slim-fit",
+    "title": "Men Formal Shirt Slim Fit",
+    "brand": "Formals",
+    "modelNumber": "FORMALS-SLIM-M",
+    "category": "Fashion",
+    "builder": "formal_shirt",
+    "animationType": "cloth_sway",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      520.0,
+      170.0,
+      750.0
+    ],
+    "compiledBboxMm": [
+      757.7,
+      202.8,
+      693.5
+    ],
+    "meshes": 20,
+    "trianglesHigh": 4756,
+    "trianglesOptimized": 4756,
+    "trianglesMobile": 3870,
+    "bytesHigh": 95044,
+    "bytesOptimized": 95044,
+    "bytesMobile": 79092,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b34/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b34/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b34/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b34/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b34/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b34/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b34/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b34/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b34/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b34/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b34/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b34/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b34/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b34/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Crisp Archival White",
+        "color": "#F0EFEA",
+        "metalness": 0.02,
+        "roughness": 0.84
+      },
+      {
+        "name": "Oxford Pale Blue",
+        "color": "#C6D6E8",
+        "metalness": 0.02,
+        "roughness": 0.85
+      },
+      {
+        "name": "Midnight Navy",
+        "color": "#1F2B44",
+        "metalness": 0.02,
+        "roughness": 0.86
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b20",
+    "slug": "nike-air-force-1",
+    "title": "Nike Air Force 1",
+    "brand": "Nike",
+    "modelNumber": "NIKE-AF1-07-LOW",
+    "category": "Fashion",
+    "builder": "sneaker_af1",
+    "animationType": "turntable",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      108.0,
+      302.0,
+      118.0
+    ],
+    "compiledBboxMm": [
+      108.0,
+      302.9,
+      126.5
+    ],
+    "meshes": 13,
+    "trianglesHigh": 4696,
+    "trianglesOptimized": 4696,
+    "trianglesMobile": 3628,
+    "bytesHigh": 91088,
+    "bytesOptimized": 91088,
+    "bytesMobile": 71864,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b20/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b20/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b20/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b20/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b20/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b20/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b20/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b20/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b20/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b20/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b20/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b20/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b20/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b20/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Triple White Leather",
+        "color": "#F1F0EC",
+        "metalness": 0.04,
+        "roughness": 0.48
+      },
+      {
+        "name": "Obsidian Triple Black",
+        "color": "#202124",
+        "metalness": 0.04,
+        "roughness": 0.5
+      },
+      {
+        "name": "White / Cobalt Accent",
+        "color": "#F1F0EC",
+        "metalness": 0.04,
+        "roughness": 0.48
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b35",
+    "slug": "women-classic-handbag",
+    "title": "Women Classic Handbag",
+    "brand": "Elegance",
+    "modelNumber": "ELEGANCE-TOTE-CLASSIC",
+    "category": "Fashion",
+    "builder": "classic_handbag",
+    "animationType": "turntable",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      310.0,
+      130.0,
+      235.0
+    ],
+    "compiledBboxMm": [
+      301.3,
+      144.9,
+      341.3
+    ],
+    "meshes": 15,
+    "trianglesHigh": 3840,
+    "trianglesOptimized": 3840,
+    "trianglesMobile": 3184,
+    "bytesHigh": 69076,
+    "bytesOptimized": 69076,
+    "bytesMobile": 62196,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b35/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b35/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b35/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b35/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b35/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b35/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b35/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b35/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b35/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b35/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b35/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b35/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b35/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b35/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Warm Saddle Tan",
+        "color": "#8E5B3A",
+        "metalness": 0.06,
+        "roughness": 0.56
+      },
+      {
+        "name": "Noir Pebbled Leather",
+        "color": "#1E1F22",
+        "metalness": 0.06,
+        "roughness": 0.52
+      },
+      {
+        "name": "Archival Cobalt Leather",
+        "color": "#1F3FB0",
+        "metalness": 0.06,
+        "roughness": 0.54
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b1a",
+    "slug": "playstation-5-console",
+    "title": "PlayStation 5 Console",
+    "brand": "Sony",
+    "modelNumber": "SONY-PS5-CFI1200",
+    "category": "Gaming",
+    "builder": "ps5_console",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      104.0,
+      260.0,
+      390.0
+    ],
+    "compiledBboxMm": [
+      155.2,
+      260.0,
+      390.0
+    ],
+    "meshes": 9,
+    "trianglesHigh": 1428,
+    "trianglesOptimized": 1428,
+    "trianglesMobile": 1092,
+    "bytesHigh": 35188,
+    "bytesOptimized": 35188,
+    "bytesMobile": 29136,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b1a/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1a/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b1a/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b1a/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b1a/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b1a/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1a/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b1a/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Glacier White & Gloss Core",
+        "color": "#ECECE8",
+        "metalness": 0.04,
+        "roughness": 0.36
+      },
+      {
+        "name": "Midnight Black Plates",
+        "color": "#1E2024",
+        "metalness": 0.06,
+        "roughness": 0.42
+      },
+      {
+        "name": "Cobalt Blue Plates",
+        "color": "#1F3FB0",
+        "metalness": 0.08,
+        "roughness": 0.38
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b28",
+    "slug": "razer-deathadder-v3-pro",
+    "title": "Razer DeathAdder V3 Pro",
+    "brand": "Razer",
+    "modelNumber": "RZ01-04630100",
+    "category": "Gaming",
+    "builder": "razer_mouse",
+    "animationType": "mouse_wheel",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      68.0,
+      128.0,
+      44.0
+    ],
+    "compiledBboxMm": [
+      68.6,
+      128.2,
+      44.5
+    ],
+    "meshes": 28,
+    "trianglesHigh": 5224,
+    "trianglesOptimized": 5224,
+    "trianglesMobile": 2752,
+    "bytesHigh": 120244,
+    "bytesOptimized": 120244,
+    "bytesMobile": 75740,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b28/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b28/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b28/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b28/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b28/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b28/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b28/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b28/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b28/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b28/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b28/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b28/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b28/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b28/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Smooth-Touch Black",
+        "color": "#1B1C1F",
+        "metalness": 0.08,
+        "roughness": 0.56
+      },
+      {
+        "name": "Matte White",
+        "color": "#ECEBE6",
+        "metalness": 0.06,
+        "roughness": 0.52
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b19",
+    "slug": "sony-playstation-dualsense-controller",
+    "title": "Sony PlayStation DualSense Controller",
+    "brand": "Sony",
+    "modelNumber": "SONY-CFI-ZCT1W",
+    "category": "Gaming",
+    "builder": "dualsense_controller",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      160.0,
+      106.0,
+      66.0
+    ],
+    "compiledBboxMm": [
+      171.5,
+      106.3,
+      59.3
+    ],
+    "meshes": 23,
+    "trianglesHigh": 3428,
+    "trianglesOptimized": 3428,
+    "trianglesMobile": 2892,
+    "bytesHigh": 66704,
+    "bytesOptimized": 66704,
+    "bytesMobile": 59144,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b19/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b19/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b19/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b19/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b19/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b19/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b19/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b19/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b19/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b19/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b19/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b19/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b19/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b19/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Two-Tone White",
+        "color": "#EFEFE9",
+        "metalness": 0.06,
+        "roughness": 0.42
+      },
+      {
+        "name": "Midnight Black",
+        "color": "#1E2025",
+        "metalness": 0.08,
+        "roughness": 0.46
+      },
+      {
+        "name": "Cobalt Blue",
+        "color": "#1F3FB0",
+        "metalness": 0.25,
+        "roughness": 0.34
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b30",
+    "slug": "desk-lamp-with-usb",
+    "title": "Desk Lamp with USB",
+    "brand": "Bright",
+    "modelNumber": "BRIGHT-ARCHITECT-USB",
+    "category": "Home",
+    "builder": "desk_lamp",
+    "animationType": "lamp_tilt",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      175.0,
+      320.0,
+      440.0
+    ],
+    "compiledBboxMm": [
+      174.7,
+      351.0,
+      428.0
+    ],
+    "meshes": 11,
+    "trianglesHigh": 1380,
+    "trianglesOptimized": 1380,
+    "trianglesMobile": 1166,
+    "bytesHigh": 33152,
+    "bytesOptimized": 33152,
+    "bytesMobile": 29296,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b30/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b30/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b30/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b30/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b30/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b30/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b30/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b30/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b30/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b30/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b30/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b30/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b30/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b30/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Anodized Matte Black",
+        "color": "#232529",
+        "metalness": 0.65,
+        "roughness": 0.32
+      },
+      {
+        "name": "Brushed Silver",
+        "color": "#C7CAD0",
+        "metalness": 0.82,
+        "roughness": 0.26
+      },
+      {
+        "name": "Archival Cobalt",
+        "color": "#1F3FB0",
+        "metalness": 0.55,
+        "roughness": 0.3
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b31",
+    "slug": "himalayan-salt-lamp",
+    "title": "Himalayan Salt Lamp",
+    "brand": "Glow",
+    "modelNumber": "GLOW-SALT-CRYSTAL",
+    "category": "Home",
+    "builder": "salt_lamp",
+    "animationType": "turntable",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      135.0,
+      135.0,
+      215.0
+    ],
+    "compiledBboxMm": [
+      131.1,
+      139.4,
+      216.0
+    ],
+    "meshes": 2,
+    "trianglesHigh": 1000,
+    "trianglesOptimized": 1000,
+    "trianglesMobile": 718,
+    "bytesHigh": 20364,
+    "bytesOptimized": 20364,
+    "bytesMobile": 15280,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b31/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b31/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b31/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b31/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b31/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b31/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b31/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b31/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b31/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b31/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b31/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b31/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b31/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b31/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Warm Amber Rose Salt",
+        "color": "#E58B5B",
+        "metalness": 0.02,
+        "roughness": 0.64
+      },
+      {
+        "name": "Deep Coral Salt",
+        "color": "#D46542",
+        "metalness": 0.02,
+        "roughness": 0.66
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b33",
+    "slug": "memory-foam-pillow",
+    "title": "Memory Foam Pillow",
+    "brand": "SleepWell",
+    "modelNumber": "SLEEPWELL-CONTOUR-STD",
+    "category": "Home",
+    "builder": "memory_pillow",
+    "animationType": "turntable",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      600.0,
+      380.0,
+      125.0
+    ],
+    "compiledBboxMm": [
+      598.8,
+      378.0,
+      122.3
+    ],
+    "meshes": 2,
+    "trianglesHigh": 6096,
+    "trianglesOptimized": 6096,
+    "trianglesMobile": 2740,
+    "bytesHigh": 111912,
+    "bytesOptimized": 111912,
+    "bytesMobile": 51496,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b33/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b33/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b33/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b33/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b33/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b33/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b33/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b33/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b33/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b33/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b33/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b33/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b33/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b33/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Natural Bamboo Knit",
+        "color": "#ECE9E2",
+        "metalness": 0.01,
+        "roughness": 0.92
+      },
+      {
+        "name": "Dove Gray Knit",
+        "color": "#C9CACD",
+        "metalness": 0.01,
+        "roughness": 0.9
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b24",
+    "slug": "breville-espresso-machine",
+    "title": "Breville Espresso Machine",
+    "brand": "Breville",
+    "modelNumber": "BREVILLE-BES870XL",
+    "category": "Kitchen",
+    "builder": "espresso_machine",
+    "animationType": "turntable",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      312.8,
+      337.6,
+      406.8
+    ],
+    "compiledBboxMm": [
+      312.8,
+      405.9,
+      407.0
+    ],
+    "meshes": 18,
+    "trianglesHigh": 2244,
+    "trianglesOptimized": 2244,
+    "trianglesMobile": 2018,
+    "bytesHigh": 49740,
+    "bytesOptimized": 49740,
+    "bytesMobile": 45672,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b24/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b24/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b24/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b24/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b24/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b24/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b24/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b24/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b24/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b24/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b24/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b24/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b24/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b24/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Brushed Stainless Steel",
+        "color": "#C8CCD1",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Black Sesame",
+        "color": "#26282C",
+        "metalness": 0.45,
+        "roughness": 0.36
+      },
+      {
+        "name": "Damson Cobalt Blue",
+        "color": "#243D85",
+        "metalness": 0.55,
+        "roughness": 0.32
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b23",
+    "slug": "kitchenaid-stand-mixer",
+    "title": "KitchenAid Stand Mixer",
+    "brand": "KitchenAid",
+    "modelNumber": "KITCHENAID-5KSM150",
+    "category": "Kitchen",
+    "builder": "stand_mixer",
+    "animationType": "mixer_tilt",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      240.0,
+      370.0,
+      360.0
+    ],
+    "compiledBboxMm": [
+      292.0,
+      374.0,
+      360.0
+    ],
+    "meshes": 11,
+    "trianglesHigh": 2324,
+    "trianglesOptimized": 2324,
+    "trianglesMobile": 2026,
+    "bytesHigh": 51648,
+    "bytesOptimized": 51648,
+    "bytesMobile": 46284,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b23/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b23/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b23/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b23/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b23/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b23/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b23/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b23/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b23/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b23/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b23/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b23/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b23/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b23/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Empire Red",
+        "color": "#B32428",
+        "metalness": 0.32,
+        "roughness": 0.18
+      },
+      {
+        "name": "Archival Cobalt Blue",
+        "color": "#1F3FB0",
+        "metalness": 0.32,
+        "roughness": 0.18
+      },
+      {
+        "name": "Almond Cream",
+        "color": "#EAE4D6",
+        "metalness": 0.22,
+        "roughness": 0.22
+      },
+      {
+        "name": "Matte Black",
+        "color": "#222428",
+        "metalness": 0.26,
+        "roughness": 0.42
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b25",
+    "slug": "philips-air-fryer-xxl",
+    "title": "Philips Air Fryer XXL",
+    "brand": "Philips",
+    "modelNumber": "PHILIPS-HD9860-XXL",
+    "category": "Kitchen",
+    "builder": "air_fryer",
+    "animationType": "drawer_slide",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      322.0,
+      433.0,
+      316.0
+    ],
+    "compiledBboxMm": [
+      318.7,
+      458.1,
+      304.0
+    ],
+    "meshes": 6,
+    "trianglesHigh": 1708,
+    "trianglesOptimized": 1708,
+    "trianglesMobile": 1344,
+    "bytesHigh": 36580,
+    "bytesOptimized": 36580,
+    "bytesMobile": 30028,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b25/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b25/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b25/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b25/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b25/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b25/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b25/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b25/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b25/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b25/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b25/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b25/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b25/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b25/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Gloss Black & Champagne Trim",
+        "color": "#1D1F22",
+        "metalness": 0.18,
+        "roughness": 0.22
+      },
+      {
+        "name": "Matte Graphite & Silver",
+        "color": "#34373D",
+        "metalness": 0.22,
+        "roughness": 0.36
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b32",
+    "slug": "portable-blender",
+    "title": "Portable Blender",
+    "brand": "BlendIt",
+    "modelNumber": "BLENDIT-USB-380",
+    "category": "Kitchen",
+    "builder": "portable_blender",
+    "animationType": "blade_spin",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      82.0,
+      82.0,
+      238.0
+    ],
+    "compiledBboxMm": [
+      81.9,
+      83.7,
+      245.7
+    ],
+    "meshes": 9,
+    "trianglesHigh": 1992,
+    "trianglesOptimized": 1992,
+    "trianglesMobile": 1524,
+    "bytesHigh": 41320,
+    "bytesOptimized": 41320,
+    "bytesMobile": 36840,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b32/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b32/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b32/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b32/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b32/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b32/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b32/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b32/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b32/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b32/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b32/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b32/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b32/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b32/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Matte Slate & Clear",
+        "color": "#2E323A",
+        "metalness": 0.14,
+        "roughness": 0.44
+      },
+      {
+        "name": "Archival Cobalt Base",
+        "color": "#1F3FB0",
+        "metalness": 0.14,
+        "roughness": 0.4
+      },
+      {
+        "name": "Warm Ivory Base",
+        "color": "#E5E0D5",
+        "metalness": 0.1,
+        "roughness": 0.46
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b16",
+    "slug": "dell-xps-15-laptop",
+    "title": "Dell XPS 15 Laptop",
+    "brand": "Dell",
+    "modelNumber": "DELL-XPS-15-9530",
+    "category": "Laptops",
+    "builder": "dell_xps_15",
+    "animationType": "laptop_hinge",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      344.7,
+      230.1,
+      18.0
+    ],
+    "compiledBboxMm": [
+      347.5,
+      288.0,
+      226.9
+    ],
+    "meshes": 27,
+    "trianglesHigh": 1476,
+    "trianglesOptimized": 1476,
+    "trianglesMobile": 1476,
+    "bytesHigh": 44408,
+    "bytesOptimized": 44408,
+    "bytesMobile": 44408,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b16/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b16/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b16/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b16/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b16/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b16/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b16/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b16/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b16/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b16/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b16/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b16/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b16/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b16/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Platinum Silver & Carbon",
+        "color": "#C9CDD2",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Graphite CNC Aluminum",
+        "color": "#3C3F46",
+        "metalness": 0.86,
+        "roughness": 0.26
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b17",
+    "slug": "hp-pavilion-15-laptop",
+    "title": "HP Pavilion 15 Laptop",
+    "brand": "HP",
+    "modelNumber": "HP-PAVILION-15-EG",
+    "category": "Laptops",
+    "builder": "hp_pavilion_15",
+    "animationType": "laptop_hinge",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      360.2,
+      234.0,
+      17.9
+    ],
+    "compiledBboxMm": [
+      362.9,
+      292.6,
+      230.7
+    ],
+    "meshes": 31,
+    "trianglesHigh": 1924,
+    "trianglesOptimized": 1924,
+    "trianglesMobile": 1924,
+    "bytesHigh": 52212,
+    "bytesOptimized": 52212,
+    "bytesMobile": 52212,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b17/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b17/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b17/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b17/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b17/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b17/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b17/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b17/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b17/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b17/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b17/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b17/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b17/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b17/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Natural Silver",
+        "color": "#D4D7DC",
+        "metalness": 0.8,
+        "roughness": 0.28
+      },
+      {
+        "name": "Fog Blue Aluminum",
+        "color": "#7F94AD",
+        "metalness": 0.74,
+        "roughness": 0.3
+      },
+      {
+        "name": "Warm Gold Silver",
+        "color": "#DDD5C6",
+        "metalness": 0.78,
+        "roughness": 0.28
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b15",
+    "slug": "macbook-air-m4",
+    "title": "MacBook Air M4",
+    "brand": "Apple",
+    "modelNumber": "APPLE-MBA13-M4",
+    "category": "Laptops",
+    "builder": "macbook_air_m4",
+    "animationType": "laptop_hinge",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      304.1,
+      215.0,
+      11.3
+    ],
+    "compiledBboxMm": [
+      306.0,
+      268.4,
+      208.0
+    ],
+    "meshes": 24,
+    "trianglesHigh": 1692,
+    "trianglesOptimized": 1692,
+    "trianglesMobile": 1584,
+    "bytesHigh": 46352,
+    "bytesOptimized": 46352,
+    "bytesMobile": 44408,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b15/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b15/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b15/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b15/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b15/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b15/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b15/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b15/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b15/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b15/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b15/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b15/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b15/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b15/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Sky Blue",
+        "color": "#C6D5E3",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Midnight",
+        "color": "#272E3C",
+        "metalness": 0.84,
+        "roughness": 0.26
+      },
+      {
+        "name": "Starlight",
+        "color": "#E5DEC9",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Silver",
+        "color": "#D8D9DB",
+        "metalness": 0.9,
+        "roughness": 0.22
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b12",
+    "slug": "apple-iphone-16-pro",
+    "title": "Apple iPhone 16 Pro",
+    "brand": "Apple",
+    "modelNumber": "APPLE-IPHONE16PRO",
+    "category": "Mobiles",
+    "builder": "iphone_16_pro",
+    "animationType": "phone_turn",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      71.5,
+      8.25,
+      149.6
+    ],
+    "compiledBboxMm": [
+      74.2,
+      14.6,
+      149.7
+    ],
+    "meshes": 19,
+    "trianglesHigh": 1732,
+    "trianglesOptimized": 1732,
+    "trianglesMobile": 1732,
+    "bytesHigh": 39620,
+    "bytesOptimized": 39620,
+    "bytesMobile": 39620,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b12/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b12/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b12/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b12/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b12/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b12/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b12/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b12/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b12/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b12/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b12/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b12/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b12/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b12/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Natural Titanium",
+        "color": "#B6B1A8",
+        "metalness": 0.9,
+        "roughness": 0.24
+      },
+      {
+        "name": "Desert Titanium",
+        "color": "#C7B299",
+        "metalness": 0.88,
+        "roughness": 0.24
+      },
+      {
+        "name": "Black Titanium",
+        "color": "#2B2B2D",
+        "metalness": 0.88,
+        "roughness": 0.26
+      },
+      {
+        "name": "White Titanium",
+        "color": "#ECEAE5",
+        "metalness": 0.82,
+        "roughness": 0.22
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b14",
+    "slug": "oneplus-13",
+    "title": "OnePlus 13",
+    "brand": "OnePlus",
+    "modelNumber": "ONEPLUS-13-CPH2653",
+    "category": "Mobiles",
+    "builder": "oneplus_13",
+    "animationType": "phone_turn",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      76.5,
+      8.5,
+      162.9
+    ],
+    "compiledBboxMm": [
+      79.7,
+      14.0,
+      163.0
+    ],
+    "meshes": 14,
+    "trianglesHigh": 1808,
+    "trianglesOptimized": 1808,
+    "trianglesMobile": 1612,
+    "bytesHigh": 41940,
+    "bytesOptimized": 41940,
+    "bytesMobile": 38412,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b14/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b14/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b14/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b14/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b14/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b14/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b14/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b14/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b14/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b14/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b14/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b14/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b14/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b14/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Midnight Ocean Blue",
+        "color": "#203456",
+        "metalness": 0.14,
+        "roughness": 0.62
+      },
+      {
+        "name": "Arctic Dawn Matte",
+        "color": "#EAE8E2",
+        "metalness": 0.12,
+        "roughness": 0.34
+      },
+      {
+        "name": "Black Eclipse",
+        "color": "#222327",
+        "metalness": 0.14,
+        "roughness": 0.42
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b13",
+    "slug": "samsung-galaxy-s25-ultra",
+    "title": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "modelNumber": "SM-S938B",
+    "category": "Mobiles",
+    "builder": "galaxy_s25_ultra",
+    "animationType": "phone_turn",
+    "dimensionStatus": "VERIFIED",
+    "targetDimsMm": [
+      77.6,
+      8.2,
+      162.8
+    ],
+    "compiledBboxMm": [
+      78.9,
+      13.4,
+      163.1
+    ],
+    "meshes": 19,
+    "trianglesHigh": 1508,
+    "trianglesOptimized": 1508,
+    "trianglesMobile": 1508,
+    "bytesHigh": 37820,
+    "bytesOptimized": 37820,
+    "bytesMobile": 37820,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b13/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b13/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b13/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b13/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b13/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b13/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b13/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b13/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b13/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b13/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b13/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b13/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b13/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b13/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Titanium Silverblue",
+        "color": "#C2CBD6",
+        "metalness": 0.86,
+        "roughness": 0.26
+      },
+      {
+        "name": "Titanium Black",
+        "color": "#242529",
+        "metalness": 0.86,
+        "roughness": 0.28
+      },
+      {
+        "name": "Titanium Gray",
+        "color": "#A6A39B",
+        "metalness": 0.88,
+        "roughness": 0.24
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2c",
+    "slug": "road-bike-helmet",
+    "title": "Road Bike Helmet",
+    "brand": "CycleSafe",
+    "modelNumber": "CYCLESAFE-AERO-M",
+    "category": "Sports",
+    "builder": "bike_helmet",
+    "animationType": "turntable",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      215.0,
+      285.0,
+      158.0
+    ],
+    "compiledBboxMm": [
+      228.0,
+      297.6,
+      164.0
+    ],
+    "meshes": 9,
+    "trianglesHigh": 4568,
+    "trianglesOptimized": 4568,
+    "trianglesMobile": 3436,
+    "bytesHigh": 89028,
+    "bytesOptimized": 89028,
+    "bytesMobile": 68652,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2c/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2c/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2c/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2c/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2c/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2c/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2c/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Archival Cobalt & Matte",
+        "color": "#1F3FB0",
+        "metalness": 0.16,
+        "roughness": 0.34
+      },
+      {
+        "name": "Matte Stealth Black",
+        "color": "#202226",
+        "metalness": 0.12,
+        "roughness": 0.48
+      },
+      {
+        "name": "Glacier White Aero",
+        "color": "#ECEBE6",
+        "metalness": 0.1,
+        "roughness": 0.32
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2e",
+    "slug": "running-socks-6-pack",
+    "title": "Running Socks 6-pack",
+    "brand": "Stride",
+    "modelNumber": "STRIDE-PERF-6PK",
+    "category": "Sports",
+    "builder": "running_socks",
+    "animationType": "turntable",
+    "dimensionStatus": "ESTIMATED",
+    "targetDimsMm": [
+      210.0,
+      130.0,
+      145.0
+    ],
+    "compiledBboxMm": [
+      210.0,
+      127.0,
+      138.0
+    ],
+    "meshes": 14,
+    "trianglesHigh": 2920,
+    "trianglesOptimized": 2920,
+    "trianglesMobile": 2332,
+    "bytesHigh": 49392,
+    "bytesOptimized": 49392,
+    "bytesMobile": 41744,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2e/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2e/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2e/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2e/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2e/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2e/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2e/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Tri-Tone Archival Pack",
+        "color": "#EAE8E2",
+        "metalness": 0.01,
+        "roughness": 0.94
+      },
+      {
+        "name": "Charcoal & Cobalt Pack",
+        "color": "#2A2D34",
+        "metalness": 0.01,
+        "roughness": 0.94
+      }
+    ]
+  },
+  {
+    "productId": "6b28200b19f46361d0db3b2d",
+    "slug": "the-complete-yoga-mat",
+    "title": "The Complete Yoga Mat",
+    "brand": "Yogi",
+    "modelNumber": "YOGI-PRO-6MM",
+    "category": "Sports",
+    "builder": "yoga_mat",
+    "animationType": "turntable",
+    "dimensionStatus": "STANDARD",
+    "targetDimsMm": [
+      610.0,
+      132.0,
+      132.0
+    ],
+    "compiledBboxMm": [
+      615.8,
+      149.0,
+      209.8
+    ],
+    "meshes": 16,
+    "trianglesHigh": 8564,
+    "trianglesOptimized": 8564,
+    "trianglesMobile": 3994,
+    "bytesHigh": 129784,
+    "bytesOptimized": 129784,
+    "bytesMobile": 74320,
+    "urls": {
+      "modelHigh": "/assets/products/6b28200b19f46361d0db3b2d/models/product-high.glb",
+      "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2d/models/product-optimized.glb",
+      "modelMobile": "/assets/products/6b28200b19f46361d0db3b2d/models/product-mobile.glb",
+      "renderFront": "/assets/products/6b28200b19f46361d0db3b2d/renders/front.webp",
+      "renderRear": "/assets/products/6b28200b19f46361d0db3b2d/renders/rear.webp",
+      "renderSide": "/assets/products/6b28200b19f46361d0db3b2d/renders/side.webp",
+      "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2d/renders/perspective.webp",
+      "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/complete-blueprint.svg",
+      "blueprints": {
+        "front": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/front.svg",
+        "rear": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/rear.svg",
+        "left": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/left.svg",
+        "right": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/right.svg",
+        "top": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/top.svg",
+        "bottom": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/bottom.svg"
+      }
+    },
+    "colorways": [
+      {
+        "name": "Archival Cobalt TPE",
+        "color": "#1F3FB0",
+        "metalness": 0.02,
+        "roughness": 0.86
+      },
+      {
+        "name": "Warm Sage",
+        "color": "#5C6F62",
+        "metalness": 0.02,
+        "roughness": 0.86
+      },
+      {
+        "name": "Deep Charcoal",
+        "color": "#282A2F",
+        "metalness": 0.02,
+        "roughness": 0.88
+      }
+    ]
+  }
+]

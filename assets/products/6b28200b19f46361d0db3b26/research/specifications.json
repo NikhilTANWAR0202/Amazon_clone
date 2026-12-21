@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b26",
+  "slug": "amazon-echo-dot",
+  "title": "Amazon Echo Dot",
+  "brand": "Amazon",
+  "modelNumber": "ECHO-DOT-5TH",
+  "category": "Electronics",
+  "priceInr": 49,
+  "stock": 230,
+  "dimensionsMm": {
+    "width": 100.0,
+    "depth": 100.0,
+    "height": 89.0,
+    "status": "VERIFIED"
+  },
+  "weight": "304 g (verified)",
+  "materials": [
+    "Acoustically transparent woven mesh fabric upper hemisphere",
+    "Matte recycled polycarbonate lower housing & non-slip silicone foot",
+    "Diffused cyan/cobalt LED light-ring halo at base"
+  ],
+  "colorways": [
+    {
+      "name": "Charcoal Fabric",
+      "color": "#2C2F36",
+      "metalness": 0.04,
+      "roughness": 0.88
+    },
+    {
+      "name": "Glacier White",
+      "color": "#E4E3DF",
+      "metalness": 0.04,
+      "roughness": 0.86
+    },
+    {
+      "name": "Deep Sea Blue",
+      "color": "#233658",
+      "metalness": 0.04,
+      "roughness": 0.86
+    }
+  ],
+  "components": [
+    "Compact truncated spherical acoustic shell (100 x 100 x 89 mm)",
+    "Top 4-button tactile control cluster (Vol +, Vol -, Action, Mic Mute)",
+    "360-degree lower perimeter illuminated LED status ring",
+    "Rear recessed DC power barrel jack"
+  ],
+  "animationType": "turntable",
+  "limitations": "Outer dimensions and button layout verified; acoustic weave micro-pattern represented procedurally."
+}

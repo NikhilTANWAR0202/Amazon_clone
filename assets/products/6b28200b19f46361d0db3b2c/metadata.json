@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b2c",
+  "slug": "road-bike-helmet",
+  "title": "Road Bike Helmet",
+  "brand": "CycleSafe",
+  "modelNumber": "CYCLESAFE-AERO-M",
+  "category": "Sports",
+  "builder": "bike_helmet",
+  "animationType": "turntable",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    215.0,
+    285.0,
+    158.0
+  ],
+  "compiledBboxMm": [
+    228.0,
+    297.6,
+    164.0
+  ],
+  "meshes": 9,
+  "trianglesHigh": 4568,
+  "trianglesOptimized": 4568,
+  "trianglesMobile": 3436,
+  "bytesHigh": 89028,
+  "bytesOptimized": 89028,
+  "bytesMobile": 68652,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b2c/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2c/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b2c/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b2c/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b2c/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b2c/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2c/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b2c/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Archival Cobalt & Matte",
+      "color": "#1F3FB0",
+      "metalness": 0.16,
+      "roughness": 0.34
+    },
+    {
+      "name": "Matte Stealth Black",
+      "color": "#202226",
+      "metalness": 0.12,
+      "roughness": 0.48
+    },
+    {
+      "name": "Glacier White Aero",
+      "color": "#ECEBE6",
+      "metalness": 0.1,
+      "roughness": 0.32
+    }
+  ]
+}

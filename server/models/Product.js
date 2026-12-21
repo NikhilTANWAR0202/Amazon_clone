@@ -13,10 +13,44 @@ const modelVariantSchema = new mongoose.Schema(
 const model3dSchema = new mongoose.Schema(
   {
     modelUrl: { type: String, trim: true },
+    mobileModelUrl: { type: String, trim: true },
+    highModelUrl: { type: String, trim: true },
     posterUrl: { type: String, trim: true },
-    label: { type: String, trim: true, default: 'Interactive 3D Concept Model' },
-    scale: { type: Number, default: 8.0, min: 0.1, max: 50 },
-    cameraPosition: { type: [Number], default: [0, 0.35, 3.3] },
+    blueprintUrl: { type: String, trim: true },
+    blueprints: {
+      front: { type: String, trim: true },
+      rear: { type: String, trim: true },
+      left: { type: String, trim: true },
+      right: { type: String, trim: true },
+      top: { type: String, trim: true },
+      bottom: { type: String, trim: true },
+      complete: { type: String, trim: true }
+    },
+    renders: {
+      front: { type: String, trim: true },
+      rear: { type: String, trim: true },
+      side: { type: String, trim: true },
+      perspective: { type: String, trim: true }
+    },
+    label: { type: String, trim: true, default: 'Interactive 3D Product Model' },
+    modelNumber: { type: String, trim: true },
+    weight: { type: String, trim: true },
+    animationType: { type: String, trim: true, default: 'turntable' },
+    dimensionsMm: { type: [Number], default: [] },
+    compiledBboxMm: { type: [Number], default: [] },
+    dimensionStatus: { type: String, trim: true, default: 'STANDARD' },
+    materialsSummary: { type: [String], default: [] },
+    components: { type: [String], default: [] },
+    limitations: { type: String, trim: true },
+    researchSourceUrl: { type: String, trim: true },
+    researchSourceLabel: { type: String, trim: true },
+    trianglesHigh: { type: Number, default: 0 },
+    bytesOptimized: { type: Number, default: 0 },
+    bytesMobile: { type: Number, default: 0 },
+    mappingVerified: { type: Boolean, default: true },
+    scale: { type: Number, default: 1.0, min: 0.05, max: 50 },
+    modelRotation: { type: [Number], default: [0, 0, 0] },
+    cameraPosition: { type: [Number], default: [2.1, 0.9, 3.8] },
     variants: { type: [modelVariantSchema], default: [] }
   },
   { _id: false }

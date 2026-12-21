@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b2d",
+  "slug": "the-complete-yoga-mat",
+  "title": "The Complete Yoga Mat",
+  "brand": "Yogi",
+  "modelNumber": "YOGI-PRO-6MM",
+  "category": "Sports",
+  "builder": "yoga_mat",
+  "animationType": "turntable",
+  "dimensionStatus": "STANDARD",
+  "targetDimsMm": [
+    610.0,
+    132.0,
+    132.0
+  ],
+  "compiledBboxMm": [
+    615.8,
+    149.0,
+    209.8
+  ],
+  "meshes": 16,
+  "trianglesHigh": 8564,
+  "trianglesOptimized": 8564,
+  "trianglesMobile": 3994,
+  "bytesHigh": 129784,
+  "bytesOptimized": 129784,
+  "bytesMobile": 74320,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b2d/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2d/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b2d/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b2d/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b2d/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b2d/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2d/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b2d/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Archival Cobalt TPE",
+      "color": "#1F3FB0",
+      "metalness": 0.02,
+      "roughness": 0.86
+    },
+    {
+      "name": "Warm Sage",
+      "color": "#5C6F62",
+      "metalness": 0.02,
+      "roughness": 0.86
+    },
+    {
+      "name": "Deep Charcoal",
+      "color": "#282A2F",
+      "metalness": 0.02,
+      "roughness": 0.88
+    }
+  ]
+}

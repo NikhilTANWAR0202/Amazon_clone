@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b1c",
+  "slug": "apple-watch-series-10",
+  "title": "Apple Watch Series 10",
+  "brand": "Apple",
+  "modelNumber": "APPLE-WATCH-S10-46",
+  "category": "Electronics",
+  "builder": "apple_watch",
+  "animationType": "watch_turn",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    39.0,
+    9.7,
+    46.0
+  ],
+  "compiledBboxMm": [
+    43.3,
+    67.3,
+    59.1
+  ],
+  "meshes": 8,
+  "trianglesHigh": 2296,
+  "trianglesOptimized": 2296,
+  "trianglesMobile": 1810,
+  "bytesHigh": 48672,
+  "bytesOptimized": 48672,
+  "bytesMobile": 39924,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b1c/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1c/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b1c/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b1c/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b1c/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b1c/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1c/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b1c/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Jet Black Aluminum",
+      "color": "#191A1E",
+      "metalness": 0.92,
+      "roughness": 0.14
+    },
+    {
+      "name": "Silver Aluminum",
+      "color": "#D4D6DA",
+      "metalness": 0.9,
+      "roughness": 0.22
+    },
+    {
+      "name": "Rose Gold Aluminum",
+      "color": "#D8B9A8",
+      "metalness": 0.88,
+      "roughness": 0.22
+    }
+  ]
+}

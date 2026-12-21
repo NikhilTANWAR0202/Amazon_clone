@@ -162,6 +162,21 @@ for (const [mount, dir] of [
 }
 
 app.use(
+  '/assets/products',
+  express.static(path.join(__dirname, '../assets/products'), {
+    setHeaders: (res, filePath) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      if (filePath.endsWith('.glb')) {
+        res.setHeader('Content-Type', 'model/gltf-binary')
+      } else if (filePath.endsWith('.svg')) {
+        res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8')
+      }
+    }
+  })
+)
+
+app.use(
   '/models',
   express.static(modelsStaticPath, {
     setHeaders: (res, filePath) => {

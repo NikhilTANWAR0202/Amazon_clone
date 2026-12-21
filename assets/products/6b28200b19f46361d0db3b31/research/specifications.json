@@ -1,0 +1,43 @@
+{
+  "productId": "6b28200b19f46361d0db3b31",
+  "slug": "himalayan-salt-lamp",
+  "title": "Himalayan Salt Lamp",
+  "brand": "Glow",
+  "modelNumber": "GLOW-SALT-CRYSTAL",
+  "category": "Home",
+  "priceInr": 39,
+  "stock": 400,
+  "dimensionsMm": {
+    "width": 135.0,
+    "depth": 135.0,
+    "height": 215.0,
+    "status": "ESTIMATED"
+  },
+  "weight": "Approx. 2.4 kg natural salt rock (est.)",
+  "materials": [
+    "Hand-carved faceted natural pink-amber halite salt crystal with warm internal glow",
+    "Turned dark neem/walnut hardwood circular plinth base",
+    "Rear fabric-braided power cord grommet"
+  ],
+  "colorways": [
+    {
+      "name": "Warm Amber Rose Salt",
+      "color": "#E58B5B",
+      "metalness": 0.02,
+      "roughness": 0.64
+    },
+    {
+      "name": "Deep Coral Salt",
+      "color": "#D46542",
+      "metalness": 0.02,
+      "roughness": 0.66
+    }
+  ],
+  "components": [
+    "Organically displaced faceted crystalline salt monolith (~135 x 215 mm est.)",
+    "Warm internal amber emissive subsurface-inspired light core",
+    "Turned stepped dark hardwood circular base with felt pad"
+  ],
+  "animationType": "turntable",
+  "limitations": "Every natural salt crystal varies in shape; modeled with organic multi-frequency crystalline displacement on a ~135 mm wooden base."
+}

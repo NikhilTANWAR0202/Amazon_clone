@@ -1,0 +1,45 @@
+{
+  "productId": "6b28200b19f46361d0db3b1e",
+  "slug": "canon-eos-pro-mirrorless-camera",
+  "title": "Canon EOS Pro Mirrorless Camera",
+  "brand": "Canon",
+  "modelNumber": "CANON-EOS-R5-CLASS",
+  "category": "Electronics",
+  "priceInr": 1199,
+  "stock": 42,
+  "dimensionsMm": {
+    "width": 138.5,
+    "depth": 148.0,
+    "height": 97.5,
+    "status": "VERIFIED"
+  },
+  "weight": "738 g body (verified)",
+  "materials": [
+    "Weather-sealed magnesium-alloy chassis with pebbled elastomer grip",
+    "Multi-coated optical glass front lens element with emerald/cobalt reflection",
+    "Anodized metal RF lens mount ring + knurled focus/control rings",
+    "Rear vari-angle LCD monitor + rubberized EVF eyecup"
+  ],
+  "colorways": [
+    {
+      "name": "Magnesium Black",
+      "color": "#1E1F23",
+      "metalness": 0.32,
+      "roughness": 0.44
+    },
+    {
+      "name": "Graphite Pro",
+      "color": "#34373F",
+      "metalness": 0.42,
+      "roughness": 0.38
+    }
+  ],
+  "components": [
+    "138.5 x 97.5 x 88 mm ergonomic mirrorless body + deep right handgrip",
+    "Central EVF pentaprism housing with hot-shoe rails",
+    "Attached RF 24-70mm-class telephoto lens barrel (~60 mm extension)",
+    "Top shutter button, mode dial, rear dial, red lens-accent ring"
+  ],
+  "animationType": "turntable",
+  "limitations": "Body dimensions verified against Canon EOS R5 baseline; attached lens barrel dimensions estimated for standard RF zoom kit."
+}

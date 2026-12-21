@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b1d",
+  "slug": "samsung-55-inch-qled-smart-tv",
+  "title": "Samsung 55-inch QLED Smart TV",
+  "brand": "Samsung",
+  "modelNumber": "SAMSUNG-Q60D-55",
+  "category": "Electronics",
+  "builder": "qled_tv",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    1232.1,
+    249.1,
+    773.8
+  ],
+  "compiledBboxMm": [
+    1232.1,
+    249.1,
+    774.2
+  ],
+  "meshes": 11,
+  "trianglesHigh": 804,
+  "trianglesOptimized": 804,
+  "trianglesMobile": 804,
+  "bytesHigh": 19852,
+  "bytesOptimized": 19852,
+  "bytesMobile": 19852,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b1d/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1d/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b1d/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b1d/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b1d/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b1d/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1d/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b1d/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Titan Gray AirSlim",
+      "color": "#2C2E33",
+      "metalness": 0.52,
+      "roughness": 0.32
+    },
+    {
+      "name": "Brushed Silver Bezel",
+      "color": "#9FA4AD",
+      "metalness": 0.72,
+      "roughness": 0.26
+    }
+  ]
+}

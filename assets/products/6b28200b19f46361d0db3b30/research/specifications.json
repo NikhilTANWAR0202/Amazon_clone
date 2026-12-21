@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b30",
+  "slug": "desk-lamp-with-usb",
+  "title": "Desk Lamp with USB",
+  "brand": "Bright",
+  "modelNumber": "BRIGHT-ARCHITECT-USB",
+  "category": "Home",
+  "priceInr": 29,
+  "stock": 300,
+  "dimensionsMm": {
+    "width": 175.0,
+    "depth": 320.0,
+    "height": 440.0,
+    "status": "ESTIMATED"
+  },
+  "weight": "Approx. 1.15 kg (est.)",
+  "materials": [
+    "Weighted powder-coated aluminum base with touch dimmer strip & USB-A port",
+    "Articulated anodized aluminum twin-arm swing mast with pivot knuckles",
+    "Linear LED aluminum lightbar head with frosted warm-white acrylic diffuser"
+  ],
+  "colorways": [
+    {
+      "name": "Anodized Matte Black",
+      "color": "#232529",
+      "metalness": 0.65,
+      "roughness": 0.32
+    },
+    {
+      "name": "Brushed Silver",
+      "color": "#C7CAD0",
+      "metalness": 0.82,
+      "roughness": 0.26
+    },
+    {
+      "name": "Archival Cobalt",
+      "color": "#1F3FB0",
+      "metalness": 0.55,
+      "roughness": 0.3
+    }
+  ],
+  "components": [
+    "Weighted circular/oval base (~175 mm) with recessed 5V USB charging port",
+    "Dual articulated swing arms with machined tension pivot joints",
+    "Pivoting linear LED lamp head (animated subtle tilt articulation)",
+    "Frosted warm-white optical diffuser strip"
+  ],
+  "animationType": "lamp_tilt",
+  "limitations": "Catalog brand 'Bright' is a demonstration store brand; outer dimensions (~175 x 320 x 440 mm) are modeling estimates."
+}

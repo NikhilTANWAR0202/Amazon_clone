@@ -1,0 +1,22 @@
+{
+  "productId": "6b28200b19f46361d0db3b18",
+  "title": "Sony WH-1000XM6 Wireless Headphones",
+  "brand": "Sony",
+  "modelNumber": "SONY-WH1000XM6",
+  "category": "Electronics",
+  "dimensionStatus": "ESTIMATED",
+  "sources": [
+    {
+      "priority": 1,
+      "title": "Sony India WH-1000XM6 Official Specifications (254 g, 30 mm driver, folding hinge, 3.5 mm + USB-C)",
+      "url": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+      "usageRights": "Factual technical dimensions and public reference metadata cited only; zero copyrighted photos or third-party CAD redistributed."
+    },
+    {
+      "priority": 2,
+      "title": "Khronos 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "usageRights": "Apache-2.0 / CC-BY-4.0 Khronos 1:1 real-world meter & glTF 2.0 Metallic-Roughness PBR guidelines."
+    }
+  ]
+}

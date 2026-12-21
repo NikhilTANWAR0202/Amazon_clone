@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b31",
+  "slug": "himalayan-salt-lamp",
+  "title": "Himalayan Salt Lamp",
+  "brand": "Glow",
+  "modelNumber": "GLOW-SALT-CRYSTAL",
+  "category": "Home",
+  "builder": "salt_lamp",
+  "animationType": "turntable",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    135.0,
+    135.0,
+    215.0
+  ],
+  "compiledBboxMm": [
+    131.1,
+    139.4,
+    216.0
+  ],
+  "meshes": 2,
+  "trianglesHigh": 1000,
+  "trianglesOptimized": 1000,
+  "trianglesMobile": 718,
+  "bytesHigh": 20364,
+  "bytesOptimized": 20364,
+  "bytesMobile": 15280,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b31/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b31/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b31/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b31/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b31/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b31/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b31/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b31/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b31/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b31/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b31/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b31/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b31/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b31/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Warm Amber Rose Salt",
+      "color": "#E58B5B",
+      "metalness": 0.02,
+      "roughness": 0.64
+    },
+    {
+      "name": "Deep Coral Salt",
+      "color": "#D46542",
+      "metalness": 0.02,
+      "roughness": 0.66
+    }
+  ]
+}

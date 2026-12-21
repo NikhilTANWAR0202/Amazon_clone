@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b14",
+  "slug": "oneplus-13",
+  "title": "OnePlus 13",
+  "brand": "OnePlus",
+  "modelNumber": "ONEPLUS-13-CPH2653",
+  "category": "Mobiles",
+  "priceInr": 799,
+  "stock": 64,
+  "dimensionsMm": {
+    "width": 76.5,
+    "depth": 8.5,
+    "height": 162.9,
+    "status": "VERIFIED"
+  },
+  "weight": "213 g Glass / 210 g Leather (verified)",
+  "materials": [
+    "Flat brushed aluminum perimeter rail with signature 3-stage Alert Slider",
+    "Micro-quad-curved 6.82-inch OLED glass front + matte silk/vegan-leather back",
+    "Iconic off-center circular Hasselblad camera island with horizontal metallic accent bar"
+  ],
+  "colorways": [
+    {
+      "name": "Midnight Ocean Blue",
+      "color": "#203456",
+      "metalness": 0.14,
+      "roughness": 0.62
+    },
+    {
+      "name": "Arctic Dawn Matte",
+      "color": "#EAE8E2",
+      "metalness": 0.12,
+      "roughness": 0.34
+    },
+    {
+      "name": "Black Eclipse",
+      "color": "#222327",
+      "metalness": 0.14,
+      "roughness": 0.42
+    }
+  ],
+  "components": [
+    "162.9 x 76.5 x 8.5 mm chassis (visually distinct from iPhone & Galaxy Ultra)",
+    "Large circular left-offset camera deco housing 3x 50MP lenses + LED flash",
+    "Horizontal chrome horizon strip intersecting the circular camera ring",
+    "Left-rail textured Alert Slider + Right-rail Power & Volume + centered punch-hole front cam"
+  ],
+  "animationType": "phone_turn",
+  "limitations": "Outer dimensions, weight, Alert Slider, and circular Hasselblad island layout verified from OnePlus specs."
+}

@@ -1,0 +1,22 @@
+{
+  "productId": "6b28200b19f46361d0db3b20",
+  "title": "Nike Air Force 1",
+  "brand": "Nike",
+  "modelNumber": "NIKE-AF1-07-LOW",
+  "category": "Fashion",
+  "dimensionStatus": "STANDARD",
+  "sources": [
+    {
+      "priority": 1,
+      "title": "Nike Air Force 1 '07 Low US 10 Sizing Reference (280 mm internal / ~302 mm outsole)",
+      "url": "https://www.nike.com/",
+      "usageRights": "Factual technical dimensions and public reference metadata cited only; zero copyrighted photos or third-party CAD redistributed."
+    },
+    {
+      "priority": 2,
+      "title": "Khronos 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "usageRights": "Apache-2.0 / CC-BY-4.0 Khronos 1:1 real-world meter & glTF 2.0 Metallic-Roughness PBR guidelines."
+    }
+  ]
+}

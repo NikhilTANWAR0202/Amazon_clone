@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b33",
+  "slug": "memory-foam-pillow",
+  "title": "Memory Foam Pillow",
+  "brand": "SleepWell",
+  "modelNumber": "SLEEPWELL-CONTOUR-STD",
+  "category": "Home",
+  "builder": "memory_pillow",
+  "animationType": "turntable",
+  "dimensionStatus": "STANDARD",
+  "targetDimsMm": [
+    600.0,
+    380.0,
+    125.0
+  ],
+  "compiledBboxMm": [
+    598.8,
+    378.0,
+    122.3
+  ],
+  "meshes": 2,
+  "trianglesHigh": 6096,
+  "trianglesOptimized": 6096,
+  "trianglesMobile": 2740,
+  "bytesHigh": 111912,
+  "bytesOptimized": 111912,
+  "bytesMobile": 51496,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b33/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b33/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b33/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b33/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b33/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b33/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b33/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b33/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b33/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b33/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b33/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b33/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b33/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b33/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Natural Bamboo Knit",
+      "color": "#ECE9E2",
+      "metalness": 0.01,
+      "roughness": 0.92
+    },
+    {
+      "name": "Dove Gray Knit",
+      "color": "#C9CACD",
+      "metalness": 0.01,
+      "roughness": 0.9
+    }
+  ]
+}

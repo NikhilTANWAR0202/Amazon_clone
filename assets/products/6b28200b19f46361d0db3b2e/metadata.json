@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b2e",
+  "slug": "running-socks-6-pack",
+  "title": "Running Socks 6-pack",
+  "brand": "Stride",
+  "modelNumber": "STRIDE-PERF-6PK",
+  "category": "Sports",
+  "builder": "running_socks",
+  "animationType": "turntable",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    210.0,
+    130.0,
+    145.0
+  ],
+  "compiledBboxMm": [
+    210.0,
+    127.0,
+    138.0
+  ],
+  "meshes": 14,
+  "trianglesHigh": 2920,
+  "trianglesOptimized": 2920,
+  "trianglesMobile": 2332,
+  "bytesHigh": 49392,
+  "bytesOptimized": 49392,
+  "bytesMobile": 41744,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b2e/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2e/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b2e/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b2e/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b2e/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b2e/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2e/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b2e/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Tri-Tone Archival Pack",
+      "color": "#EAE8E2",
+      "metalness": 0.01,
+      "roughness": 0.94
+    },
+    {
+      "name": "Charcoal & Cobalt Pack",
+      "color": "#2A2D34",
+      "metalness": 0.01,
+      "roughness": 0.94
+    }
+  ]
+}

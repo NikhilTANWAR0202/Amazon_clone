@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b34",
+  "slug": "men-formal-shirt-slim-fit",
+  "title": "Men Formal Shirt Slim Fit",
+  "brand": "Formals",
+  "modelNumber": "FORMALS-SLIM-M",
+  "category": "Fashion",
+  "priceInr": 39,
+  "stock": 520,
+  "dimensionsMm": {
+    "width": 520.0,
+    "depth": 170.0,
+    "height": 750.0,
+    "status": "STANDARD"
+  },
+  "weight": "Approx. 240 g poplin cotton (est.)",
+  "materials": [
+    "Fine-weave combed cotton poplin with tailored waist taper",
+    "Structured spread collar with crisp fold crease",
+    "Mother-of-pearl gloss buttons down stitched center placket & mitered cuffs"
+  ],
+  "colorways": [
+    {
+      "name": "Crisp Archival White",
+      "color": "#F0EFEA",
+      "metalness": 0.02,
+      "roughness": 0.84
+    },
+    {
+      "name": "Oxford Pale Blue",
+      "color": "#C6D6E8",
+      "metalness": 0.02,
+      "roughness": 0.85
+    },
+    {
+      "name": "Midnight Navy",
+      "color": "#1F2B44",
+      "metalness": 0.02,
+      "roughness": 0.86
+    }
+  ],
+  "components": [
+    "Tailored 3D slim-fit torso with curved shirttail hem",
+    "Structured spread dress collar & folded collar stand",
+    "Center stitched front placket with 7 sculpted buttons + left chest pocket",
+    "Tailored full-length sleeves with buttoned barrel cuffs & back shoulder yoke"
+  ],
+  "animationType": "cloth_sway",
+  "limitations": "Catalog brand 'Formals' is a demonstration store brand; modeled to standard Men's Medium tailored dress shirt proportions."
+}

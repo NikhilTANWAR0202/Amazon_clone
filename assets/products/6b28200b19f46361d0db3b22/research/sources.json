@@ -1,0 +1,22 @@
+{
+  "productId": "6b28200b19f46361d0db3b22",
+  "title": "Fiction Best Seller Novel",
+  "brand": "Penguin",
+  "modelNumber": "PENGUIN-HC-TRADE",
+  "category": "Books",
+  "dimensionStatus": "STANDARD",
+  "sources": [
+    {
+      "priority": 1,
+      "title": "Penguin Random House / US Trade Hardcover Standard (6 x 9 in / 152 x 229 mm)",
+      "url": "https://www.penguinrandomhouse.com/",
+      "usageRights": "Factual technical dimensions and public reference metadata cited only; zero copyrighted photos or third-party CAD redistributed."
+    },
+    {
+      "priority": 2,
+      "title": "Khronos 3D Commerce Real-Time Asset Creation Guidelines",
+      "url": "https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md",
+      "usageRights": "Apache-2.0 / CC-BY-4.0 Khronos 1:1 real-world meter & glTF 2.0 Metallic-Roughness PBR guidelines."
+    }
+  ]
+}

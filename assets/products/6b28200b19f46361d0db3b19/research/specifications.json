@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b19",
+  "slug": "sony-playstation-dualsense-controller",
+  "title": "Sony PlayStation DualSense Controller",
+  "brand": "Sony",
+  "modelNumber": "SONY-CFI-ZCT1W",
+  "category": "Gaming",
+  "priceInr": 69,
+  "stock": 95,
+  "dimensionsMm": {
+    "width": 160.0,
+    "depth": 106.0,
+    "height": 66.0,
+    "status": "VERIFIED"
+  },
+  "weight": "280 g (verified)",
+  "materials": [
+    "Two-tone micro-textured matte white upper shell & satin black lower grip fascia",
+    "Matte rubberized concave dual analog thumbsticks",
+    "Capacitive matte touchpad flanked by cobalt LED lightbar edges"
+  ],
+  "colorways": [
+    {
+      "name": "Two-Tone White",
+      "color": "#EFEFE9",
+      "metalness": 0.06,
+      "roughness": 0.42
+    },
+    {
+      "name": "Midnight Black",
+      "color": "#1E2025",
+      "metalness": 0.08,
+      "roughness": 0.46
+    },
+    {
+      "name": "Cobalt Blue",
+      "color": "#1F3FB0",
+      "metalness": 0.25,
+      "roughness": 0.34
+    }
+  ],
+  "components": [
+    "160 x 106 x 66 mm sculpted twin-grip ergonomic chassis",
+    "Symmetrical left/right concave analog sticks + 4-way D-pad + 4 face buttons",
+    "Center touchpad with glowing cobalt lightbar seam + speaker perforations",
+    "Top L1/R1 bumpers, curved L2/R2 adaptive triggers, USB-C & 3.5 mm headset jack"
+  ],
+  "animationType": "turntable",
+  "limitations": "Outer envelope and weight verified; internal adaptive trigger gearing not exposed."
+}

@@ -4,7 +4,7 @@ import toast from 'react-hot-toast'
 import { useCart } from '../context/CartContext'
 import api from '../services/api'
 import ProductBlueprintViewer from './ProductBlueprintViewer'
-import ProductInspectionScene from './ProductInspectionScene'
+import ProductInspectionScene, { CAMERA_PRESETS } from './ProductInspectionScene'
 import { getProductBlueprint } from './archiveConfig'
 
 const INK_BLOBS = [
@@ -17,12 +17,15 @@ const INK_BLOBS = [
 ]
 
 /**
- * ProductInspectionSheet — Full-Screen Paper Product Inspection & Blueprint Experience (§21–22)
- * - Expands via clip-path: inset(...) from selected product's projected screen rectangle
- * - Masked text reveal (translateY 110% -> 0)
- * - Ink-bleed poster reveal transitioning seamlessly into the real R3F 3D studio model
- * - Left: Category, oversized cobalt title, brand/model, description, real price/stock, variants, qty, Add to Bag, Buy Now
- * - Right: Product View / 360° View / Blueprint View / Specifications + Zoom / Reset / Fullscreen
+ * ProductInspectionSheet — Full-Screen Paper Product Inspection, Live 3D Blueprint & Technical Blueprint Sheet
+ * 6 Integrated Viewing Modes:
+ *   1. Product View      — Realistic PBR textures & studio lighting
+ *   2. 360° View         — Interactive full-rotation inspection + part animations
+ *   3. Live 3D Blueprint — Smooth ~500ms transformation of the SAME live 3D model into rotatable cobalt
+ *                          architectural edges + optional wireframe + 3D floor grid + Ortho/Persp toggle
+ *   4. Blueprint Sheets  — 2D mesh-projected orthographic drawings (Front, Rear, Left, Right, Top, Bottom, 4-View)
+ *   5. Material View     — Close-up macro camera angle + PBR surface material cards & live finish switching
+ *   6. Specifications    — Complete verified dimensions, mesh telemetry, DB ID, research citation & limitations
  */
 export default function ProductInspectionSheet({
   product,
@@ -38,12 +41,17 @@ export default function ProductInspectionSheet({
   const stageBoxRef = useRef(null)
   const blobsRef = useRef(null)
 
-  const [viewMode, setViewMode] = useState('product') // product | 360 | blueprint | specs
+  const [viewMode, setViewMode] = useState('product') // product | 360 | live-blueprint | blueprint | material | specs
   const [variantIdx, setVariantIdx] = useState(0)
   const [qty, setQty] = useState(1)
   const [modelReady, setModelReady] = useState(false)
   const [resetSignal, setResetSignal] = useState(0)
   const [zoomCmd, setZoomCmd] = useState({ id: 0, delta: 0 })
+  const [cameraPreset, setCameraPreset] = useState({ id: 0, name: 'three_quarter' })
+  const [showWireframe, setShowWireframe] = useState(false)
+  const [showGrid, setShowGrid] = useState(true)
+  const [projection, setProjection] = useState('perspective') // perspective | orthographic
+  const [animateParts, setAnimateParts] = useState(true)
   const [reviews, setReviews] = useState([])
   const [adding, setAdding] = useState(false)
 
@@ -62,6 +70,22 @@ export default function ProductInspectionSheet({
   const discountPct =
     originalPrice > product?.price ? Math.round(((originalPrice - product.price) / originalPrice) * 100) : 0
 
+  const isLive3dStage =
+    viewMode === 'product' || viewMode === '360' || viewMode === 'live-blueprint' || viewMode === 'material'
+  const isLiveBlueprint = viewMode === 'live-blueprint'
+
+  const selectMode = useCallback((nextMode) => {
+    setViewMode(nextMode)
+    if (nextMode === 'material') {
+      setProjection('perspective')
+      setCameraPreset((c) => ({ id: c.id + 1, name: 'detail' }))
+    } else if (nextMode === 'live-blueprint') {
+      setCameraPreset((c) => ({ id: c.id + 1, name: 'three_quarter' }))
+    } else if (nextMode === 'product' || nextMode === '360') {
+      setProjection('perspective')
+    }
+  }, [])
+
   // Clip-path paper-sheet opening + masked text entrance + ink-bleed poster veil
   useEffect(() => {
     const el = sheetRef.current
@@ -74,32 +98,31 @@ export default function ProductInspectionSheet({
 
     const sheetAnim = el.animate(
       [{ clipPath: startClip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
-      { duration: reduceMotion ? 1 : 680, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' }
+      { duration: reduceMotion ? 1 : 640, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' }
     )
 
     const maskedSpans = el.querySelectorAll('.nv-inspect-left .nv-ln > span')
     maskedSpans.forEach((sp, i) => {
       sp.animate([{ transform: 'translateY(112%)' }, { transform: 'translateY(0)' }], {
-        duration: reduceMotion ? 1 : 620,
-        delay: reduceMotion ? 0 : 280 + i * 55,
+        duration: reduceMotion ? 1 : 580,
+        delay: reduceMotion ? 0 : 240 + i * 50,
         easing: 'cubic-bezier(.2,.8,.2,1)',
         fill: 'both'
       })
     })
 
-    // Ink-bleed mask animation over poster while GLB loads
     let rafId = 0
-    const startT = performance.now() + (reduceMotion ? -3000 : 220)
+    const startT = performance.now() + (reduceMotion ? -3000 : 200)
     const tickInk = (now) => {
       const t = now - startT
       const g = blobsRef.current
       if (g) {
         Array.from(g.children).forEach((circle, i) => {
-          const p = Math.min(1, Math.max(0, (t - INK_BLOBS[i][2]) / 850))
+          const p = Math.min(1, Math.max(0, (t - INK_BLOBS[i][2]) / 800))
           circle.setAttribute('r', (620 * (1 - Math.pow(1 - p, 3))).toFixed(1))
         })
       }
-      if (t < 1500) rafId = requestAnimationFrame(tickInk)
+      if (t < 1400) rafId = requestAnimationFrame(tickInk)
     }
     rafId = requestAnimationFrame(tickInk)
 
@@ -109,7 +132,6 @@ export default function ProductInspectionSheet({
     }
   }, [product?._id, sourceRect, reduceMotion])
 
-  // Fetch genuine MongoDB product reviews
   useEffect(() => {
     if (!product?._id) return
     let mounted = true
@@ -135,7 +157,7 @@ export default function ProductInspectionSheet({
     const r = sourceRect || { left: vw * 0.34, top: vh * 0.24, right: vw * 0.66, bottom: vh * 0.76 }
     const endClip = `inset(${Math.max(0, r.top)}px ${Math.max(0, vw - r.right)}px ${Math.max(0, vh - r.bottom)}px ${Math.max(0, r.left)}px round 3px)`
     const anim = el.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: endClip }], {
-      duration: 500,
+      duration: 460,
       easing: 'cubic-bezier(.76,0,.18,1)',
       fill: 'both'
     })
@@ -186,6 +208,9 @@ export default function ProductInspectionSheet({
   }
 
   const posterSrc = product?.model3d?.posterUrl || product?.image
+  const dimsText = blueprint?.dimensionsMm
+    ? `${blueprint.dimensionsMm[0]} × ${blueprint.dimensionsMm[1]} × ${blueprint.dimensionsMm[2]} mm (${blueprint.dimensionStatus})`
+    : ''
 
   return (
     <div
@@ -201,9 +226,7 @@ export default function ProductInspectionSheet({
           ← Back to {product?.category}
         </button>
         <div className="nv-sheet-topbar-right">
-          <span className="nv-lbl nv-hide-sm">
-            NOVORA — OBJECT INSPECTION
-          </span>
+          <span className="nv-lbl nv-hide-sm">NOVORA — 3D OBJECT &amp; BLUEPRINT STUDIO</span>
           <button type="button" className="nv-bag-trigger nv-lbl" onClick={onOpenBag}>
             <span>Bag</span>
             <span className="nv-bag-count">{bagCount}</span>
@@ -219,7 +242,7 @@ export default function ProductInspectionSheet({
               <span>{product?.category}</span>
               <span>·</span>
               <span>{product?.brand || 'NOVORA'}</span>
-              {has3d && <span>· KHRONOS 3DC MODEL</span>}
+              {has3d && <span>· 3D VERIFIED 1:1</span>}
             </span>
           </div>
 
@@ -232,6 +255,7 @@ export default function ProductInspectionSheet({
           <div className="nv-ln">
             <span className="nv-inspect-model">
               {blueprint?.modelNumber || product?.brand} · ID {String(product?._id).slice(-8).toUpperCase()}
+              {dimsText ? ` · ${dimsText}` : ''}
             </span>
           </div>
 
@@ -311,25 +335,34 @@ export default function ProductInspectionSheet({
             </button>
           </div>
 
-          {/* Quick Blueprint Jump if available */}
+          {/* Quick Live 3D Blueprint & Technical Sheet Jumps */}
           {blueprint && (
-            <div style={{ paddingTop: 8, borderTop: '1px solid var(--rule-soft)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+            <div style={{ paddingTop: 10, borderTop: '1px solid var(--rule-soft)', display: 'grid', gap: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
                   {blueprint.accuracyBadge}
                 </span>
-                <button
-                  type="button"
-                  className="nv-mini-ctrl"
-                  onClick={() => setViewMode(viewMode === 'blueprint' ? 'product' : 'blueprint')}
-                >
-                  {viewMode === 'blueprint' ? 'Return to 3D Studio' : 'Open Blueprint Sheet'}
-                </button>
+                <div className="nv-stage-btn-row">
+                  <button
+                    type="button"
+                    className={`nv-mini-ctrl${isLiveBlueprint ? ' is-active' : ''}`}
+                    onClick={() => selectMode(isLiveBlueprint ? 'product' : 'live-blueprint')}
+                  >
+                    {isLiveBlueprint ? 'Exit Live Blueprint' : 'Live 3D Blueprint'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`nv-mini-ctrl${viewMode === 'blueprint' ? ' is-active' : ''}`}
+                    onClick={() => selectMode(viewMode === 'blueprint' ? 'product' : 'blueprint')}
+                  >
+                    2D Blueprints
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
-          {/* Genuine Database Reviews (zero fabricated reviews) */}
+          {/* Genuine Database Reviews */}
           <div style={{ paddingTop: 12, borderTop: '1px solid var(--rule-soft)' }}>
             <div className="nv-lbl" style={{ color: 'var(--muted)', marginBottom: 8 }}>
               Catalog Verification &amp; Reviews ({reviews.length || product?.numReviews || 0})
@@ -362,81 +395,252 @@ export default function ProductInspectionSheet({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Interactive 3D Studio Stage + Blueprint Mode + Specifications */}
+        {/* RIGHT COLUMN: 6-Mode Interactive 3D Studio Stage + Live 3D Blueprint + Blueprint Sheets + Material View */}
         <div ref={stageBoxRef} className="nv-inspect-right">
           <div className="nv-mode-tabs">
             <div className="nv-tab-group" role="tablist" aria-label="Inspection view modes">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === 'product'}
-                className={`nv-mode-tab${viewMode === 'product' ? ' is-active' : ''}`}
-                onClick={() => setViewMode('product')}
-              >
-                Product View
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === '360'}
-                className={`nv-mode-tab${viewMode === '360' ? ' is-active' : ''}`}
-                onClick={() => setViewMode('360')}
-              >
-                360° View
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === 'blueprint'}
-                className={`nv-mode-tab${viewMode === 'blueprint' ? ' is-active' : ''}`}
-                onClick={() => setViewMode('blueprint')}
-              >
-                Blueprint View
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === 'specs'}
-                className={`nv-mode-tab${viewMode === 'specs' ? ' is-active' : ''}`}
-                onClick={() => setViewMode('specs')}
-              >
-                Specifications
-              </button>
+              {[
+                { id: 'product', label: 'Product View' },
+                { id: '360', label: '360° View' },
+                { id: 'live-blueprint', label: 'Live 3D Blueprint' },
+                { id: 'blueprint', label: 'Blueprint Sheets' },
+                { id: 'material', label: 'Material View' },
+                { id: 'specs', label: 'Specifications' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === tab.id}
+                  data-mode={tab.id}
+                  className={`nv-mode-tab${viewMode === tab.id ? ' is-active' : ''}`}
+                  onClick={() => selectMode(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
-            <span className="nv-lbl nv-hide-sm" style={{ color: 'var(--muted)' }}>
-              {has3d ? 'Drag / Right-Drag 360° · Scroll to Zoom' : 'Archival Studio Plate'}
-            </span>
           </div>
 
           <div className="nv-stage-viewport">
-            {viewMode === 'blueprint' ? (
-              <ProductBlueprintViewer product={product} blueprint={blueprint} variant={activeVariant} />
-            ) : viewMode === 'specs' ? (
+            {/* Keep the live R3F 3D Canvas mounted across Product / 360 / Live 3D Blueprint / Material modes
+                so switching between realistic PBR and Live 3D Blueprint morphs smoothly with ZERO reload! */}
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                display: isLive3dStage ? 'block' : 'none'
+              }}
+            >
+              {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
+              <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
+                <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
+                  <defs>
+                    <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
+                      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
+                      <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                    <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
+                      <g filter="url(#nvInspectInkF)" ref={blobsRef}>
+                        {INK_BLOBS.map(([x, y], i) => (
+                          <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
+                        ))}
+                      </g>
+                    </mask>
+                  </defs>
+                  <image
+                    href={posterSrc}
+                    x="30"
+                    y="30"
+                    width="540"
+                    height="620"
+                    preserveAspectRatio="xMidYMid meet"
+                    mask="url(#nvInspectInkM)"
+                  />
+                </svg>
+              </div>
+
+              <ProductInspectionScene
+                product={product}
+                variant={activeVariant}
+                blueprintMode={isLiveBlueprint}
+                wireframe={isLiveBlueprint && showWireframe}
+                showGrid={isLiveBlueprint && showGrid}
+                projection={isLiveBlueprint ? projection : 'perspective'}
+                cameraPreset={cameraPreset}
+                autoRotate={animateParts && (viewMode === '360' || viewMode === 'product' || isLiveBlueprint)}
+                resetSignal={resetSignal}
+                zoomCommand={zoomCmd}
+                onReady={() => setModelReady(true)}
+              />
+
+              {/* Top HUD Strip: Camera Angle Presets + Live 3D Blueprint Technical Controls */}
+              {has3d && (
+                <div className="nv-stage-top-hud">
+                  <div className="nv-preset-strip" role="group" aria-label="Camera angle presets">
+                    {CAMERA_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        data-preset={p.id}
+                        className={`nv-mini-ctrl${cameraPreset.name === p.id ? ' is-active' : ''}`}
+                        onClick={() => setCameraPreset((c) => ({ id: c.id + 1, name: p.id }))}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {isLiveBlueprint && (
+                    <div className="nv-bp-live-hud">
+                      <span className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
+                        LIVE 3D BLUEPRINT · {dimsText || '1:1M'}
+                      </span>
+                      <div className="nv-stage-btn-row">
+                        <button
+                          type="button"
+                          className={`nv-mini-ctrl${showWireframe ? ' is-active' : ''}`}
+                          onClick={() => setShowWireframe((w) => !w)}
+                        >
+                          Wireframe
+                        </button>
+                        <button
+                          type="button"
+                          className={`nv-mini-ctrl${showGrid ? ' is-active' : ''}`}
+                          onClick={() => setShowGrid((g) => !g)}
+                        >
+                          Grid &amp; Box
+                        </button>
+                        <button
+                          type="button"
+                          className={`nv-mini-ctrl${projection === 'orthographic' ? ' is-active' : ''}`}
+                          onClick={() => setProjection((p) => (p === 'perspective' ? 'orthographic' : 'perspective'))}
+                        >
+                          {projection === 'orthographic' ? 'Ortho ✓' : 'Perspective'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Material View PBR Surface Inspector Overlay Card */}
+                  {viewMode === 'material' && (
+                    <div className="nv-material-hud">
+                      <div className="nv-lbl" style={{ color: 'var(--cobalt)', marginBottom: 6 }}>
+                        PBR Surface &amp; Material Inspection
+                      </div>
+                      <div className="nv-material-pills">
+                        {(blueprint?.materials?.length
+                          ? blueprint.materials
+                          : ['Verified PBR surface finish']
+                        ).map((matLine) => (
+                          <span key={matLine} className="nv-material-chip">
+                            {matLine}
+                          </span>
+                        ))}
+                      </div>
+                      {activeVariant && (
+                        <div className="nv-lbl" style={{ color: 'var(--muted)', marginTop: 6 }}>
+                          Active Finish: {activeVariant.name} · Metalness {Number(activeVariant.metalness ?? 0).toFixed(2)} · Roughness{' '}
+                          {Number(activeVariant.roughness ?? 0.5).toFixed(2)}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Bottom Studio Controls */}
+              {has3d && (
+                <div className="nv-stage-controls">
+                  <div className="nv-stage-btn-row">
+                    <button
+                      type="button"
+                      className="nv-mini-ctrl"
+                      onClick={() => setZoomCmd((z) => ({ id: z.id + 1, delta: -1 }))}
+                    >
+                      Zoom +
+                    </button>
+                    <button
+                      type="button"
+                      className="nv-mini-ctrl"
+                      onClick={() => setZoomCmd((z) => ({ id: z.id + 1, delta: 1 }))}
+                    >
+                      Zoom −
+                    </button>
+                    <button
+                      type="button"
+                      className="nv-mini-ctrl"
+                      onClick={() => {
+                        setCameraPreset((c) => ({ id: c.id + 1, name: 'three_quarter' }))
+                        setResetSignal((n) => n + 1)
+                      }}
+                    >
+                      Reset
+                    </button>
+                    <button
+                      type="button"
+                      className={`nv-mini-ctrl${animateParts ? ' is-active' : ''}`}
+                      onClick={() => setAnimateParts((a) => !a)}
+                    >
+                      {animateParts ? 'Motion: On' : 'Motion: Off'}
+                    </button>
+                  </div>
+                  <div className="nv-stage-btn-row">
+                    <button
+                      type="button"
+                      className={`nv-mini-ctrl${isLiveBlueprint ? ' is-active' : ''}`}
+                      onClick={() => selectMode(isLiveBlueprint ? 'product' : 'live-blueprint')}
+                    >
+                      {isLiveBlueprint ? 'Product PBR' : '3D Blueprint'}
+                    </button>
+                    <button type="button" className="nv-mini-ctrl" onClick={toggleFullscreen}>
+                      Fullscreen
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {viewMode === 'blueprint' && (
+              <ProductBlueprintViewer
+                product={product}
+                blueprint={blueprint}
+                onOpenLive3d={() => selectMode('live-blueprint')}
+              />
+            )}
+
+            {viewMode === 'specs' && (
               <div className="nv-blueprint-wrap">
                 <div className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
                   Complete Technical &amp; Catalog Specifications
                 </div>
                 <div className="nv-bp-grid">
                   <div className="nv-bp-stat">
-                    <span className="nv-lbl" style={{ color: 'var(--muted)' }}>Product ID</span>
+                    <span className="nv-lbl" style={{ color: 'var(--muted)' }}>MongoDB Product ID</span>
                     <div className="nv-bp-stat-val">{product?._id}</div>
                   </div>
                   <div className="nv-bp-stat">
                     <span className="nv-lbl" style={{ color: 'var(--muted)' }}>Brand / Collection</span>
-                    <div className="nv-bp-stat-val">{product?.brand} · {product?.category}</div>
+                    <div className="nv-bp-stat-val">
+                      {product?.brand} · {product?.category}
+                    </div>
                   </div>
                   <div className="nv-bp-stat">
                     <span className="nv-lbl" style={{ color: 'var(--muted)' }}>Live Inventory</span>
                     <div className="nv-bp-stat-val">{stockCount} units available</div>
                   </div>
                   <div className="nv-bp-stat">
-                    <span className="nv-lbl" style={{ color: 'var(--muted)' }}>3D Asset Pipeline</span>
-                    <div className="nv-bp-stat-val">{has3d ? product.model3d.modelUrl : '2D Editorial Studio Plate'}</div>
+                    <span className="nv-lbl" style={{ color: 'var(--muted)' }}>Strict 1-to-1 GLB Path</span>
+                    <div className="nv-bp-stat-val" style={{ wordBreak: 'break-all' }}>
+                      {has3d ? product.model3d.modelUrl : 'Unavailable'}
+                    </div>
                   </div>
                   {(blueprint?.specs || []).map((row) => (
                     <div key={row.label} className="nv-bp-stat">
                       <div className="nv-bp-stat-top">
-                        <span className="nv-lbl" style={{ color: 'var(--muted)' }}>{row.label}</span>
+                        <span className="nv-lbl" style={{ color: 'var(--muted)' }}>
+                          {row.label}
+                        </span>
                         <span className={`nv-bp-tag ${row.status === 'ESTIMATED' ? 'is-estimated' : 'is-verified'}`}>
                           {row.status}
                         </span>
@@ -445,84 +649,24 @@ export default function ProductInspectionSheet({
                     </div>
                   ))}
                 </div>
-              </div>
-            ) : (
-              <>
-                {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
-                <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
-                  <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
-                    <defs>
-                      <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
-                        <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
-                        <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
-                      </filter>
-                      <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
-                        <g filter="url(#nvInspectInkF)" ref={blobsRef}>
-                          {INK_BLOBS.map(([x, y], i) => (
-                            <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
-                          ))}
-                        </g>
-                      </mask>
-                    </defs>
-                    <image
-                      href={posterSrc}
-                      x="30"
-                      y="30"
-                      width="540"
-                      height="620"
-                      preserveAspectRatio="xMidYMid meet"
-                      mask="url(#nvInspectInkM)"
-                    />
-                  </svg>
-                </div>
-
-                <ProductInspectionScene
-                  product={product}
-                  variant={activeVariant}
-                  wireframe={false}
-                  autoRotate={viewMode === '360' || Boolean(product?.featured || product?.isFeatured)}
-                  resetSignal={resetSignal}
-                  zoomCommand={zoomCmd}
-                  onReady={() => setModelReady(true)}
-                />
-
-                {/* Bottom Studio Controls */}
-                {has3d && (
-                  <div className="nv-stage-controls">
-                    <div className="nv-stage-btn-row">
-                      <button
-                        type="button"
-                        className="nv-mini-ctrl"
-                        onClick={() => setZoomCmd((z) => ({ id: z.id + 1, delta: -1 }))}
-                      >
-                        Zoom +
-                      </button>
-                      <button
-                        type="button"
-                        className="nv-mini-ctrl"
-                        onClick={() => setZoomCmd((z) => ({ id: z.id + 1, delta: 1 }))}
-                      >
-                        Zoom −
-                      </button>
-                      <button
-                        type="button"
-                        className="nv-mini-ctrl"
-                        onClick={() => setResetSignal((n) => n + 1)}
-                      >
-                        Reset Camera
-                      </button>
+                {blueprint?.materials?.length > 0 && (
+                  <div className="nv-bp-stat">
+                    <div className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
+                      Physical Materials &amp; Construction
                     </div>
-                    <div className="nv-stage-btn-row">
-                      <button type="button" className="nv-mini-ctrl" onClick={() => setViewMode('blueprint')}>
-                        Blueprint
-                      </button>
-                      <button type="button" className="nv-mini-ctrl" onClick={toggleFullscreen}>
-                        Fullscreen
-                      </button>
-                    </div>
+                    <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 13, lineHeight: 1.6 }}>
+                      {blueprint.materials.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
-              </>
+                {blueprint?.disclaimer && (
+                  <p style={{ margin: 0, fontSize: 11.5, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
+                    {blueprint.disclaimer}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>

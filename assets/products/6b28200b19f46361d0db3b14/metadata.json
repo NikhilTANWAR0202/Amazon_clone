@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b14",
+  "slug": "oneplus-13",
+  "title": "OnePlus 13",
+  "brand": "OnePlus",
+  "modelNumber": "ONEPLUS-13-CPH2653",
+  "category": "Mobiles",
+  "builder": "oneplus_13",
+  "animationType": "phone_turn",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    76.5,
+    8.5,
+    162.9
+  ],
+  "compiledBboxMm": [
+    79.7,
+    14.0,
+    163.0
+  ],
+  "meshes": 14,
+  "trianglesHigh": 1808,
+  "trianglesOptimized": 1808,
+  "trianglesMobile": 1612,
+  "bytesHigh": 41940,
+  "bytesOptimized": 41940,
+  "bytesMobile": 38412,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b14/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b14/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b14/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b14/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b14/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b14/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b14/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b14/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b14/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b14/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b14/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b14/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b14/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b14/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Midnight Ocean Blue",
+      "color": "#203456",
+      "metalness": 0.14,
+      "roughness": 0.62
+    },
+    {
+      "name": "Arctic Dawn Matte",
+      "color": "#EAE8E2",
+      "metalness": 0.12,
+      "roughness": 0.34
+    },
+    {
+      "name": "Black Eclipse",
+      "color": "#222327",
+      "metalness": 0.14,
+      "roughness": 0.42
+    }
+  ]
+}

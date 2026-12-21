@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b25",
+  "slug": "philips-air-fryer-xxl",
+  "title": "Philips Air Fryer XXL",
+  "brand": "Philips",
+  "modelNumber": "PHILIPS-HD9860-XXL",
+  "category": "Kitchen",
+  "builder": "air_fryer",
+  "animationType": "drawer_slide",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    322.0,
+    433.0,
+    316.0
+  ],
+  "compiledBboxMm": [
+    318.7,
+    458.1,
+    304.0
+  ],
+  "meshes": 6,
+  "trianglesHigh": 1708,
+  "trianglesOptimized": 1708,
+  "trianglesMobile": 1344,
+  "bytesHigh": 36580,
+  "bytesOptimized": 36580,
+  "bytesMobile": 30028,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b25/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b25/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b25/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b25/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b25/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b25/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b25/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b25/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b25/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b25/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b25/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b25/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b25/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b25/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Gloss Black & Champagne Trim",
+      "color": "#1D1F22",
+      "metalness": 0.18,
+      "roughness": 0.22
+    },
+    {
+      "name": "Matte Graphite & Silver",
+      "color": "#34373D",
+      "metalness": 0.22,
+      "roughness": 0.36
+    }
+  ]
+}

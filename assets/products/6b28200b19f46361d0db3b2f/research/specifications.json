@@ -1,0 +1,45 @@
+{
+  "productId": "6b28200b19f46361d0db3b2f",
+  "slug": "portable-projector-mini",
+  "title": "Portable Projector Mini",
+  "brand": "ViewSonic",
+  "modelNumber": "VIEWSONIC-M1-MINI",
+  "category": "Electronics",
+  "priceInr": 199,
+  "stock": 45,
+  "dimensionsMm": {
+    "width": 110.0,
+    "depth": 104.0,
+    "height": 27.0,
+    "status": "VERIFIED"
+  },
+  "weight": "300 g (verified)",
+  "materials": [
+    "Compact anodized aluminum & matte polymer pocket chassis",
+    "Multi-element recessed glass LED projection lens",
+    "Perforated acoustic JBL speaker grille + ventilated thermal intake slots",
+    "Swiveling brushed metal kickstand / lens cover arm"
+  ],
+  "colorways": [
+    {
+      "name": "Brushed Silver & Slate",
+      "color": "#C9CDD2",
+      "metalness": 0.65,
+      "roughness": 0.3
+    },
+    {
+      "name": "Midnight Cobalt Plate",
+      "color": "#253D84",
+      "metalness": 0.45,
+      "roughness": 0.34
+    }
+  ],
+  "components": [
+    "110 x 104 x 27 mm ultra-compact pocket cinema chassis",
+    "Front recessed optical projection lens + manual focus wheel",
+    "Integrated folding metal kickstand & side cooling louvers",
+    "Rear HDMI, USB-A, and USB-C power input cluster"
+  ],
+  "animationType": "turntable",
+  "limitations": "Chassis dimensions and weight verified against ViewSonic M1 mini; lens recess and vent pitch reconstructed from product photos."
+}

@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b20",
+  "slug": "nike-air-force-1",
+  "title": "Nike Air Force 1",
+  "brand": "Nike",
+  "modelNumber": "NIKE-AF1-07-LOW",
+  "category": "Fashion",
+  "priceInr": 99,
+  "stock": 120,
+  "dimensionsMm": {
+    "width": 108.0,
+    "depth": 302.0,
+    "height": 118.0,
+    "status": "STANDARD"
+  },
+  "weight": "Approx. 445 g per shoe US10 (est.)",
+  "materials": [
+    "Tumbled full-grain leather upper panels with stitched overlay mudguard",
+    "Thick Air-cushioned rubber cupsole with concentric pivot-circle tread",
+    "Padded textile ankle collar + woven cotton flat laces + metallic AF1 dubrae"
+  ],
+  "colorways": [
+    {
+      "name": "Triple White Leather",
+      "color": "#F1F0EC",
+      "metalness": 0.04,
+      "roughness": 0.48
+    },
+    {
+      "name": "Obsidian Triple Black",
+      "color": "#202124",
+      "metalness": 0.04,
+      "roughness": 0.5
+    },
+    {
+      "name": "White / Cobalt Accent",
+      "color": "#F1F0EC",
+      "metalness": 0.04,
+      "roughness": 0.48
+    }
+  ],
+  "components": [
+    "Sculpted low-top court silhouette (~302 mm outsole length for US 10 / 280 mm foot)",
+    "Chunky sculpted cupsole with recessed heel AIR welt & outsole tread lugs",
+    "Perforated rounded toe box, stitched quarter panels, padded tongue & heel tab",
+    "Criss-crossed flat shoelaces with brushed metal lace dubrae"
+  ],
+  "animationType": "turntable",
+  "limitations": "US 10 foot length (280 mm) verified; external cupsole thickness and upper panel seams reconstructed from official reference photos."
+}

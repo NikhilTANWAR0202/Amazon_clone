@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b27",
+  "slug": "jbl-charge-5-portable-speaker",
+  "title": "JBL Charge 5 Portable Speaker",
+  "brand": "JBL",
+  "modelNumber": "JBL-CHARGE5",
+  "category": "Electronics",
+  "builder": "jbl_speaker",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    223.0,
+    94.0,
+    96.5
+  ],
+  "compiledBboxMm": [
+    226.0,
+    98.0,
+    97.8
+  ],
+  "meshes": 15,
+  "trianglesHigh": 6960,
+  "trianglesOptimized": 6960,
+  "trianglesMobile": 3712,
+  "bytesHigh": 126504,
+  "bytesOptimized": 126504,
+  "bytesMobile": 71828,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b27/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b27/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b27/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b27/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b27/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b27/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b27/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b27/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b27/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b27/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b27/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b27/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b27/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b27/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Black Fabric",
+      "color": "#23252A",
+      "metalness": 0.08,
+      "roughness": 0.82
+    },
+    {
+      "name": "Squad Cobalt Blue",
+      "color": "#1E3C96",
+      "metalness": 0.08,
+      "roughness": 0.8
+    },
+    {
+      "name": "Stone Gray",
+      "color": "#8E9197",
+      "metalness": 0.08,
+      "roughness": 0.84
+    }
+  ]
+}

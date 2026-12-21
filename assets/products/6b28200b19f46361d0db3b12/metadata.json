@@ -1,0 +1,72 @@
+{
+  "productId": "6b28200b19f46361d0db3b12",
+  "slug": "apple-iphone-16-pro",
+  "title": "Apple iPhone 16 Pro",
+  "brand": "Apple",
+  "modelNumber": "APPLE-IPHONE16PRO",
+  "category": "Mobiles",
+  "builder": "iphone_16_pro",
+  "animationType": "phone_turn",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    71.5,
+    8.25,
+    149.6
+  ],
+  "compiledBboxMm": [
+    74.2,
+    14.6,
+    149.7
+  ],
+  "meshes": 19,
+  "trianglesHigh": 1732,
+  "trianglesOptimized": 1732,
+  "trianglesMobile": 1732,
+  "bytesHigh": 39620,
+  "bytesOptimized": 39620,
+  "bytesMobile": 39620,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b12/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b12/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b12/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b12/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b12/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b12/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b12/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b12/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b12/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b12/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b12/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b12/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b12/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b12/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Natural Titanium",
+      "color": "#B6B1A8",
+      "metalness": 0.9,
+      "roughness": 0.24
+    },
+    {
+      "name": "Desert Titanium",
+      "color": "#C7B299",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Black Titanium",
+      "color": "#2B2B2D",
+      "metalness": 0.88,
+      "roughness": 0.26
+    },
+    {
+      "name": "White Titanium",
+      "color": "#ECEAE5",
+      "metalness": 0.82,
+      "roughness": 0.22
+    }
+  ]
+}

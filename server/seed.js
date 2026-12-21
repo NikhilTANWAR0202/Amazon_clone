@@ -1,10 +1,29 @@
 import 'dotenv/config'
 import bcrypt from 'bcryptjs'
+import fs from 'fs'
 import mongoose from 'mongoose'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import productsData from './data/products.js'
 import Product from './models/Product.js'
 import User from './models/User.js'
 import { inferCategoryFromTitle } from './utils/categoryHelper.js'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const MANIFEST_PATH = path.resolve(__dirname, '../assets/products/library_manifest.json')
+
+let MANIFEST_BY_SLUG = new Map()
+try {
+  if (fs.existsSync(MANIFEST_PATH)) {
+    const arr = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'))
+    for (const entry of arr) {
+      MANIFEST_BY_SLUG.set(entry.slug, entry)
+    }
+  }
+} catch {
+  // manifest optional in minimal test setups
+}
 
 const slugifyTitle = (title = 'product') =>
   String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -21,89 +40,38 @@ const getImageUrl = (value, title) => {
   return localStudio
 }
 
-const MODEL_CATALOG = [
-  {
-    match: /headphone|wh-1000|bose quiet|airpods max|beats/i,
-    model3d: {
-      modelUrl: '/models/headphones.glb',
-      posterUrl: '/models/posters/headphones.png',
-      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
-      scale: 7.8,
-      cameraPosition: [0.95, 0.35, 3.0],
-      variants: [
-        { name: 'Black', color: '#1F2022', metalness: 0.08, roughness: 0.48 },
-        { name: 'Platinum Silver', color: '#D8D4CC', metalness: 0.14, roughness: 0.44 },
-        { name: 'Midnight Blue', color: '#243248', metalness: 0.10, roughness: 0.48 }
-      ]
-    }
-  },
-  {
-    match: /watch|smartwatch|fitbit|garmin/i,
-    model3d: {
-      modelUrl: '/models/smartwatch.glb',
-      posterUrl: '/models/posters/smartwatch.png',
-      label: 'Interactive 3D Concept Model',
-      scale: 12.5,
-      cameraPosition: [0, 1.35, 2.8],
-      variants: [
-        { name: 'Natural Titanium', color: '#C2C4C8', metalness: 0.90, roughness: 0.20 },
-        { name: 'Slate Titanium', color: '#2E3138', metalness: 0.88, roughness: 0.24 },
-        { name: 'Cobalt Edition', color: '#1F3FB0', metalness: 0.65, roughness: 0.26 }
-      ]
-    }
-  },
-  {
-    match: /macbook|laptop|thinkpad|xps|zenbook|pavilion/i,
-    model3d: {
-      modelUrl: '/models/laptop.glb',
-      posterUrl: '/models/posters/laptop.png',
-      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
-      scale: 4.9,
-      cameraPosition: [0.6, 1.1, 3.1],
-      variants: [
-        { name: 'Sky Blue', color: '#C6D5E3', metalness: 0.88, roughness: 0.24 },
-        { name: 'Midnight', color: '#272E3C', metalness: 0.84, roughness: 0.26 },
-        { name: 'Starlight', color: '#E5DEC9', metalness: 0.88, roughness: 0.24 },
-        { name: 'Silver', color: '#D8D9DB', metalness: 0.90, roughness: 0.22 }
-      ]
-    }
-  },
-  {
-    match: /speaker|echo|soundlink|homepod|jbl/i,
-    model3d: {
-      modelUrl: '/models/speaker.glb',
-      posterUrl: '/models/posters/speaker.png',
-      label: 'Interactive 3D Concept Model',
-      scale: 8.6,
-      cameraPosition: [0, 0.85, 3.1],
-      variants: [
-        { name: 'Graphite Fabric', color: '#282A2F', metalness: 0.08, roughness: 0.84 },
-        { name: 'Stone Gray', color: '#8A8D93', metalness: 0.08, roughness: 0.86 },
-        { name: 'Cobalt Blue', color: '#1F3FB0', metalness: 0.12, roughness: 0.80 }
-      ]
-    }
-  },
-  {
-    match: /iphone|galaxy|pixel|smartphone|oneplus|phone/i,
-    model3d: {
-      modelUrl: '/models/smartphone.glb',
-      posterUrl: '/models/posters/smartphone.png',
-      label: 'Blueprint-Rebuilt 3D Model (Khronos 3DC 1:1m)',
-      scale: 10.2,
-      cameraPosition: [1.6, 0.55, 2.7],
-      variants: [
-        { name: 'Natural Titanium', color: '#B6B1A8', metalness: 0.90, roughness: 0.24 },
-        { name: 'Desert Titanium', color: '#C7B299', metalness: 0.88, roughness: 0.24 },
-        { name: 'Black Titanium', color: '#2B2B2D', metalness: 0.88, roughness: 0.26 },
-        { name: 'White Titanium', color: '#ECEAE5', metalness: 0.82, roughness: 0.22 }
-      ]
-    }
-  }
-]
-
 const matchModel3d = (title = '') => {
-  const hit = MODEL_CATALOG.find((entry) => entry.match.test(title))
-  return hit ? hit.model3d : undefined
+  // Strictly 1-to-1 by verified product slug from assets/products/library_manifest.json — ZERO fallback guesses!
+  const entry = MANIFEST_BY_SLUG.get(slugifyTitle(title))
+  if (!entry) return undefined
+  return {
+    modelUrl: entry.urls.modelOptimized,
+    mobileModelUrl: entry.urls.modelMobile,
+    highModelUrl: entry.urls.modelHigh,
+    posterUrl: entry.urls.renderPerspective,
+    blueprintUrl: entry.urls.blueprintComplete,
+    blueprints: { ...entry.urls.blueprints, complete: entry.urls.blueprintComplete },
+    renders: {
+      front: entry.urls.renderFront,
+      rear: entry.urls.renderRear,
+      side: entry.urls.renderSide,
+      perspective: entry.urls.renderPerspective
+    },
+    label: `NOVORA Verified 3D Model (${entry.dimensionStatus} · 1:1m)`,
+    modelNumber: entry.modelNumber,
+    animationType: entry.animationType,
+    dimensionsMm: entry.targetDimsMm,
+    compiledBboxMm: entry.compiledBboxMm,
+    dimensionStatus: entry.dimensionStatus,
+    trianglesHigh: entry.trianglesHigh,
+    bytesOptimized: entry.bytesOptimized,
+    bytesMobile: entry.bytesMobile,
+    mappingVerified: true,
+    scale: 1.0,
+    modelRotation: [0, 0, 0],
+    cameraPosition: [2.1, 0.9, 3.8],
+    variants: entry.colorways || []
+  }
 }
 
 const normalizeProduct = (payload) => {

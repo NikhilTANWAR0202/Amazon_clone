@@ -1,0 +1,52 @@
+{
+  "productId": "6b28200b19f46361d0db3b17",
+  "slug": "hp-pavilion-15-laptop",
+  "title": "HP Pavilion 15 Laptop",
+  "brand": "HP",
+  "modelNumber": "HP-PAVILION-15-EG",
+  "category": "Laptops",
+  "priceInr": 749,
+  "stock": 55,
+  "dimensionsMm": {
+    "width": 360.2,
+    "depth": 234.0,
+    "height": 17.9,
+    "status": "VERIFIED"
+  },
+  "weight": "1.75 kg (verified)",
+  "materials": [
+    "Sandblasted natural silver aluminum keyboard deck with tapered wedge profile",
+    "Full-size island keyboard WITH dedicated right-side numeric keypad",
+    "Micro-edge 15.6-inch FHD anti-glare display with centered webcam & dual mics",
+    "Top B&O geometric acoustic speaker bar above keyboard"
+  ],
+  "colorways": [
+    {
+      "name": "Natural Silver",
+      "color": "#D4D7DC",
+      "metalness": 0.8,
+      "roughness": 0.28
+    },
+    {
+      "name": "Fog Blue Aluminum",
+      "color": "#7F94AD",
+      "metalness": 0.74,
+      "roughness": 0.3
+    },
+    {
+      "name": "Warm Gold Silver",
+      "color": "#DDD5C6",
+      "metalness": 0.78,
+      "roughness": 0.28
+    }
+  ],
+  "components": [
+    "360.2 x 234.0 x 17.9 mm full-width 15.6-inch tapered chassis",
+    "Dedicated right-side numeric keypad + slightly off-center wide trackpad",
+    "Upper horizontal B&O perforated speaker strip + rear lift-hinge lip",
+    "Side HDMI 2.1, 2x SuperSpeed USB-A, USB-C, AC pin & 3.5 mm audio jack",
+    "Articulated 15.6-inch hinged display (live open/close animation)"
+  ],
+  "animationType": "laptop_hinge",
+  "limitations": "Outer dimensions, numpad layout, and I/O port grouping verified against HP Pavilion 15 specifications."
+}

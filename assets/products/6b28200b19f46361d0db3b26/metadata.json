@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b26",
+  "slug": "amazon-echo-dot",
+  "title": "Amazon Echo Dot",
+  "brand": "Amazon",
+  "modelNumber": "ECHO-DOT-5TH",
+  "category": "Electronics",
+  "builder": "echo_dot",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    100.0,
+    100.0,
+    89.0
+  ],
+  "compiledBboxMm": [
+    100.0,
+    100.0,
+    96.2
+  ],
+  "meshes": 8,
+  "trianglesHigh": 5160,
+  "trianglesOptimized": 5160,
+  "trianglesMobile": 2502,
+  "bytesHigh": 98712,
+  "bytesOptimized": 98712,
+  "bytesMobile": 50856,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b26/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b26/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b26/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b26/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b26/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b26/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b26/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b26/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b26/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b26/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b26/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b26/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b26/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b26/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Charcoal Fabric",
+      "color": "#2C2F36",
+      "metalness": 0.04,
+      "roughness": 0.88
+    },
+    {
+      "name": "Glacier White",
+      "color": "#E4E3DF",
+      "metalness": 0.04,
+      "roughness": 0.86
+    },
+    {
+      "name": "Deep Sea Blue",
+      "color": "#233658",
+      "metalness": 0.04,
+      "roughness": 0.86
+    }
+  ]
+}

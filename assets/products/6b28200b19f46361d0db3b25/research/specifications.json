@@ -1,0 +1,44 @@
+{
+  "productId": "6b28200b19f46361d0db3b25",
+  "slug": "philips-air-fryer-xxl",
+  "title": "Philips Air Fryer XXL",
+  "brand": "Philips",
+  "modelNumber": "PHILIPS-HD9860-XXL",
+  "category": "Kitchen",
+  "priceInr": 199,
+  "stock": 90,
+  "dimensionsMm": {
+    "width": 322.0,
+    "depth": 433.0,
+    "height": 316.0,
+    "status": "VERIFIED"
+  },
+  "weight": "8.0 kg (verified)",
+  "materials": [
+    "Sculpted gloss & matte heat-resistant black polymer dome housing",
+    "Slanted dark glass digital Smart Sensing control fascia + chrome rotary dial",
+    "Pull-out QuickClean mesh cooking drawer with ergonomic cool-touch handle"
+  ],
+  "colorways": [
+    {
+      "name": "Gloss Black & Champagne Trim",
+      "color": "#1D1F22",
+      "metalness": 0.18,
+      "roughness": 0.22
+    },
+    {
+      "name": "Matte Graphite & Silver",
+      "color": "#34373D",
+      "metalness": 0.22,
+      "roughness": 0.36
+    }
+  ],
+  "components": [
+    "433 x 322 x 316 mm contoured family-size XXL appliance body",
+    "Animated pull-out front crisping basket drawer with ergonomic arched handle",
+    "Angled top digital LED fascia + precision chrome rotary control knob",
+    "Rear hot-air exhaust louvers & cord-storage heel"
+  ],
+  "animationType": "drawer_slide",
+  "limitations": "Verified exterior L x W x H from Philips India; internal heating coil omitted."
+}

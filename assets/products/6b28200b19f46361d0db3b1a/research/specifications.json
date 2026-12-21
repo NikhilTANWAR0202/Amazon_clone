@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b1a",
+  "slug": "playstation-5-console",
+  "title": "PlayStation 5 Console",
+  "brand": "Sony",
+  "modelNumber": "SONY-PS5-CFI1200",
+  "category": "Gaming",
+  "priceInr": 499,
+  "stock": 18,
+  "dimensionsMm": {
+    "width": 104.0,
+    "depth": 260.0,
+    "height": 390.0,
+    "status": "VERIFIED"
+  },
+  "weight": "3.9 kg (verified)",
+  "materials": [
+    "Sculpted flared matte-white outer side faceplates with tapered upper fins",
+    "Curved piano-gloss obsidian center thermal core with dual vent louvers",
+    "Subtle internal cobalt-blue LED accent strip along upper intake",
+    "Circular matte-black vertical base pedestal"
+  ],
+  "colorways": [
+    {
+      "name": "Glacier White & Gloss Core",
+      "color": "#ECECE8",
+      "metalness": 0.04,
+      "roughness": 0.36
+    },
+    {
+      "name": "Midnight Black Plates",
+      "color": "#1E2024",
+      "metalness": 0.06,
+      "roughness": 0.42
+    },
+    {
+      "name": "Cobalt Blue Plates",
+      "color": "#1F3FB0",
+      "metalness": 0.08,
+      "roughness": 0.38
+    }
+  ],
+  "components": [
+    "390 x 260 x 104 mm vertical sculptural console tower",
+    "Curved twin asymmetric wing faceplates with subtle optical disc-drive contour",
+    "Front USB-C, USB-A, Power & Eject tactile buttons along center core",
+    "Rear exhaust grille + HDMI 2.1, Ethernet, 2x USB-A, AC power ports"
+  ],
+  "animationType": "turntable",
+  "limitations": "Overall tower dimensions verified; organic faceplate wing curvature sculpted faithfully from Sony multi-view imagery."
+}

@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b1f",
+  "slug": "adidas-essentials-hoodie",
+  "title": "Adidas Essentials Hoodie",
+  "brand": "Adidas",
+  "modelNumber": "ADIDAS-ESS-FLEECE-M",
+  "category": "Fashion",
+  "priceInr": 69,
+  "stock": 140,
+  "dimensionsMm": {
+    "width": 578.0,
+    "depth": 195.0,
+    "height": 743.0,
+    "status": "STANDARD"
+  },
+  "weight": "Approx. 520 g cotton fleece (est.)",
+  "materials": [
+    "Heavyweight brushed French terry cotton fleece with organic drape folds",
+    "2x2 ribbed knit waist hem and tapered wrist cuffs",
+    "Double-lined contoured hood with metal eyelets & woven cotton drawstrings",
+    "Stitched front kangaroo pocket with angled hand openings"
+  ],
+  "colorways": [
+    {
+      "name": "Heather Charcoal",
+      "color": "#2F3238",
+      "metalness": 0.01,
+      "roughness": 0.92
+    },
+    {
+      "name": "Collegiate Cobalt",
+      "color": "#1F3FB0",
+      "metalness": 0.01,
+      "roughness": 0.92
+    },
+    {
+      "name": "Warm Oat Fleece",
+      "color": "#DBD4C7",
+      "metalness": 0.01,
+      "roughness": 0.94
+    }
+  ],
+  "components": [
+    "Full 3D sculptural torso volume (Men's M: 743 mm L x 578 mm chest)",
+    "Natural shoulder seams, sculpted slightly draped sleeves & ribbed cuffs",
+    "Double-layered structured hood with knotted aglet drawstrings",
+    "Front stitched kangaroo pouch pocket + subtle triple sleeve stripe accent"
+  ],
+  "animationType": "cloth_sway",
+  "limitations": "Garment flat-lay length & chest match standard Men's Medium fleece sizing; 3D volumetric drape depth sculpted organically in Blender."
+}

@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b13",
+  "slug": "samsung-galaxy-s25-ultra",
+  "title": "Samsung Galaxy S25 Ultra",
+  "brand": "Samsung",
+  "modelNumber": "SM-S938B",
+  "category": "Mobiles",
+  "builder": "galaxy_s25_ultra",
+  "animationType": "phone_turn",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    77.6,
+    8.2,
+    162.8
+  ],
+  "compiledBboxMm": [
+    78.9,
+    13.4,
+    163.1
+  ],
+  "meshes": 19,
+  "trianglesHigh": 1508,
+  "trianglesOptimized": 1508,
+  "trianglesMobile": 1508,
+  "bytesHigh": 37820,
+  "bytesOptimized": 37820,
+  "bytesMobile": 37820,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b13/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b13/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b13/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b13/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b13/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b13/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b13/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b13/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b13/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b13/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b13/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b13/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b13/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b13/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Titanium Silverblue",
+      "color": "#C2CBD6",
+      "metalness": 0.86,
+      "roughness": 0.26
+    },
+    {
+      "name": "Titanium Black",
+      "color": "#242529",
+      "metalness": 0.86,
+      "roughness": 0.28
+    },
+    {
+      "name": "Titanium Gray",
+      "color": "#A6A39B",
+      "metalness": 0.88,
+      "roughness": 0.24
+    }
+  ]
+}

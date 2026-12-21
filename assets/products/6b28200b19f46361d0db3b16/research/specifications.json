@@ -1,0 +1,46 @@
+{
+  "productId": "6b28200b19f46361d0db3b16",
+  "slug": "dell-xps-15-laptop",
+  "title": "Dell XPS 15 Laptop",
+  "brand": "Dell",
+  "modelNumber": "DELL-XPS-15-9530",
+  "category": "Laptops",
+  "priceInr": 1449,
+  "stock": 29,
+  "dimensionsMm": {
+    "width": 344.7,
+    "depth": 230.1,
+    "height": 18.0,
+    "status": "VERIFIED"
+  },
+  "weight": "1.86 kg (verified)",
+  "materials": [
+    "CNC machined Platinum Silver aluminum lid & diamond-cut chamfered sidewalls",
+    "Woven matte black carbon-fiber composite palmrest & deck",
+    "Dual flanking perforated top-firing quad-speaker grilles beside keyboard",
+    "4-sided InfinityEdge ultra-thin bezel 15.6-inch OLED display"
+  ],
+  "colorways": [
+    {
+      "name": "Platinum Silver & Carbon",
+      "color": "#C9CDD2",
+      "metalness": 0.88,
+      "roughness": 0.24
+    },
+    {
+      "name": "Graphite CNC Aluminum",
+      "color": "#3C3F46",
+      "metalness": 0.86,
+      "roughness": 0.26
+    }
+  ],
+  "components": [
+    "344.7 x 230.1 x 18.0 mm precision CNC chassis (distinct from MacBook Air M4)",
+    "Carbon-fiber black interior deck + twin flanking top-firing speaker grilles",
+    "Large precision glass touchpad + edge-to-edge backlit key deck",
+    "Left 2x Thunderbolt 4 + Right USB-C, full-size SD card reader & 3.5 mm jack",
+    "Articulated 15.6-inch InfinityEdge hinged display (live open/close animation)"
+  ],
+  "animationType": "laptop_hinge",
+  "limitations": "Outer chassis dimensions, weight, carbon deck, and port array verified against Dell XPS 15 9530 specs."
+}

@@ -1,0 +1,44 @@
+{
+  "productId": "6b28200b19f46361d0db3b29",
+  "slug": "wireless-charging-pad",
+  "title": "Wireless Charging Pad",
+  "brand": "Anker",
+  "modelNumber": "ANKER-POWERWAVE-313",
+  "category": "Electronics",
+  "priceInr": 29,
+  "stock": 420,
+  "dimensionsMm": {
+    "width": 96.0,
+    "depth": 96.0,
+    "height": 12.2,
+    "status": "VERIFIED"
+  },
+  "weight": "74 g (verified)",
+  "materials": [
+    "Ultra-slim beveled anodized aluminum perimeter ring",
+    "Non-slip matte silicone top Qi coil charging pad with subtle grip ring",
+    "Rear USB-C input port + front subtle cobalt status LED pinhole"
+  ],
+  "colorways": [
+    {
+      "name": "Matte Black",
+      "color": "#222428",
+      "metalness": 0.16,
+      "roughness": 0.54
+    },
+    {
+      "name": "Chalk White",
+      "color": "#E6E4DE",
+      "metalness": 0.12,
+      "roughness": 0.5
+    }
+  ],
+  "components": [
+    "96 x 96 x 12.2 mm low-profile circular charging puck",
+    "Raised anti-slip elastomeric charging ring on upper deck",
+    "Recessed rear USB-C input + perimeter thermal vent channel",
+    "Bottom silicone grip ring & certification emblem recess"
+  ],
+  "animationType": "turntable",
+  "limitations": "Outer diameter and low-profile thickness verified against Anker 313 / PowerWave pad line."
+}

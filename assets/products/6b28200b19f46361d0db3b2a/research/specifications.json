@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b2a",
+  "slug": "noise-cancelling-earbuds",
+  "title": "Noise Cancelling Earbuds",
+  "brand": "SoundPro",
+  "modelNumber": "SOUNDPRO-ANC-TWS",
+  "category": "Electronics",
+  "priceInr": 79,
+  "stock": 260,
+  "dimensionsMm": {
+    "width": 62.0,
+    "depth": 26.0,
+    "height": 48.0,
+    "status": "ESTIMATED"
+  },
+  "weight": "Approx. 52 g w/ case (est.)",
+  "materials": [
+    "Glossy pebble-contoured polycarbonate charging case with metallic hinge",
+    "Dual ergonomic stem-style ANC earbuds with soft silicone ear tips",
+    "Brushed metallic charging contacts & front LED status pinhole"
+  ],
+  "colorways": [
+    {
+      "name": "Ceramic White",
+      "color": "#EEECE6",
+      "metalness": 0.08,
+      "roughness": 0.18
+    },
+    {
+      "name": "Obsidian Matte",
+      "color": "#232529",
+      "metalness": 0.1,
+      "roughness": 0.42
+    },
+    {
+      "name": "Cobalt Slate",
+      "color": "#263B7A",
+      "metalness": 0.14,
+      "roughness": 0.36
+    }
+  ],
+  "components": [
+    "Pebble charging case (~62 x 48 x 26 mm est.) with articulated hinged top lid",
+    "Left & right in-ear ANC earbuds seated inside molded magnetic cradles",
+    "Soft tapered silicone acoustic ear tips + outer touch stems",
+    "Bottom USB-C charging port + rear pairing button"
+  ],
+  "animationType": "case_lid",
+  "limitations": "Catalog brand 'SoundPro' is a demonstration store brand; outer dimensions (~62 x 48 x 26 mm) are clearly labeled modeling estimates."
+}

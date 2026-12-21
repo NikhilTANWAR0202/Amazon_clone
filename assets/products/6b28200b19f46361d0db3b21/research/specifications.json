@@ -1,0 +1,50 @@
+{
+  "productId": "6b28200b19f46361d0db3b21",
+  "slug": "kindle-paperwhite",
+  "title": "Kindle Paperwhite",
+  "brand": "Amazon",
+  "modelNumber": "KINDLE-PW-12TH",
+  "category": "Books",
+  "priceInr": 139,
+  "stock": 125,
+  "dimensionsMm": {
+    "width": 117.0,
+    "depth": 8.2,
+    "height": 169.0,
+    "status": "VERIFIED"
+  },
+  "weight": "211 g (verified)",
+  "materials": [
+    "Glare-free matte E-Ink Carta flush glass front",
+    "Soft-touch matte recycled polymer rear grip shell",
+    "Recessed bottom USB-C port & flush power button"
+  ],
+  "colorways": [
+    {
+      "name": "Black Soft-Touch",
+      "color": "#222428",
+      "metalness": 0.06,
+      "roughness": 0.62
+    },
+    {
+      "name": "Metallic Jade",
+      "color": "#4A665B",
+      "metalness": 0.35,
+      "roughness": 0.42
+    },
+    {
+      "name": "Raspberry",
+      "color": "#8E3A4A",
+      "metalness": 0.3,
+      "roughness": 0.45
+    }
+  ],
+  "components": [
+    "7-inch glare-free matte E-Ink display with subtle asymmetric chin bezel",
+    "Flush front laminated glass edge",
+    "Curved matte grip rear shell",
+    "Bottom edge USB-C charging port, status LED & tactile power button"
+  ],
+  "animationType": "turntable",
+  "limitations": "Outer height, width, and thickness verified; screen corner radii and bezel inset reconstructed from official photographs."
+}

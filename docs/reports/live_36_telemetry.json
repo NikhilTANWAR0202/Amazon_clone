@@ -1,0 +1,421 @@
+{
+  "totalProductsVerified": 36,
+  "strict1to1Count": 36,
+  "mismatchCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "desktopArchivePerf": {
+    "fps": 60.7,
+    "heapMB": 13
+  },
+  "desktopInspectPerf": {
+    "fps": 60.6,
+    "heapMB": 23
+  },
+  "mobileInspectPerf": {
+    "fps": 60.6,
+    "heapMB": 16
+  },
+  "mobileLodUrlsLoaded": [
+    "http://localhost:5005/assets/products/6b28200b19f46361d0db3b18/models/product-mobile.glb"
+  ],
+  "adminConsoleVerified": true,
+  "products": [
+    {
+      "productId": "6b28200b19f46361d0db3b22",
+      "title": "Fiction Best Seller Novel",
+      "category": "Books",
+      "loadMs": 1440,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 22360,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b21",
+      "title": "Kindle Paperwhite",
+      "category": "Books",
+      "loadMs": 1435,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 20164,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b26",
+      "title": "Amazon Echo Dot",
+      "category": "Electronics",
+      "loadMs": 1427,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 98712,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1c",
+      "title": "Apple Watch Series 10",
+      "category": "Electronics",
+      "loadMs": 1431,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 48672,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1e",
+      "title": "Canon EOS Pro Mirrorless Camera",
+      "category": "Electronics",
+      "loadMs": 1437,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 100068,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b27",
+      "title": "JBL Charge 5 Portable Speaker",
+      "category": "Electronics",
+      "loadMs": 1436,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 126504,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1b",
+      "title": "Logitech MX Master 3S Mouse",
+      "category": "Electronics",
+      "loadMs": 1445,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 51176,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2a",
+      "title": "Noise Cancelling Earbuds",
+      "category": "Electronics",
+      "loadMs": 1436,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 81344,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2f",
+      "title": "Portable Projector Mini",
+      "category": "Electronics",
+      "loadMs": 1435,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 42056,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1d",
+      "title": "Samsung 55-inch QLED Smart TV",
+      "category": "Electronics",
+      "loadMs": 1434,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 19852,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2b",
+      "title": "Smartwatch Series 8",
+      "category": "Electronics",
+      "loadMs": 1439,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 88848,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b18",
+      "title": "Sony WH-1000XM6 Wireless Headphones",
+      "category": "Electronics",
+      "loadMs": 1477,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 153732,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b29",
+      "title": "Wireless Charging Pad",
+      "category": "Electronics",
+      "loadMs": 1450,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 66988,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1f",
+      "title": "Adidas Essentials Hoodie",
+      "category": "Fashion",
+      "loadMs": 1433,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 197300,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b34",
+      "title": "Men Formal Shirt Slim Fit",
+      "category": "Fashion",
+      "loadMs": 1460,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 95044,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b20",
+      "title": "Nike Air Force 1",
+      "category": "Fashion",
+      "loadMs": 1055,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 91088,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b35",
+      "title": "Women Classic Handbag",
+      "category": "Fashion",
+      "loadMs": 1450,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 69076,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b1a",
+      "title": "PlayStation 5 Console",
+      "category": "Gaming",
+      "loadMs": 1428,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 35188,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b28",
+      "title": "Razer DeathAdder V3 Pro",
+      "category": "Gaming",
+      "loadMs": 1435,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 120244,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b19",
+      "title": "Sony PlayStation DualSense Controller",
+      "category": "Gaming",
+      "loadMs": 1445,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 66704,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b30",
+      "title": "Desk Lamp with USB",
+      "category": "Home",
+      "loadMs": 1438,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 33152,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b31",
+      "title": "Himalayan Salt Lamp",
+      "category": "Home",
+      "loadMs": 1444,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 20364,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b33",
+      "title": "Memory Foam Pillow",
+      "category": "Home",
+      "loadMs": 1461,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 111912,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b24",
+      "title": "Breville Espresso Machine",
+      "category": "Kitchen",
+      "loadMs": 1458,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 49740,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b23",
+      "title": "KitchenAid Stand Mixer",
+      "category": "Kitchen",
+      "loadMs": 1435,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 51648,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b25",
+      "title": "Philips Air Fryer XXL",
+      "category": "Kitchen",
+      "loadMs": 1447,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 36580,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b32",
+      "title": "Portable Blender",
+      "category": "Kitchen",
+      "loadMs": 1440,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 41320,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b16",
+      "title": "Dell XPS 15 Laptop",
+      "category": "Laptops",
+      "loadMs": 1433,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 44408,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b17",
+      "title": "HP Pavilion 15 Laptop",
+      "category": "Laptops",
+      "loadMs": 1450,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 52212,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b15",
+      "title": "MacBook Air M4",
+      "category": "Laptops",
+      "loadMs": 1435,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 46352,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b12",
+      "title": "Apple iPhone 16 Pro",
+      "category": "Mobiles",
+      "loadMs": 1434,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 39620,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b14",
+      "title": "OnePlus 13",
+      "category": "Mobiles",
+      "loadMs": 1445,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 41940,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b13",
+      "title": "Samsung Galaxy S25 Ultra",
+      "category": "Mobiles",
+      "loadMs": 1448,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 37820,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2c",
+      "title": "Road Bike Helmet",
+      "category": "Sports",
+      "loadMs": 1427,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 89028,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2e",
+      "title": "Running Socks 6-pack",
+      "category": "Sports",
+      "loadMs": 1420,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 49392,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    },
+    {
+      "productId": "6b28200b19f46361d0db3b2d",
+      "title": "The Complete Yoga Mat",
+      "category": "Sports",
+      "loadMs": 1454,
+      "strictSelfMapped": true,
+      "glbLoaded": true,
+      "glbBytes": 129784,
+      "contentType": "model/gltf-binary",
+      "liveBlueprintCaptured": true
+    }
+  ]
+}

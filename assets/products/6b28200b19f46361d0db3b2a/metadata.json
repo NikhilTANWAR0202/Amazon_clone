@@ -1,0 +1,66 @@
+{
+  "productId": "6b28200b19f46361d0db3b2a",
+  "slug": "noise-cancelling-earbuds",
+  "title": "Noise Cancelling Earbuds",
+  "brand": "SoundPro",
+  "modelNumber": "SOUNDPRO-ANC-TWS",
+  "category": "Electronics",
+  "builder": "anc_earbuds",
+  "animationType": "case_lid",
+  "dimensionStatus": "ESTIMATED",
+  "targetDimsMm": [
+    62.0,
+    26.0,
+    48.0
+  ],
+  "compiledBboxMm": [
+    61.3,
+    39.7,
+    58.6
+  ],
+  "meshes": 13,
+  "trianglesHigh": 4252,
+  "trianglesOptimized": 4252,
+  "trianglesMobile": 3200,
+  "bytesHigh": 81344,
+  "bytesOptimized": 81344,
+  "bytesMobile": 69448,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b2a/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b2a/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b2a/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b2a/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b2a/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b2a/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b2a/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b2a/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Ceramic White",
+      "color": "#EEECE6",
+      "metalness": 0.08,
+      "roughness": 0.18
+    },
+    {
+      "name": "Obsidian Matte",
+      "color": "#232529",
+      "metalness": 0.1,
+      "roughness": 0.42
+    },
+    {
+      "name": "Cobalt Slate",
+      "color": "#263B7A",
+      "metalness": 0.14,
+      "roughness": 0.36
+    }
+  ]
+}

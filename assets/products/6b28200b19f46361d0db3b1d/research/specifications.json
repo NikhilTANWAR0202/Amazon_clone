@@ -1,0 +1,44 @@
+{
+  "productId": "6b28200b19f46361d0db3b1d",
+  "slug": "samsung-55-inch-qled-smart-tv",
+  "title": "Samsung 55-inch QLED Smart TV",
+  "brand": "Samsung",
+  "modelNumber": "SAMSUNG-Q60D-55",
+  "category": "Electronics",
+  "priceInr": 899,
+  "stock": 34,
+  "dimensionsMm": {
+    "width": 1232.1,
+    "depth": 249.1,
+    "height": 773.8,
+    "status": "VERIFIED"
+  },
+  "weight": "15.5 kg w/ stand (verified)",
+  "materials": [
+    "Ultra-thin 25.7 mm AirSlim matte rear textured chassis",
+    "3-sided near-bezeless QLED glass display panel",
+    "Die-cast dark titanium adjustable blade stand feet"
+  ],
+  "colorways": [
+    {
+      "name": "Titan Gray AirSlim",
+      "color": "#2C2E33",
+      "metalness": 0.52,
+      "roughness": 0.32
+    },
+    {
+      "name": "Brushed Silver Bezel",
+      "color": "#9FA4AD",
+      "metalness": 0.72,
+      "roughness": 0.26
+    }
+  ],
+  "components": [
+    "1232.1 x 708.3 x 25.7 mm panel (773.8 mm H x 249.1 mm D with stand)",
+    "55-inch 16:9 QLED anti-glare display surface",
+    "Rear molded VESA 200x200 mounting bosses + side recessed HDMI/USB I/O bay",
+    "Twin sleek angled stand blades with cable-management channels"
+  ],
+  "animationType": "turntable",
+  "limitations": "Verified panel & stand outer dimensions; rear recessed port layout simplified to visible external geometry."
+}

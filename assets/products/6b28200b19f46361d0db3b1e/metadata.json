@@ -1,0 +1,60 @@
+{
+  "productId": "6b28200b19f46361d0db3b1e",
+  "slug": "canon-eos-pro-mirrorless-camera",
+  "title": "Canon EOS Pro Mirrorless Camera",
+  "brand": "Canon",
+  "modelNumber": "CANON-EOS-R5-CLASS",
+  "category": "Electronics",
+  "builder": "mirrorless_camera",
+  "animationType": "turntable",
+  "dimensionStatus": "VERIFIED",
+  "targetDimsMm": [
+    138.5,
+    148.0,
+    97.5
+  ],
+  "compiledBboxMm": [
+    144.0,
+    154.0,
+    105.0
+  ],
+  "meshes": 15,
+  "trianglesHigh": 5092,
+  "trianglesOptimized": 5092,
+  "trianglesMobile": 2836,
+  "bytesHigh": 100068,
+  "bytesOptimized": 100068,
+  "bytesMobile": 63788,
+  "urls": {
+    "modelHigh": "/assets/products/6b28200b19f46361d0db3b1e/models/product-high.glb",
+    "modelOptimized": "/assets/products/6b28200b19f46361d0db3b1e/models/product-optimized.glb",
+    "modelMobile": "/assets/products/6b28200b19f46361d0db3b1e/models/product-mobile.glb",
+    "renderFront": "/assets/products/6b28200b19f46361d0db3b1e/renders/front.webp",
+    "renderRear": "/assets/products/6b28200b19f46361d0db3b1e/renders/rear.webp",
+    "renderSide": "/assets/products/6b28200b19f46361d0db3b1e/renders/side.webp",
+    "renderPerspective": "/assets/products/6b28200b19f46361d0db3b1e/renders/perspective.webp",
+    "blueprintComplete": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/complete-blueprint.svg",
+    "blueprints": {
+      "front": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/front.svg",
+      "rear": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/rear.svg",
+      "left": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/left.svg",
+      "right": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/right.svg",
+      "top": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/top.svg",
+      "bottom": "/assets/products/6b28200b19f46361d0db3b1e/blueprints/bottom.svg"
+    }
+  },
+  "colorways": [
+    {
+      "name": "Magnesium Black",
+      "color": "#1E1F23",
+      "metalness": 0.32,
+      "roughness": 0.44
+    },
+    {
+      "name": "Graphite Pro",
+      "color": "#34373F",
+      "metalness": 0.42,
+      "roughness": 0.38
+    }
+  ]
+}

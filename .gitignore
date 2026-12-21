@@ -13,3 +13,7 @@ authcookie.txt
 *.log
 *.zip
 *.mp4
+
+*.blend1
+__pycache__/
+*.pyc

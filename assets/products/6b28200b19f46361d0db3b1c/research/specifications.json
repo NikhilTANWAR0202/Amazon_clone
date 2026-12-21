@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b1c",
+  "slug": "apple-watch-series-10",
+  "title": "Apple Watch Series 10",
+  "brand": "Apple",
+  "modelNumber": "APPLE-WATCH-S10-46",
+  "category": "Electronics",
+  "priceInr": 399,
+  "stock": 68,
+  "dimensionsMm": {
+    "width": 39.0,
+    "depth": 9.7,
+    "height": 46.0,
+    "status": "VERIFIED"
+  },
+  "weight": "36.4 g case (verified)",
+  "materials": [
+    "Curved wide-angle Ion-X / Sapphire OLED display glass",
+    "Ultra-thin 9.7 mm CNC aluminum / titanium sculpted case",
+    "Soft fluoroelastomer sport band loop with tuck-and-pin clasp",
+    "Rear ceramic optical heart-rate sensor dome"
+  ],
+  "colorways": [
+    {
+      "name": "Jet Black Aluminum",
+      "color": "#191A1E",
+      "metalness": 0.92,
+      "roughness": 0.14
+    },
+    {
+      "name": "Silver Aluminum",
+      "color": "#D4D6DA",
+      "metalness": 0.9,
+      "roughness": 0.22
+    },
+    {
+      "name": "Rose Gold Aluminum",
+      "color": "#D8B9A8",
+      "metalness": 0.88,
+      "roughness": 0.22
+    }
+  ],
+  "components": [
+    "46 x 39 x 9.7 mm rounded rectangular watch case",
+    "Knurled Digital Crown + flush Side Button on right edge",
+    "Speaker grille vents on left edge + rear optical sensor array",
+    "Contoured sport strap loop wrapping naturally below lugs"
+  ],
+  "animationType": "watch_turn",
+  "limitations": "Case outer dimensions verified; strap curvature and lug seam reconstructed from official Apple photography."
+}

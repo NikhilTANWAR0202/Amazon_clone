@@ -1,0 +1,56 @@
+{
+  "productId": "6b28200b19f46361d0db3b23",
+  "slug": "kitchenaid-stand-mixer",
+  "title": "KitchenAid Stand Mixer",
+  "brand": "KitchenAid",
+  "modelNumber": "KITCHENAID-5KSM150",
+  "category": "Kitchen",
+  "priceInr": 399,
+  "stock": 40,
+  "dimensionsMm": {
+    "width": 240.0,
+    "depth": 370.0,
+    "height": 360.0,
+    "status": "VERIFIED"
+  },
+  "weight": "10.9 kg die-cast metal (verified)",
+  "materials": [
+    "Enameled die-cast zinc sculptural motor head & curved pedestal neck",
+    "Polished 4.8 L brushed stainless-steel mixing bowl with ergonomic handle",
+    "Chrome attachment hub band, speed control lever & planetary beater shaft"
+  ],
+  "colorways": [
+    {
+      "name": "Empire Red",
+      "color": "#B32428",
+      "metalness": 0.32,
+      "roughness": 0.18
+    },
+    {
+      "name": "Archival Cobalt Blue",
+      "color": "#1F3FB0",
+      "metalness": 0.32,
+      "roughness": 0.18
+    },
+    {
+      "name": "Almond Cream",
+      "color": "#EAE4D6",
+      "metalness": 0.22,
+      "roughness": 0.22
+    },
+    {
+      "name": "Matte Black",
+      "color": "#222428",
+      "metalness": 0.26,
+      "roughness": 0.42
+    }
+  ],
+  "components": [
+    "360 mm H x 240 mm W x 370 mm D iconic Artisan tilt-head silhouette",
+    "Articulated tilt-head motor dome (subtle tilt animation!) + front chrome hub cap",
+    "Brushed 4.8 L stainless mixing bowl seated in twist-lock base plate",
+    "Side 10-speed chrome lever + suspended flat beater attachment"
+  ],
+  "animationType": "mixer_tilt",
+  "limitations": "Verified overall dimensions and iconic silhouette from KitchenAid 5KSM150 specs."
+}

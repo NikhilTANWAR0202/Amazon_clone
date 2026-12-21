@@ -1,0 +1,51 @@
+{
+  "productId": "6b28200b19f46361d0db3b22",
+  "slug": "fiction-best-seller-novel",
+  "title": "Fiction Best Seller Novel",
+  "brand": "Penguin",
+  "modelNumber": "PENGUIN-HC-TRADE",
+  "category": "Books",
+  "priceInr": 19,
+  "stock": 1000,
+  "dimensionsMm": {
+    "width": 152.0,
+    "depth": 34.0,
+    "height": 229.0,
+    "status": "STANDARD"
+  },
+  "weight": "Approx. 480 g (est.)",
+  "materials": [
+    "Woven cloth-bound hardcover boards (roughness 0.82)",
+    "Rounded buckram spine with debossed gilt/paper title rules",
+    "Uncoated cream archival text page block (fine page-edge striations)",
+    "Woven silk head/tail bands & ribbon bookmark"
+  ],
+  "colorways": [
+    {
+      "name": "Archival Cobalt Cloth",
+      "color": "#1F3FB0",
+      "metalness": 0.04,
+      "roughness": 0.82
+    },
+    {
+      "name": "Warm Linen Ivory",
+      "color": "#E4DEC9",
+      "metalness": 0.03,
+      "roughness": 0.86
+    },
+    {
+      "name": "Classic Charcoal Cloth",
+      "color": "#26282C",
+      "metalness": 0.04,
+      "roughness": 0.84
+    }
+  ],
+  "components": [
+    "Articulated front hardcover board (hinged opening animation)",
+    "Rounded cloth spine with catalog title bands",
+    "Recessed cream paper page block (~380 pages)",
+    "Rear cover board & ribbon marker tail"
+  ],
+  "animationType": "book_cover",
+  "limitations": "Generic catalog title without ISBN; modeled to standard US Trade Hardcover dimensions (152 x 229 x 34 mm) with original archival cover typography."
+}
