@@ -1,19 +1,19 @@
 /**
- * Central Brand Configuration — NOVORA (Curved 3D Product Archive)
+ * Central Brand Configuration — NEST (Curved 3D Product Archive)
  * Permanent locked Paper & Cobalt Editorial Archive color and brand source of truth
  * across the 3D opening sculpture, curved category & product archives, blueprint inspector,
  * shopping bag, checkout, classic catalog, SEO, and admin console.
  */
 export const BRAND = {
-  name: 'NOVORA',
-  fullName: 'NOVORA — Product Archive',
-  wordmark: 'NOVORA',
+  name: 'NEST',
+  fullName: 'NEST — Product Archive',
+  wordmark: 'NEST',
   descriptor: 'PRODUCT ARCHIVE',
   edition: 'Paper & Cobalt Archive',
   monogram: 'N',
   tagline: 'A New Dimension of Shopping.',
   description:
-    'NOVORA — Curved 3D Product Archive. An editorial tactile paper-and-cobalt 3D spatial product catalog built on MERN + React Three Fiber with Khronos 3D Commerce blueprint models.',
+    'NEST — Curved 3D Product Archive. An editorial tactile paper-and-cobalt 3D spatial product catalog built on MERN + React Three Fiber with Khronos 3D Commerce 3D models & blueprints.',
   disclaimer:
     'Independent full-stack MERN + 3D spatial product archive demonstration. Payments operate in sandbox / demo mode.',
   palette: {

@@ -317,7 +317,7 @@ export function createProductDisplayCardTexture({
     // Brand + Price
     ctx.fillStyle = dark ? '#9aa5b6' : '#64707d'
     ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    ctx.fillText(brand || 'NOVORA 3D', 40, 586, 220)
+    ctx.fillText(brand || 'NEST', 40, 586, 220)
 
     ctx.fillStyle = dark ? '#ffffff' : '#11161e'
     ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'

@@ -10,7 +10,7 @@ const statusLabel = (status) => {
 }
 
 export default function Orders(){
-  useSeo({ title: 'Your Orders | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Your Orders | NEST', robots: 'noindex, nofollow' })
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

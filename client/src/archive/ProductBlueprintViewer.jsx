@@ -15,7 +15,7 @@ export default function ProductBlueprintViewer({ product, blueprint, onOpenLive3
       <div className="nv-blueprint-wrap">
         <div className="nv-bp-toolbar">
           <span className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
-            Technical Archival Record · {product?.brand || 'NOVORA'}
+            Technical Archival Record · {product?.brand || 'NEST'}
           </span>
         </div>
         <div className="nv-bp-stat">
@@ -103,7 +103,7 @@ export default function ProductBlueprintViewer({ product, blueprint, onOpenLive3
             {activeUrl && (
               <a
                 href={activeUrl}
-                download={`${product?.title || 'novora'}-${subView}-blueprint.svg`}
+                download={`${product?.title || 'nest'}-${subView}-blueprint.svg`}
                 className="nv-mini-ctrl"
                 style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
               >

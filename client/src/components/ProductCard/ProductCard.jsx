@@ -10,20 +10,18 @@ import styles from './ProductCard.module.css'
 
 export default function ProductCard({ product }) {
   const [quickOpen, setQuickOpen] = useState(false)
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
 
   const { addToCart } = useCart()
   const { toggle, isIn } = useWishlist()
 
   const productId = String(product.id || product._id)
+  const shortSku = productId.slice(-4).toUpperCase()
   const title = product.title || product.name
   const rawImg = product.image || product.images?.[0] || product.thumbnail || ''
-  const useStudioPoster = Boolean(
-    product.model3d?.posterUrl && (!rawImg || rawImg.includes('picsum.photos'))
-  )
-  const imgSrc = useStudioPoster
-    ? product.model3d.posterUrl
-    : rawImg || product.model3d?.posterUrl || ''
+  const imgSrc =
+    product.model3d?.posterUrl ||
+    (rawImg && !rawImg.includes('picsum.photos') ? rawImg : '') ||
+    rawImg
   const has3d = Boolean(product.model3d?.modelUrl)
   const hasDiscount = Boolean(product.oldPrice && product.oldPrice > product.price)
   const discountPct = hasDiscount
@@ -40,7 +38,7 @@ export default function ProductCard({ product }) {
       return
     }
     addToCart(product, 1)
-    toast.success(`Added ${title} to cart`)
+    toast.success(`Added ${title} to bag`)
   }
 
   const handleWishlist = () => {
@@ -48,52 +46,44 @@ export default function ProductCard({ product }) {
     toast(wished ? 'Removed from wishlist' : 'Saved to wishlist')
   }
 
-  const handleMouseMove = (e) => {
-    if (window.matchMedia?.('(pointer: coarse)').matches) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    setTilt({ rx: -y * 4.2, ry: x * 4.2 })
-  }
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 })
-
   return (
     <>
-      <article
-        className={styles.card}
-        style={{
-          '--rx': `${tilt.rx.toFixed(2)}deg`,
-          '--ry': `${tilt.ry.toFixed(2)}deg`
-        }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetTilt}
-      >
-        <div className={`${styles.mediaBox} ${useStudioPoster ? styles.studioMedia : ''}`}>
+      <article className={styles.card}>
+        {/* Clean Archival Top Header Strip (zero overlap over product imagery!) */}
+        <div className={styles.cardHeader}>
+          <span className={styles.skuMeta}>
+            {(product.brand || product.category || 'NEST').toUpperCase()} · #{shortSku}
+          </span>
+          <div className={styles.headerBadges}>
+            {has3d && (
+              <Link
+                to={`/product/${productId}?view=3d`}
+                className={styles.badge3d}
+                title="Open interactive 3D & Blueprint view"
+              >
+                <FaCube aria-hidden="true" />
+                <span>3D · BP</span>
+              </Link>
+            )}
+            {hasDiscount && discountPct > 0 && (
+              <span className={`${styles.badgeDeal} tnum`}>−{discountPct}%</span>
+            )}
+          </div>
+        </div>
+
+        {/* Framed Warm-Paper Studio Media Stage (object-fit: contain — never crops!) */}
+        <div className={styles.mediaBox}>
           <Link to={`/product/${productId}`} className={styles.mediaLink} aria-label={`Inspect ${title}`}>
             <img
               src={imgSrc}
-              alt={`${title} by ${product.brand || 'NOVORA 3D'}`}
+              alt={`${title} by ${product.brand || 'NEST'}`}
               width="480"
               height="360"
               loading="lazy"
               decoding="async"
-              className={`${styles.image} ${useStudioPoster ? styles.studioImage : ''}`}
+              className={styles.image}
             />
           </Link>
-
-          <div className={styles.badgeStack}>
-            {has3d && (
-              <span className={styles.badge3d}>
-                <FaCube aria-hidden="true" />
-                <span>3D View</span>
-              </span>
-            )}
-            {hasDiscount && discountPct > 0 && (
-              <span className={`${styles.badgeDeal} tnum`}>{discountPct}% off</span>
-            )}
-          </div>
 
           <button
             type="button"
@@ -107,8 +97,6 @@ export default function ProductCard({ product }) {
         </div>
 
         <div className={styles.body}>
-          <span className={styles.brand}>{product.brand || product.category || 'NOVORA 3D'}</span>
-
           <h3 className={styles.title}>
             <Link to={`/product/${productId}`} className={styles.titleLink}>
               {title}
@@ -126,7 +114,7 @@ export default function ProductCard({ product }) {
               </span>
             )}
             <span className={inStock ? (lowStock ? styles.stockLow : styles.stockOk) : styles.stockOut}>
-              {!inStock ? 'Out of stock' : lowStock ? `Only ${product.stock} left` : 'In stock'}
+              {!inStock ? 'OUT OF STOCK' : lowStock ? `ONLY ${product.stock} LEFT` : 'IN STOCK'}
             </span>
           </div>
 
@@ -140,17 +128,16 @@ export default function ProductCard({ product }) {
           <div className={styles.actions}>
             <button
               type="button"
-              className="btn btn-primary"
-              style={{ flex: 1 }}
+              className={styles.addBtn}
               onClick={handleAddToCart}
               disabled={!inStock}
             >
               <FaShoppingCart aria-hidden="true" />
-              <span>{inStock ? 'Add to Cart' : 'Unavailable'}</span>
+              <span>{inStock ? 'Add to Bag' : 'Unavailable'}</span>
             </button>
             <button
               type="button"
-              className="btn"
+              className={styles.quickBtn}
               onClick={() => setQuickOpen(true)}
               aria-label={`Quick view ${title}`}
               title="Quick view"
@@ -167,7 +154,7 @@ export default function ProductCard({ product }) {
           onClose={() => setQuickOpen(false)}
           onAdd={(p, q) => {
             addToCart(p, q)
-            toast.success(`Added ${title} to cart`)
+            toast.success(`Added ${title} to bag`)
             setQuickOpen(false)
           }}
         />

@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { inferModelArchetype } from './DisplayFixtures'
 
 /**
- * Fast, Interruptible Cinematic Camera Director — NOVORA 3D Obsidian Gold Edition
+ * Fast, Interruptible Cinematic Camera Director — NEST Product Archive Edition
  * Target timings (§6):
  * - Entrance -> Showroom: 900ms (three-quarter exhibition reveal)
  * - Department / Rack focus: 680ms

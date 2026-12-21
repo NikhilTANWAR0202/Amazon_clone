@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import useSeo from '../hooks/useSeo'
 
 export default function PaymentSuccess() {
-  useSeo({ title: 'Order Confirmed | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Order Confirmed | NEST', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
 
   useEffect(() => {

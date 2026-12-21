@@ -128,7 +128,7 @@ export default function CategoryDetailSheet({
 
         <div className="nv-sheet-topbar-right">
           <span className="nv-lbl nv-hide-sm">
-            NOVORA — COLLECTION {category.collectionNo}
+            NEST — COLLECTION {category.collectionNo}
           </span>
           <button type="button" className="nv-bag-trigger nv-lbl" onClick={onOpenBag}>
             <span>Bag</span>
@@ -201,7 +201,7 @@ export default function CategoryDetailSheet({
 
             <div style={{ display: 'grid', gap: 10 }}>
               <span className="nv-lbl" style={{ color: 'var(--muted)', lineHeight: 1.5 }}>
-                Drag or click any object to center · Click active object to inspect in 3D &amp; Blueprint View
+                Scroll or drag shelf · Double-click any object to inspect in 3D &amp; Blueprint View
               </span>
               <Link
                 to={`/category/${encodeURIComponent(category.name)}`}

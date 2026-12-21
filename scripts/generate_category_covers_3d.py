@@ -168,7 +168,7 @@ def build_cover(cat, col_no, subtitle, hero_id, sec_id, layout, count, manifest_
     f_meta = load_font(13, bold=False)
     f_serif = load_font(16, serif=True)
 
-    d.text((28, 28), "NOVORA ARCHIVE", fill=hdr_col, font=f_kicker)
+    d.text((28, 28), "NEST ARCHIVE", fill=hdr_col, font=f_kicker)
     d.text((28, 52), f"COLLECTION {col_no}  /  3D EDITION", fill=sub_col, font=f_meta)
     d.text((W - 28, 26), col_no, fill=hdr_col, font=f_no, anchor="ra")
     if not is_dark_hdr:
@@ -199,7 +199,7 @@ def build_cover(cat, col_no, subtitle, hero_id, sec_id, layout, count, manifest_
     # Editorial lower typography block (exact NOVORA cobalt-on-paper layout)
     d = ImageDraw.Draw(im, "RGBA")
     d.line([(24, 624), (W - 24, 624)], fill=COBALT, width=2)
-    d.text((28, 642), f"NVR-{col_no}  ·  {count} VERIFIED 3D OBJECTS", fill=MUTED, font=f_sub)
+    d.text((28, 642), f"NST-{col_no}  ·  {count} VERIFIED 3D OBJECTS", fill=MUTED, font=f_sub)
     d.text((28, 672), cat.upper(), fill=COBALT, font=f_title)
     d.text((28, 732), subtitle, fill=INK, font=f_sub)
 
@@ -226,7 +226,7 @@ def build_spine(cat, col_no, count):
     d = ImageDraw.Draw(im)
     d.rectangle([10, 10, W - 10, H - 10], outline=SHEET, width=2)
     d.rectangle([10, 10, W - 10, 116], fill=SHEET)
-    d.text((W // 2, 42), "NOVORA", fill=COBALT, font=load_font(18, bold=True), anchor="mm")
+    d.text((W // 2, 42), "NEST", fill=COBALT, font=load_font(20, bold=True), anchor="mm")
     d.text((W // 2, 80), col_no, fill=COBALT, font=load_font(40, bold=True), anchor="mm")
 
     # Vertical rotated category title

@@ -45,7 +45,7 @@ function RevenueChart({ data = [] }) {
 }
 
 export default function Dashboard() {
-  useSeo({ title: 'Admin Dashboard | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Dashboard | NEST', robots: 'noindex, nofollow' })
 
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)

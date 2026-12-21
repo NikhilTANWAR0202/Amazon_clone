@@ -14,15 +14,9 @@ import { buildRealCategories } from './archiveConfig'
 import './archive.css'
 
 /**
- * NovoraArchiveApp — Complete NOVORA Curved 3D Product Archive Experience
- * Journey:
- *   1. Full-viewport interactive 3D Cobalt NOVORA sculpture opening screen on warm paper
- *   2. Continuous scroll-driven transition (0–25% tilt -> 25–60% scale/mask rise -> 60–100% curved archive)
- *   3. Curved 3D Product-Category Archive with all 9 real MongoDB categories (P=1400 arc math)
- *   4. Expanding Paper Category Detail Sheet (clip-path from exact cover rect + ink-bleed artwork)
- *   5. Curved Individual-Product Archive (all real DB products in selected category)
- *   6. Full-Screen Paper Product Inspection Studio (real 3D GLB + Cobalt Blueprint View + Add to Bag)
- *   7. Warm Paper-and-Cobalt Shopping Bag preserving exact browsing position
+ * NovoraArchiveApp — Complete NEST Curved 3D Product Archive Experience
+ * Zero-React-re-render GPU smooth scroll transition from 3D NEST opening sculpture
+ * into the curved 3D Product Category Archive.
  */
 export default function NovoraArchiveApp() {
   const { products, loading } = useContext(ProductContext)
@@ -31,7 +25,8 @@ export default function NovoraArchiveApp() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const runwayRef = useRef(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
+  // Mutable smooth-damped scroll progress ref (zero React re-renders while scrolling!)
+  const scrollRef = useRef({ target: 0, smooth: 0 })
   const [cursorState, setCursorState] = useState({ mode: 'normal', label: 'EXPLORE' })
 
   const [openCategory, setOpenCategory] = useState(null)
@@ -48,17 +43,22 @@ export default function NovoraArchiveApp() {
     [cart?.items]
   )
 
+  const reduceMotion = useMemo(
+    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    []
+  )
+
   // Dismiss pre-boot paper overlay cleanly immediately on mount
   useEffect(() => {
     const bootEl = document.getElementById('novora-boot')
     if (bootEl) {
       bootEl.style.opacity = '0'
-      const t = setTimeout(() => bootEl.remove(), 240)
+      const t = setTimeout(() => bootEl.remove(), 220)
       return () => clearTimeout(t)
     }
   }, [])
 
-  // Sync URL query params (?category=...&product=...) for deep-linking & browser back support
+  // Sync URL query params (?category=...&product=...)
   useEffect(() => {
     if (!categories.length) return
     const catParam = searchParams.get('category')
@@ -79,31 +79,43 @@ export default function NovoraArchiveApp() {
     }
   }, [categories, searchParams])
 
-  // Continuous scroll-linked transition progress (0.0 at hero top -> 1.0 at curved archive)
+  // Silky frame-rate-independent scroll damper (writes ONLY to scrollRef, zero setState on scroll!)
   useEffect(() => {
     let rafId = 0
-    const computeProgress = () => {
+    let last = performance.now()
+
+    const updateTarget = () => {
       const runway = runwayRef.current
       if (!runway) return
       const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight)
-      const p = Math.max(0, Math.min(1, window.scrollY / scrollable))
-      setScrollProgress(p)
+      scrollRef.current.target = Math.max(0, Math.min(1, window.scrollY / scrollable))
     }
 
-    const onScroll = () => {
-      cancelAnimationFrame(rafId)
-      rafId = requestAnimationFrame(computeProgress)
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const st = scrollRef.current
+      if (reduceMotion) {
+        st.smooth = st.target
+      } else {
+        const k = 1 - Math.exp(-dt * 11.5)
+        st.smooth += (st.target - st.smooth) * k
+        if (Math.abs(st.target - st.smooth) < 0.0004) st.smooth = st.target
+      }
+      rafId = requestAnimationFrame(tick)
     }
 
-    computeProgress()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+    updateTarget()
+    scrollRef.current.smooth = scrollRef.current.target
+    rafId = requestAnimationFrame(tick)
+    window.addEventListener('scroll', updateTarget, { passive: true })
+    window.addEventListener('resize', updateTarget, { passive: true })
     return () => {
       cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('scroll', updateTarget)
+      window.removeEventListener('resize', updateTarget)
     }
-  }, [])
+  }, [reduceMotion])
 
   // Lock background page scroll only while a modal sheet (category, product, or bag) is open
   useEffect(() => {
@@ -167,7 +179,6 @@ export default function NovoraArchiveApp() {
     }
   }, [openCategory, setSearchParams])
 
-  // Expose lightweight debug hook for automated capture & interview inspection
   useEffect(() => {
     window.__NOVORA_ARCHIVE__ = {
       scrollToArchive,
@@ -201,7 +212,7 @@ export default function NovoraArchiveApp() {
     <div className="nv-archive-root">
       {/* Minimal Fixed Cobalt Archive Navigation */}
       <header className="nv-top" aria-label="Primary archive navigation">
-        <button type="button" className="nv-brand nv-lbl" onClick={scrollToTop} aria-label="NOVORA Product Archive Home">
+        <button type="button" className="nv-brand nv-lbl" onClick={scrollToTop} aria-label="NEST Product Archive Home">
           <span>{BRAND.wordmark}</span>
           <i aria-hidden="true" />
           <span>{BRAND.descriptor}</span>
@@ -229,20 +240,20 @@ export default function NovoraArchiveApp() {
         </nav>
       </header>
 
-      {/* 215vh Continuous Scroll Runway connecting Opening 3D Sculpture -> Curved Category Archive */}
+      {/* Continuous Scroll Runway connecting Opening 3D NEST Sculpture -> Curved Category Archive */}
       <div ref={runwayRef} className="nv-scroll-runway">
         <div className="nv-sticky-viewport">
           <NovoraBrandHero
-            scrollProgress={scrollProgress}
+            scrollRef={scrollRef}
             onScrollToArchive={scrollToArchive}
             onCursorChange={handleCursorChange}
-            visible={!modalActive && scrollProgress < 0.85}
+            paused={modalActive}
           />
 
           {!loading && categories.length > 0 && (
             <CurvedCategoryArchive
               categories={categories}
-              scrollProgress={scrollProgress}
+              scrollRef={scrollRef}
               disabled={modalActive}
               onOpenCategory={handleOpenCategory}
               onCursorChange={handleCursorChange}

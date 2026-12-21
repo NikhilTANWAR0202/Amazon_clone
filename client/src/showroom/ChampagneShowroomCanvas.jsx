@@ -119,7 +119,7 @@ function InspectionDepthOfField({ active, quality }) {
 }
 
 /**
- * Main NOVORA 3D — Obsidian Gold WebGL Flagship Canvas
+ * Main NEST — Product Archive WebGL Flagship Canvas
  */
 export default function ChampagneShowroomCanvas({
   products = [],
@@ -246,7 +246,7 @@ export default function ChampagneShowroomCanvas({
 
   const fallback = (
     <div style={{ padding: 48, textAlign: 'center', color: '#E8E1D6', background: '#08090B', height: '100%' }}>
-      <h2>NOVORA 3D — Obsidian Gold</h2>
+      <h2>NEST — Product Archive</h2>
       <p>Interactive 3D WebGL is unavailable on this browser. Switch to Classic Shopping Mode to browse all products.</p>
     </div>
   )
@@ -272,7 +272,7 @@ export default function ChampagneShowroomCanvas({
             toneMappingExposure: 1.12
           }}
         >
-          {/* Obsidian Gold Dark Luxury Atmosphere (#08090B) */}
+          {/* Product Archive Dark Luxury Atmosphere (#08090B) */}
           <color attach="background" args={['#08090B']} />
           <fog attach="fog" args={['#08090B', 22, 58]} />
 

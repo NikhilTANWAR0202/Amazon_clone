@@ -46,7 +46,7 @@ function swapMaskedText(container, text, dir, reduceMotion) {
 
 export default function CurvedCategoryArchive({
   categories = [],
-  scrollProgress = 1,
+  scrollRef,
   disabled = false,
   onOpenCategory,
   onCursorChange,
@@ -55,6 +55,9 @@ export default function CurvedCategoryArchive({
   const N = categories.length
   const TOT = N * COPIES
 
+  const archiveSectionRef = useRef(null)
+  const leftBgRef = useRef(null)
+  const rightBgRef = useRef(null)
   const shelfRef = useRef(null)
   const stageRef = useRef(null)
   const openBtnRef = useRef(null)
@@ -94,8 +97,7 @@ export default function CurvedCategoryArchive({
 
   const disabledRef = useRef(disabled)
   disabledRef.current = disabled
-  const scrollProgressRef = useRef(scrollProgress)
-  scrollProgressRef.current = scrollProgress
+  const getScrollP = useCallback(() => Math.max(0, Math.min(1, scrollRef?.current?.smooth ?? 1)), [scrollRef])
 
   const categoriesRef = useRef(categories)
   categoriesRef.current = categories
@@ -192,7 +194,7 @@ export default function CurvedCategoryArchive({
     const shelf = shelfRef.current
 
     const onPointerDown = (e) => {
-      if (disabledRef.current || scrollProgressRef.current < 0.45) return
+      if (disabledRef.current || getScrollP() < 0.45) return
       if (e.button !== 0 && e.pointerType === 'mouse') return
       const st = animRef.current
       st.dragging = true
@@ -227,7 +229,7 @@ export default function CurvedCategoryArchive({
 
     // Horizontal trackpad/shift-wheel browses categories; vertical wheel NEVER gets trapped!
     const onWheel = (e) => {
-      if (disabledRef.current || scrollProgressRef.current < 0.72) return
+      if (disabledRef.current || getScrollP() < 0.72) return
       const horizontalDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0
       if (!horizontalDelta) return
       const st = animRef.current
@@ -239,7 +241,7 @@ export default function CurvedCategoryArchive({
     }
 
     const onKeyDown = (e) => {
-      if (disabledRef.current || scrollProgressRef.current < 0.5) return
+      if (disabledRef.current || getScrollP() < 0.5) return
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
       if (e.key === 'ArrowRight') {
         e.preventDefault()
@@ -328,9 +330,31 @@ export default function CurvedCategoryArchive({
         }
       }
 
+      // GPU-composited smooth scroll entrance (ZERO React re-renders, ZERO clip-path repaints!)
+      const p = getScrollP()
+      const enterT = smoothstep(Math.max(0, Math.min(1, (p - 0.14) / 0.62)))
+      const bgT = smoothstep(Math.max(0, Math.min(1, (p - 0.12) / 0.48)))
+      const secEl = archiveSectionRef.current
+      if (secEl) {
+        const layerY = (1 - enterT) * 18
+        const layerScale = 0.92 + enterT * 0.08
+        secEl.style.transform = `translate3d(0, ${layerY.toFixed(2)}vh, 0) scale(${layerScale.toFixed(4)})`
+        secEl.style.opacity = enterT.toFixed(4)
+        secEl.style.pointerEvents = p < 0.45 ? 'none' : 'auto'
+        secEl.style.visibility = p < 0.05 ? 'hidden' : 'visible'
+      }
+      if (leftBgRef.current) {
+        leftBgRef.current.style.transform = `translate3d(0, ${((1 - bgT) * 44).toFixed(1)}px, 0)`
+        leftBgRef.current.style.opacity = bgT.toFixed(4)
+      }
+      if (rightBgRef.current) {
+        rightBgRef.current.style.transform = `translate3d(0, ${((1 - bgT) * -36).toFixed(1)}px, 0)`
+        rightBgRef.current.style.opacity = bgT.toFixed(4)
+      }
+
       // Pointer-driven subtle tilt on active center cover
       const ka = 1 - Math.exp(-dt * 7)
-      const isInteractive = !disabledRef.current && scrollProgressRef.current > 0.6
+      const isInteractive = !disabledRef.current && p > 0.55
       const coverHalf = d * 0.55
       const onCover =
         isInteractive &&
@@ -345,7 +369,7 @@ export default function CurvedCategoryArchive({
 
       // Update cursor state only on transitions
       const nextCursorMode = isInteractive ? (onCover ? 'open' : st.hover >= 0 ? 'spine' : 'normal') : 'normal'
-      if (nextCursorMode !== st.lastCursorMode && scrollProgressRef.current > 0.55 && !disabledRef.current) {
+      if (nextCursorMode !== st.lastCursorMode && p > 0.55 && !disabledRef.current) {
         st.lastCursorMode = nextCursorMode
         onCursorChange?.(nextCursorMode, 'EXPLORE')
       }
@@ -398,48 +422,37 @@ export default function CurvedCategoryArchive({
 
     rafId = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(rafId)
-  }, [N, TOT, reduceMotion, onCursorChange])
-
-  // Scroll-linked entry motion (14% -> 90% continuous clip & rise so mid-scroll shows BOTH layers!)
-  const p = Math.max(0, Math.min(1, scrollProgress))
-  const enterT = smoothstep(Math.max(0, Math.min(1, (p - 0.14) / 0.62)))
-  const bgMaskT = smoothstep(Math.max(0, Math.min(1, (p - 0.12) / 0.44)))
-  const layerY = (1 - enterT) * 24
-  const layerScale = 0.90 + enterT * 0.10
-  const clipTop = (1 - enterT) * 100
+  }, [N, TOT, reduceMotion, onCursorChange, getScrollP])
 
   return (
     <section
+      ref={archiveSectionRef}
       id="collections-archive"
       className="nv-archive-layer"
       aria-label="Curved 3D Product Category Archive"
       style={{
-        transform: `translate3d(0, ${layerY.toFixed(2)}vh, 0) scale(${layerScale.toFixed(3)})`,
-        clipPath: clipTop > 0.5 ? `inset(${clipTop.toFixed(1)}% 0px 0px 0px)` : 'none',
-        pointerEvents: p < 0.45 ? 'none' : 'auto',
-        visibility: p < 0.10 ? 'hidden' : 'visible'
+        transform: 'translate3d(0, 18vh, 0) scale(0.92)',
+        opacity: 0,
+        pointerEvents: 'none',
+        visibility: 'hidden'
       }}
     >
-      {/* Oversized Editorial Cobalt-Gray Halftone Background Lettering (Balanced 7-letter / 6-letter) */}
+      {/* Oversized Editorial Cobalt-Gray Halftone Background Lettering */}
       <div
+        ref={leftBgRef}
         className="nv-halftone-bg is-left"
         aria-hidden="true"
-        style={{
-          clipPath: `inset(${((1 - bgMaskT) * 100).toFixed(1)}% 0px 0px 0px)`,
-          transform: `translate3d(0, ${((1 - bgMaskT) * 40).toFixed(1)}px, 0)`
-        }}
+        style={{ transform: 'translate3d(0, 44px, 0)', opacity: 0 }}
       >
         ARCHIVE
       </div>
       <div
+        ref={rightBgRef}
         className="nv-halftone-bg is-right"
         aria-hidden="true"
-        style={{
-          clipPath: `inset(0px 0px ${((1 - bgMaskT) * 100).toFixed(1)}% 0px)`,
-          transform: `translate3d(0, ${((1 - bgMaskT) * -32).toFixed(1)}px, 0)`
-        }}
+        style={{ transform: 'translate3d(0, -36px, 0)', opacity: 0 }}
       >
-        NOVORA
+        NEST
       </div>
 
       {/* Soft Architectural Floor Shadow */}
@@ -471,6 +484,15 @@ export default function CurvedCategoryArchive({
                 } else {
                   goTarget(Math.round(st.T + r))
                 }
+              }}
+              onDoubleClick={() => {
+                if (disabledRef.current) return
+                const st = animRef.current
+                const r = wrapRel(v, st.s, TOT)
+                st.T = Math.round(st.T + r)
+                st.s = st.T
+                const cv = caseRefs.current[v]?.querySelector('.cv')
+                onOpenCategory?.(cat, cv ? cv.getBoundingClientRect() : null)
               }}
             >
               {/* 5 physical faces giving authentic 3D collector-box thickness */}
@@ -542,7 +564,7 @@ export default function CurvedCategoryArchive({
       {/* Minimal Archival Footer Bar */}
       <footer className="nv-foot">
         <span className="nv-lbl">
-          NOVORA PRODUCT ARCHIVE · {categories.length} COLLECTIONS ·{' '}
+          NEST PRODUCT ARCHIVE · {categories.length} COLLECTIONS ·{' '}
           {categories.reduce((acc, c) => acc + c.count, 0)} OBJECTS
         </span>
         <span className="nv-lbl" style={{ display: 'flex', gap: 18 }}>

@@ -17,29 +17,27 @@ function hasWebGLSupport() {
 }
 
 /**
- * Interactive 3D Cobalt-Blue "NOVORA" Extruded Architectural Wordmark Sculpture
- * - Refined extrusion + subtle chamfer bevels
- * - Cursor-responsive subtle perspective tilt
- * - Right-click drag, left-drag, and touch-drag smooth inertia rotation
- * - Gentle spring return to resting orientation on release
- * - Continuous scroll-driven perspective tilt (0 -> 60% scroll progress)
+ * Interactive 3D Cobalt-Blue "NEST" Extruded Architectural Wordmark Sculpture
+ * - Zero React re-renders during scroll (reads scrollRef directly inside useFrame!)
+ * - Single-baked ContactShadows (frames={1}) eliminating 60fps shadow-map scroll jank!
+ * - Smooth right-click drag, left-drag, and touch inertia rotation + spring return
  */
-function NovoraSculptureMesh({ dragStateRef, scrollProgressRef, reducedMotion }) {
+function NestSculptureMesh({ dragStateRef, scrollRef, reducedMotion, paused }) {
   const groupRef = useRef(null)
-  const rotRef = useRef({ x: 0, y: 0, vx: 0, vy: 0 })
+  const rotRef = useRef({ x: 0, y: 0 })
 
-  const { geometry, materials } = useMemo(() => {
+  const { geometry, materials, wordWidth } = useMemo(() => {
     const loader = new FontLoader()
     const font = loader.parse(helvetikerBold)
     const geo = new TextGeometry(BRAND.wordmark, {
       font,
-      size: 1.55,
-      depth: 0.42,
-      curveSegments: 16,
+      size: 1.85,
+      depth: 0.46,
+      curveSegments: 14,
       bevelEnabled: true,
-      bevelThickness: 0.048,
-      bevelSize: 0.032,
-      bevelSegments: 5
+      bevelThickness: 0.052,
+      bevelSize: 0.036,
+      bevelSegments: 4
     })
     geo.computeBoundingBox()
     const bb = geo.boundingBox
@@ -49,7 +47,6 @@ function NovoraSculptureMesh({ dragStateRef, scrollProgressRef, reducedMotion })
     geo.translate(-cx, -cy, -cz)
     geo.computeVertexNormals()
 
-    // Satin Cobalt-Blue Face (#1F3FB0) + slightly deeper cobalt-indigo extruded bevel wall
     const frontMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#1F3FB0'),
       roughness: 0.28,
@@ -60,8 +57,18 @@ function NovoraSculptureMesh({ dragStateRef, scrollProgressRef, reducedMotion })
       roughness: 0.36,
       metalness: 0.26
     })
-    return { geometry: geo, materials: [frontMat, sideMat] }
+    return { geometry: geo, materials: [frontMat, sideMat], wordWidth: bb.max.x - bb.min.x }
   }, [])
+
+  const { camera, size } = useThree()
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height)
+    const vFovRad = ((camera.fov || 31) * Math.PI) / 180
+    const neededZ = (Math.max(5.8, wordWidth) / 2) / (Math.tan(vFovRad / 2) * Math.max(0.45, aspect)) * 1.28
+    const targetZ = Math.max(6.8, Math.min(18, neededZ))
+    camera.position.set(0, 0.08, targetZ)
+    camera.updateProjectionMatrix()
+  }, [camera, size.width, size.height, wordWidth])
 
   useEffect(() => {
     return () => {
@@ -71,61 +78,48 @@ function NovoraSculptureMesh({ dragStateRef, scrollProgressRef, reducedMotion })
   }, [geometry, materials])
 
   useFrame((state, delta) => {
-    const dt = Math.min(0.05, delta)
     const g = groupRef.current
-    if (!g) return
+    if (!g || paused) return
+    const sp = scrollRef?.current?.smooth ?? 0
+    if (sp > 0.88) return
 
+    const dt = Math.min(0.05, delta)
     const drag = dragStateRef.current
-    const sp = scrollProgressRef.current
 
-    // Target angles: pointer perspective when idle, drag offset when dragging, gentle scroll pitch
-    const idleFloat = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.15) * 0.055
+    const idleFloat = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.1) * 0.05
     const targetY = drag.isDragging ? drag.targetY : drag.pointerX * 0.22
-    const targetX = drag.isDragging ? drag.targetX : -drag.pointerY * 0.14 - sp * 0.38
+    const targetX = drag.isDragging ? drag.targetX : -drag.pointerY * 0.14 - sp * 0.34
 
-    const k = reducedMotion ? 1 : 1 - Math.exp(-dt * (drag.isDragging ? 14 : 4.8))
+    const k = reducedMotion ? 1 : 1 - Math.exp(-dt * (drag.isDragging ? 14 : 5.2))
     rotRef.current.y += (targetY - rotRef.current.y) * k
     rotRef.current.x += (targetX - rotRef.current.x) * k
 
     g.rotation.y = rotRef.current.y
     g.rotation.x = rotRef.current.x
-    g.position.y = idleFloat + sp * 0.45
+    g.position.y = idleFloat + sp * 0.38
   })
 
   return (
     <group ref={groupRef} position={[0, 0.12, 0]}>
-      <mesh geometry={geometry} material={materials} castShadow receiveShadow />
+      <mesh geometry={geometry} material={materials} />
     </group>
   )
 }
 
-function ResponsiveHeroCamera() {
-  const { camera, size } = useThree()
-  useEffect(() => {
-    const aspect = size.width / Math.max(1, size.height)
-    const vFovRad = ((camera.fov || 31) * Math.PI) / 180
-    // Exact horizontal framing formula so full ~8.6-unit "NOVORA" wordmark ALWAYS fits cleanly inside viewport
-    const neededZ = (8.6 / 2) / (Math.tan(vFovRad / 2) * Math.max(0.45, aspect)) * 1.18
-    const targetZ = Math.max(7.6, Math.min(20, neededZ))
-    camera.position.set(0, 0.08, targetZ)
-    camera.updateProjectionMatrix()
-  }, [camera, size.width, size.height])
-  return null
-}
-
 export default function NovoraBrandHero({
-  scrollProgress = 0,
+  scrollRef,
   onScrollToArchive,
   onCursorChange,
-  visible = true
+  paused = false
 }) {
   const [webglOk] = useState(() => hasWebGLSupport())
   const [reducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   )
 
-  const scrollProgressRef = useRef(scrollProgress)
-  scrollProgressRef.current = scrollProgress
+  const sectionRef = useRef(null)
+  const identityRef = useRef(null)
+  const cueRef = useRef(null)
 
   const dragStateRef = useRef({
     isDragging: false,
@@ -138,8 +132,39 @@ export default function NovoraBrandHero({
     pointerY: 0
   })
 
+  // Direct GPU-composited transform + opacity updates (ZERO React re-renders & ZERO per-frame clip-path!)
+  useEffect(() => {
+    let rafId = 0
+    const syncDom = () => {
+      const p = Math.max(0, Math.min(1, scrollRef?.current?.smooth ?? 0))
+      const sec = sectionRef.current
+      if (sec) {
+        const riseT = Math.max(0, Math.min(1, p / 0.68))
+        const easeOut = 1 - Math.pow(1 - riseT, 2.2)
+        const scale = 1 - easeOut * 0.18
+        const ty = -easeOut * 28
+        const op = Math.max(0, Math.min(1, 1 - Math.max(0, (p - 0.34) / 0.36)))
+        sec.style.transform = `translate3d(0, ${ty.toFixed(2)}vh, 0) scale(${scale.toFixed(4)})`
+        sec.style.opacity = op.toFixed(3)
+        sec.style.pointerEvents = p > 0.52 ? 'none' : 'auto'
+        sec.style.visibility = p > 0.76 ? 'hidden' : 'visible'
+      }
+      if (identityRef.current) {
+        const idShift = -Math.min(1, p / 0.45) * 28
+        identityRef.current.style.transform = `translate3d(0, ${idShift.toFixed(1)}px, 0)`
+      }
+      if (cueRef.current) {
+        const cueOp = Math.max(0, 1 - p * 3.6)
+        cueRef.current.style.transform = `translate3d(-50%, ${(p * 26).toFixed(1)}px, 0)`
+        cueRef.current.style.opacity = cueOp.toFixed(3)
+      }
+      rafId = requestAnimationFrame(syncDom)
+    }
+    rafId = requestAnimationFrame(syncDom)
+    return () => cancelAnimationFrame(rafId)
+  }, [scrollRef])
+
   const handlePointerDown = (e) => {
-    // Support right-click drag (button 2), left-drag (button 0), and touch drag
     if (e.button !== 0 && e.button !== 2 && e.pointerType === 'mouse') return
     dragStateRef.current.isDragging = true
     dragStateRef.current.pointerId = e.pointerId
@@ -178,24 +203,12 @@ export default function NovoraBrandHero({
     onCursorChange?.('normal', 'EXPLORE')
   }
 
-  // Scroll-driven spatial transform: 0-25% perspective response, 25-60% lift & scale-out via mask
-  const p = Math.max(0, Math.min(1, scrollProgress))
-  const risePhase = Math.max(0, Math.min(1, (p - 0.08) / 0.50))
-  const scale = 1 - risePhase * 0.30
-  const translateY = -risePhase * 34
-  const clipBottom = Math.max(0, (p - 0.44) / 0.28) * 100
-  const identityShift = -Math.min(1, p / 0.40) * 38
-
   return (
     <section
+      ref={sectionRef}
       className="nv-hero-layer"
-      aria-label="NOVORA 3D Product Archive Opening"
-      style={{
-        transform: `translate3d(0, ${translateY.toFixed(2)}vh, 0) scale(${scale.toFixed(3)})`,
-        clipPath: clipBottom > 0 ? `inset(0px 0px ${Math.min(100, clipBottom).toFixed(1)}% 0px)` : 'none',
-        pointerEvents: p > 0.55 ? 'none' : 'auto',
-        visibility: p > 0.78 ? 'hidden' : 'visible'
-      }}
+      aria-label="NEST 3D Product Archive Opening"
+      style={{ willChange: 'transform, opacity' }}
     >
       <div
         className="nv-hero-canvas-wrap"
@@ -212,36 +225,39 @@ export default function NovoraBrandHero({
           onCursorChange?.('normal', 'EXPLORE')
         }}
         role="img"
-        aria-label="Interactive 3D cobalt NOVORA wordmark sculpture. Drag or right-drag to rotate."
+        aria-label="Interactive 3D cobalt NEST wordmark sculpture. Drag or right-drag to rotate."
       >
-        {webglOk && visible ? (
+        {webglOk ? (
           <Canvas
-            dpr={[1, 1.8]}
-            camera={{ position: [0, 0.08, 7.6], fov: 31 }}
+            dpr={[1, 1.5]}
+            camera={{ position: [0, 0.08, 7.2], fov: 31 }}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             style={{ width: '100%', height: '100%', background: 'transparent' }}
           >
-            <ambientLight intensity={0.78} color="#F3F0EA" />
+            <ambientLight intensity={0.82} color="#F3F0EA" />
             <directionalLight position={[4.5, 6.2, 6.8]} intensity={1.85} color="#FFFBF4" />
-            <directionalLight position={[-5.2, 2.4, 3.8]} intensity={0.75} color="#DCE4FF" />
+            <directionalLight position={[-5.2, 2.4, 3.8]} intensity={0.78} color="#DCE4FF" />
             <directionalLight position={[0, -3.2, 4.2]} intensity={0.35} color="#ECE8E0" />
-            <Environment resolution={128}>
+            <Environment resolution={64}>
               <Lightformer form="rect" intensity={1.8} position={[0, 4, 4]} scale={[10, 3, 1]} color="#FFFFFF" />
               <Lightformer form="rect" intensity={0.9} position={[-6, 1, 2]} scale={[4, 6, 1]} color="#E8EEFF" />
               <Lightformer form="rect" intensity={0.7} position={[6, -1, 2]} scale={[4, 5, 1]} color="#F3ECE0" />
             </Environment>
             <Suspense fallback={null}>
-              <ResponsiveHeroCamera />
-              <NovoraSculptureMesh
+              <NestSculptureMesh
                 dragStateRef={dragStateRef}
-                scrollProgressRef={scrollProgressRef}
+                scrollRef={scrollRef}
                 reducedMotion={reducedMotion}
+                paused={paused}
               />
             </Suspense>
+            {/* frames={1} bakes soft shadow ONCE on mount — zero GPU lag during scroll! */}
             <ContactShadows
-              position={[0, -1.22, 0]}
-              opacity={0.34 - p * 0.14}
-              scale={13.5}
+              frames={1}
+              resolution={256}
+              position={[0, -1.32, 0]}
+              opacity={0.3}
+              scale={12}
               blur={2.4}
               far={3.8}
               color="#141824"
@@ -252,10 +268,7 @@ export default function NovoraBrandHero({
         )}
       </div>
 
-      <div
-        className="nv-hero-identity"
-        style={{ transform: `translate3d(0, ${identityShift.toFixed(1)}px, 0)` }}
-      >
+      <div ref={identityRef} className="nv-hero-identity" style={{ willChange: 'transform' }}>
         <span className="nv-hero-subtitle">{BRAND.descriptor}</span>
         <span className="nv-hero-rule" aria-hidden="true" />
         <p className="nv-hero-tagline">{BRAND.tagline}</p>
@@ -263,13 +276,11 @@ export default function NovoraBrandHero({
       </div>
 
       <button
+        ref={cueRef}
         type="button"
         className="nv-scroll-cue nv-lbl"
         onClick={onScrollToArchive}
-        style={{
-          transform: `translateX(-50%) translateY(${(p * 32).toFixed(1)}px)`,
-          opacity: Math.max(0, 1 - p * 3.4)
-        }}
+        style={{ willChange: 'transform, opacity' }}
       >
         <span>Scroll to Explore</span>
         <span className="nv-scroll-stem" aria-hidden="true" />

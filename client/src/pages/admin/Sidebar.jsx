@@ -42,7 +42,7 @@ export default function Sidebar() {
   return (
     <aside className={styles.adminSidebar} aria-label="Admin navigation">
       <div className={styles.adminBrand}>
-        <div className={styles.adminBrandTitle}>NOVORA</div>
+        <div className={styles.adminBrandTitle}>NEST</div>
         <div className={styles.adminBrandSubtitle}>Product Archive Console</div>
       </div>
 

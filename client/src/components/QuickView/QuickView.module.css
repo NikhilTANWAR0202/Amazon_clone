@@ -13,9 +13,9 @@
   width: min(820px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
-  background: var(--color-surface);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-xl);
+  background: var(--sheet);
+  border: 1px solid var(--cobalt);
+  border-radius: 2px;
   box-shadow: var(--shadow-lg);
   padding: var(--space-6);
 }
@@ -24,12 +24,12 @@
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--cobalt-line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--cobalt);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -50,9 +50,11 @@
 .media img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-subtle);
+  object-fit: contain;
+  padding: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--cobalt-line);
+  background: var(--paper);
 }
 
 .link3d {
@@ -60,13 +62,20 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 42px;
-  border-radius: var(--radius-md);
-  background: var(--color-nav-bg);
-  color: var(--color-nav-ink);
+  min-height: 40px;
+  border-radius: 2px;
+  border: 1px solid var(--cobalt);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
   text-decoration: none;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font: 700 10.5px/1 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.link3d:hover {
+  background: var(--cobalt);
+  color: var(--sheet);
 }
 
 .details {

@@ -10,7 +10,7 @@ function useQuery(){
 
 export default function SearchResults(){
   const q = useQuery().get('q') || ''
-  useSeo({ title: q ? `Search: ${q} | NOVORA 3D` : 'Search | NOVORA 3D', robots: 'noindex, follow' })
+  useSeo({ title: q ? `Search: ${q} | NEST` : 'Search | NEST', robots: 'noindex, follow' })
   const { products, loading } = useContext(ProductContext)
 
   const results = useMemo(()=>{

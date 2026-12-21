@@ -967,7 +967,7 @@ export default function ConceptShowroomScene({
           {/* Complete Architectural Showroom Structure */}
           <ArchitecturalShell theme={theme} />
 
-          {/* Interactive 3D Beveled NOVORA 3D Brand Sculpture at Entrance */}
+          {/* Interactive 3D Beveled NEST Brand Sculpture at Entrance */}
           <InteractiveNovoraLogo
             theme={theme}
             position={[0, 3.42, 10.6]}

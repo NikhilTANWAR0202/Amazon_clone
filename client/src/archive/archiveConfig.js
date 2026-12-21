@@ -1,5 +1,5 @@
 /**
- * NOVORA — Curved 3D Product Archive Configuration & Exact Reference Arc Mathematics
+ * NEST — Curved 3D Product Archive Configuration & Exact Reference Arc Mathematics
  * Connects strictly to real MongoDB categories (9) and products (36).
  */
 
@@ -153,8 +153,8 @@ export function getProductBlueprint(product) {
   }
 
   return {
-    modelNumber: m.modelNumber || `${product.brand || 'NOVORA'} · ${String(product._id).slice(-6).toUpperCase()}`,
-    accuracyBadge: m.label || `NOVORA Verified 3D Model (${status} · 1:1m)`,
+    modelNumber: m.modelNumber || `${product.brand || 'NEST'} · ${String(product._id).slice(-6).toUpperCase()}`,
+    accuracyBadge: m.label || `NEST Verified 3D Model (${status} · 1:1m)`,
     dimensionStatus: status,
     dimensionsMm: dims,
     compiledBboxMm: bbox,
@@ -243,7 +243,7 @@ export function buildRealCategories(products = []) {
       collectionNo: String(extraIdx).padStart(2, '0'),
       shortLabel: catName.slice(0, 4).toUpperCase(),
       subtitle: 'ARCHIVE COLLECTION',
-      description: `Curated ${catName} objects cataloged in real time from NOVORA inventory.`,
+      description: `Curated ${catName} objects cataloged in real time from NEST inventory.`,
       count: items.length,
       products: items,
       coverUrl: items[0]?.image || `/archive-cases/electronics-cover.png`,

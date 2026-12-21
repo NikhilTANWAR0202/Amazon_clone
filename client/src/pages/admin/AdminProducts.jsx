@@ -13,7 +13,7 @@ import Sidebar from './Sidebar'
 const PAGE_SIZE = 10
 
 export default function AdminProducts() {
-  useSeo({ title: 'Admin Products | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Products | NEST', robots: 'noindex, nofollow' })
 
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)

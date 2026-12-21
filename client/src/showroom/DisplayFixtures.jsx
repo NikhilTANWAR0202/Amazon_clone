@@ -12,7 +12,7 @@ import {
   createVenetianPlasterTexture
 } from './ChampagneTextures'
 
-// Preload all 5 upgraded Obsidian Gold Sculta GLB assets
+// Preload all 5 upgraded Product Archive Sculta GLB assets
 ;[
   '/models/headphones.glb',
   '/models/smartwatch.glb',
@@ -103,7 +103,7 @@ export function ProductGlbItem({
         if (child.material) {
           child.material = child.material.clone()
 
-          // Inject crisp luminous Obsidian Gold OLED artwork onto screens
+          // Inject crisp luminous Product Archive OLED artwork onto screens
           if (screenKind && (child.material.name === 'screen_glass' || child.name === 'display' || child.name === 'screen')) {
             const sTex = getSharedScreenTexture(screenKind)
             child.material.map = sTex

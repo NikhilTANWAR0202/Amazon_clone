@@ -44,7 +44,7 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('featured')
 
   useSeo({
-    title: 'NOVORA 3D | Interactive 3D E-Commerce Showcase',
+    title: 'NEST | Interactive 3D E-Commerce Showcase',
     description:
       'Explore curated electronics, audio, wearables, and everyday essentials with interactive 3D concept previews, verified stock, and transparent server-calculated pricing.',
     canonicalPath: '/',
@@ -52,7 +52,7 @@ export default function Home() {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'NOVORA 3D',
+      name: 'NEST',
       url: typeof window !== 'undefined' ? `${window.location.origin}/` : '/'
     }
   })

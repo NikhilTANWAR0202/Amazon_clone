@@ -1,5 +1,5 @@
 /**
- * Three Genuinely Distinct Visual & Architectural Worlds for NOVORA 3D (Phase A)
+ * Three Genuinely Distinct Visual & Architectural Worlds for NEST (Phase A)
  * Each concept defines its own architecture, material language, lighting mood,
  * 3D logo typography material/font, display furniture, and HUD theme.
  */

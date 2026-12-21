@@ -2,7 +2,7 @@ import mongoose from 'mongoose'
 import Product from '../models/Product.js'
 import { escapeRegex } from '../middleware/securityMiddleware.js'
 
-const BRAND_NAME = 'NOVORA'
+const BRAND_NAME = 'NEST'
 const PRIVATE_PREFIXES = [
   '/admin',
   '/cart',

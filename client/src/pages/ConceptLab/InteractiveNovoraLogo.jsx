@@ -14,7 +14,7 @@ const FONTS = {
 }
 
 /**
- * Interactive 3D Extruded Typography — NOVORA 3D
+ * Interactive 3D Extruded Typography — NEST
  * - Real physical beveled 3D mesh geometry (TextGeometry)
  * - Subtle cursor parallax + idle hover breath
  * - Right-click drag (and accessible left-drag / touch-drag) rotation with inertia
@@ -130,7 +130,7 @@ export default function InteractiveNovoraLogo({
 
   return (
     <group ref={groupRef} position={position} scale={scale}>
-      {/* Extruded beveled NOVORA 3D sculpture */}
+      {/* Extruded beveled NEST sculpture */}
       <mesh geometry={mainGeo} material={materials.pair} castShadow receiveShadow />
 
       {/* Precision architectural divider bar */}

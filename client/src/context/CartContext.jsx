@@ -65,6 +65,8 @@ export function CartProvider({ children }) {
     items: (backendCart?.items || []).map((item) => ({
       id: String(item.productId),
       title: item.title,
+      brand: item.brand || '',
+      category: item.category || '',
       price: Number(item.price || 0),
       images: item.image ? [item.image] : [],
       qty: Number(item.qty || 1),
@@ -125,8 +127,11 @@ export function CartProvider({ children }) {
         id,
         product,
         title: product.title || product.name,
+        brand: product.brand || '',
+        category: product.category || '',
         price: Number(product.price || 0),
         images: imgs,
+        model3d: product.model3d || null,
         stock: Number(product.stock ?? 99),
         qty
       }

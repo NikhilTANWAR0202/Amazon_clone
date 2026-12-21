@@ -138,7 +138,7 @@ export default function ConceptLab() {
         />
       </div>
 
-      {/* Minimal Floating Spatial Navigation Bar (NOVORA 3D — Zero Amazon Chrome) */}
+      {/* Minimal Floating Spatial Navigation Bar (NEST — Zero Amazon Chrome) */}
       <header className={styles.topHud}>
         <div className={styles.brandCluster}>
           <span className={styles.monogram}>{BRAND.monogram}</span>

@@ -2,16 +2,16 @@
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  background: var(--color-nav-bg);
-  color: var(--color-nav-ink);
-  box-shadow: var(--shadow-sm);
+  background: var(--sheet);
+  color: var(--cobalt);
+  border-bottom: 1px solid var(--cobalt-line);
 }
 
 .topBar {
   min-height: var(--nav-height);
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--color-nav-rule);
+  border-bottom: 1px solid var(--cobalt-line);
 }
 
 .topInner {
@@ -51,32 +51,38 @@
 }
 
 .brandMark {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-accent-ink-on);
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  color: var(--sheet);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
 .brandText {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.08;
 }
 
 .brandText strong {
-  font-size: 1.02rem;
-  letter-spacing: -0.01em;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cobalt);
 }
 
 .brandText small {
-  font-size: 0.74rem;
-  color: var(--color-nav-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .searchWrap {
@@ -90,15 +96,16 @@
   display: flex;
   align-items: center;
   width: 100%;
-  background: var(--color-surface);
-  border-radius: var(--radius-pill);
-  border: 2px solid transparent;
+  background: var(--paper);
+  border-radius: 2px;
+  border: 1px solid var(--cobalt-line);
   overflow: hidden;
-  transition: border-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .searchForm:focus-within {
-  border-color: var(--color-accent);
+  border-color: var(--cobalt);
+  background: var(--sheet);
 }
 
 .searchInput {
@@ -175,9 +182,11 @@
 .suggestThumb {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  background: var(--color-surface-subtle);
+  border-radius: 2px;
+  object-fit: contain;
+  padding: 3px;
+  background: var(--paper);
+  border: 1px solid var(--cobalt-line);
 }
 
 .suggestMeta {
@@ -215,28 +224,41 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--color-nav-ink);
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 2px;
+  color: var(--cobalt);
   text-decoration: none;
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
   white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .actionLink:hover {
-  background: var(--color-nav-elevated);
+  background: var(--cobalt-soft);
 }
 
 .adminPill {
-  background: var(--color-nav-elevated);
-  border: 1px solid var(--color-nav-rule);
+  background: transparent;
+  border: 1px solid var(--cobalt-line);
 }
 
 .cartLink {
-  background: var(--color-nav-elevated);
+  background: transparent;
+  border: 1px solid var(--cobalt);
+}
+
+.cartLink:hover {
+  background: var(--cobalt);
+  color: var(--sheet);
+}
+
+.cartLink:hover .cartBadge {
+  background: var(--sheet);
+  color: var(--cobalt);
 }
 
 .badge,
@@ -305,26 +327,33 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--color-nav-muted);
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 2px;
+  color: var(--muted);
   text-decoration: none;
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
   white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .catLink:hover {
-  background: var(--color-nav-elevated);
-  color: var(--color-nav-ink);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
 }
 
 .catHighlight {
-  color: var(--color-nav-ink);
-  background: rgba(183, 155, 118, 0.24);
-  border: 1px solid rgba(183, 155, 118, 0.45);
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt);
+}
+
+.catHighlight:hover {
+  background: var(--cobalt);
+  color: var(--sheet);
 }
 
 /* Mobile Drawer */

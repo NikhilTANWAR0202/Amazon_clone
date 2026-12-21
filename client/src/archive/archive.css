@@ -1,6 +1,6 @@
 /* ============================================================================
-   NOVORA — Curved 3D Product Archive Stylesheet
-   Faithful Leon Vasari Paper & Cobalt Visual Grammar adapted to React + MERN
+   NEST — Curved 3D Product Archive Stylesheet
+   Paper & Cobalt Editorial Visual Grammar adapted to React + MERN
    ============================================================================ */
 
 /* Global 220px SVG fractalNoise paper grain overlay (non-interactive multiply) */
@@ -313,7 +313,7 @@
   background: var(--paper);
 }
 
-/* Opening 3D NOVORA Sculpture Layer */
+/* Opening 3D NEST Sculpture Layer */
 .nv-hero-layer {
   position: absolute;
   inset: 0;
@@ -322,7 +322,7 @@
   align-items: center;
   justify-content: center;
   z-index: 15;
-  will-change: transform, clip-path;
+  will-change: transform, opacity;
 }
 
 .nv-hero-canvas-wrap {
@@ -434,7 +434,7 @@
   position: absolute;
   inset: 0;
   z-index: 12;
-  will-change: transform, clip-path;
+  will-change: transform, opacity;
 }
 
 /* Oversized Cobalt-Gray Halftone Dot Background Lettering (Original English Editorial) */

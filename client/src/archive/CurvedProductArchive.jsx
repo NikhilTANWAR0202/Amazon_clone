@@ -44,6 +44,7 @@ export default function CurvedProductArchive({
   const shelfRef = useRef(null)
   const stageRef = useRef(null)
   const cardRefs = useRef([])
+  const lastClickRef = useRef({ idx: -1, time: 0, x: 0, y: 0 })
 
   const [activeIdx, setActiveIdx] = useState(Math.min(initialIndex, Math.max(0, N - 1)))
 
@@ -100,17 +101,24 @@ export default function CurvedProductArchive({
     return () => window.removeEventListener('resize', measure)
   }, [measure, N])
 
+  const openProductAt = useCallback(
+    (idx) => {
+      if (!N || disabledRef.current) return
+      const clamped = Math.round(clampTarget(idx))
+      animRef.current.T = clamped
+      const prod = productsRef.current[clamped]
+      if (!prod) return
+      const node = cardRefs.current[clamped]
+      const front = node?.querySelector('.nv-prod-front')
+      const rect = front ? front.getBoundingClientRect() : null
+      onSelectProduct?.(prod, rect, clamped)
+    },
+    [N, clampTarget, onSelectProduct]
+  )
+
   const openCenteredProduct = useCallback(() => {
-    if (!N || disabledRef.current) return
-    const idx = Math.round(clampTarget(animRef.current.T))
-    animRef.current.T = idx
-    const prod = productsRef.current[idx]
-    if (!prod) return
-    const node = cardRefs.current[idx]
-    const front = node?.querySelector('.nv-prod-front')
-    const rect = front ? front.getBoundingClientRect() : null
-    onSelectProduct?.(prod, rect, idx)
-  }, [N, clampTarget, onSelectProduct])
+    openProductAt(Math.round(clampTarget(animRef.current.T)))
+  }, [clampTarget, openProductAt])
 
   // Pointer drag + horizontal wheel + keyboard controls
   useEffect(() => {
@@ -143,8 +151,11 @@ export default function CurvedProductArchive({
     const onUp = () => {
       const st = animRef.current
       if (st.dragging) {
+        const wasDragged = st.dragMoved
         st.dragging = false
-        st.T = Math.round(clampTarget(st.T))
+        if (wasDragged) {
+          st.T = Math.round(clampTarget(st.T))
+        }
         setTimeout(() => {
           st.dragMoved = false
         }, 20)
@@ -164,13 +175,28 @@ export default function CurvedProductArchive({
       }
     }
 
+    let wheelSnapTimer = null
+    const onWheel = (e) => {
+      if (disabledRef.current) return
+      e.preventDefault()
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      animRef.current.T = clampTarget(animRef.current.T + delta * 0.0042)
+      clearTimeout(wheelSnapTimer)
+      wheelSnapTimer = setTimeout(() => {
+        animRef.current.T = Math.round(clampTarget(animRef.current.T))
+      }, 150)
+    }
+
     shelf?.addEventListener('pointerdown', onDown)
+    shelf?.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerup', onUp)
     window.addEventListener('keydown', onKey)
 
     return () => {
+      clearTimeout(wheelSnapTimer)
       shelf?.removeEventListener('pointerdown', onDown)
+      shelf?.removeEventListener('wheel', onWheel)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('keydown', onKey)
@@ -258,13 +284,60 @@ export default function CurvedProductArchive({
     return () => cancelAnimationFrame(rafId)
   }, [N, clampTarget, reduceMotion, onActiveIndexChange, onCursorChange])
 
+  const handleCardClick = useCallback(
+    (idx, e) => {
+      if (animRef.current.dragMoved || disabledRef.current) return
+      const now = performance.now()
+      const prev = lastClickRef.current
+      const dist = Math.hypot((e?.clientX || 0) - prev.x, (e?.clientY || 0) - prev.y)
+      const isDoubleTap = prev.idx >= 0 && now - prev.time < 460 && (prev.idx === idx || dist < 56)
+
+      if (isDoubleTap) {
+        lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+        openProductAt(prev.idx)
+        return
+      }
+
+      lastClickRef.current = { idx, time: now, x: e?.clientX || 0, y: e?.clientY || 0 }
+      const r = idx - animRef.current.s
+      if (Math.abs(r) < 0.45) {
+        openProductAt(idx)
+      } else {
+        animRef.current.T = idx
+      }
+    },
+    [openProductAt]
+  )
+
+  const handleShelfDoubleClick = useCallback(
+    (e) => {
+      if (disabledRef.current) return
+      const now = performance.now()
+      const prev = lastClickRef.current
+      const dist = Math.hypot((e?.clientX || 0) - prev.x, (e?.clientY || 0) - prev.y)
+      if (prev.idx >= 0 && now - prev.time < 550 && dist < 72) {
+        lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+        openProductAt(prev.idx)
+        return
+      }
+      openCenteredProduct()
+    },
+    [openProductAt, openCenteredProduct]
+  )
+
   const activeProduct = products[activeIdx] || products[0]
   const baseH = animRef.current.geom.H || 340
 
   return (
     <div className="nv-prod-stage-wrap">
       {/* Curved Product Shelf */}
-      <div ref={shelfRef} className="nv-prod-shelf" role="region" aria-label="Curved product archive">
+      <div
+        ref={shelfRef}
+        className="nv-prod-shelf"
+        role="region"
+        aria-label="Curved product archive"
+        onDoubleClick={handleShelfDoubleClick}
+      >
         <div
           className="nv-floor"
           style={{ top: 'calc(50% + 140px)', width: 'min(82%, 780px)', height: 78 }}
@@ -291,14 +364,17 @@ export default function CurvedProductArchive({
                 onPointerLeave={() => {
                   if (animRef.current.hover === idx) animRef.current.hover = -1
                 }}
-                onClick={() => {
-                  if (animRef.current.dragMoved) return
-                  const r = idx - animRef.current.s
-                  if (Math.abs(r) < 0.45) {
-                    openCenteredProduct()
-                  } else {
-                    animRef.current.T = idx
-                  }
+                onClick={(e) => {
+                  e.stopPropagation()
+                  handleCardClick(idx, e)
+                }}
+                onDoubleClick={(e) => {
+                  e.stopPropagation()
+                  const prev = lastClickRef.current
+                  const targetIdx =
+                    prev.idx >= 0 && performance.now() - prev.time < 550 ? prev.idx : idx
+                  lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+                  openProductAt(targetIdx)
                 }}
               >
                 {/* Narrow Cobalt Spine */}
@@ -331,7 +407,7 @@ export default function CurvedProductArchive({
                   }}
                 >
                   <div className="nv-prod-front-head">
-                    <span>{prod.brand || 'NOVORA'}</span>
+                    <span>{prod.brand || 'NEST'}</span>
                     <span>#{String(prod._id).slice(-4).toUpperCase()}</span>
                   </div>
                   <div className="nv-prod-front-media">
@@ -354,43 +430,20 @@ export default function CurvedProductArchive({
         </div>
       </div>
 
-      {/* Active Product Bottom Control Strip */}
+      {/* Minimal Editorial Product Caption Strip (Prev / Next / Inspect buttons removed per user request) */}
       {activeProduct && (
         <div className="nv-prod-caption-bar">
           <div className="nv-prod-cap-info">
             <div className="nv-prod-cap-title">{activeProduct.title}</div>
             <div className="nv-prod-cap-sub">
               {String(activeIdx + 1).padStart(2, '0')} / {String(N).padStart(2, '0')} · {activeProduct.brand} · ₹
-              {Number(activeProduct.price || 0).toLocaleString('en-IN')} ·{' '}
-              {activeProduct.model3d?.modelUrl ? 'Interactive 3D & Blueprint Available' : 'Archival Studio Object'}
+              {Number(activeProduct.price || 0).toLocaleString('en-IN')} · Interactive 3D &amp; Technical Blueprint
             </div>
           </div>
           <div className="nv-prod-cap-actions">
-            <button
-              type="button"
-              className="nv-box-btn"
-              aria-label="Previous product"
-              disabled={activeIdx <= 0}
-              onClick={() => {
-                animRef.current.T = clampTarget(Math.round(animRef.current.T) - 1)
-              }}
-            >
-              ← Prev
-            </button>
-            <button
-              type="button"
-              className="nv-box-btn"
-              aria-label="Next product"
-              disabled={activeIdx >= N - 1}
-              onClick={() => {
-                animRef.current.T = clampTarget(Math.round(animRef.current.T) + 1)
-              }}
-            >
-              Next →
-            </button>
-            <button type="button" className="nv-cobalt-btn" style={{ height: 34, padding: '0 16px' }} onClick={openCenteredProduct}>
-              Inspect Object
-            </button>
+            <span className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
+              Scroll or Drag · Double-Click Any Object to Open
+            </span>
           </div>
         </div>
       )}

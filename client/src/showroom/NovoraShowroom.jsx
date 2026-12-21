@@ -12,7 +12,7 @@ import ChampagneShowroomCanvas from './ChampagneShowroomCanvas'
 import styles from './NovoraShowroom.module.css'
 
 const EXPLORE_VIEWS = [
-  { id: 'overview', label: 'Atrium Overview', desc: 'Double-height Obsidian Gold nave' },
+  { id: 'overview', label: 'Atrium Overview', desc: 'Double-height Product Archive nave' },
   { id: 'exhibition', label: 'Featured Exhibition', desc: 'Animated central showcase islands' },
   { id: 'side', label: 'Colonnade Side View', desc: 'Three-quarter architectural perspective' },
   { id: 'alcove', label: 'Arched Alcoves', desc: 'Electronics & Acoustic Gallery' },
@@ -36,7 +36,7 @@ function mapCategoryToView(category = '') {
 }
 
 /**
- * Dark Metallic Obsidian Gold Loading Experience (§3 0:00-0:02)
+ * Dark Metallic Product Archive Loading Experience (§3 0:00-0:02)
  * Displays genuine Three.js asset progress with animated brushed-gold sheen and zero white flash.
  */
 function NovoraLoadingOverlay({ productsLoaded, forceDemoBoot = false, instant = false }) {
@@ -92,7 +92,7 @@ function NovoraLoadingOverlay({ productsLoaded, forceDemoBoot = false, instant =
     <div
       className={`${styles.loadingOverlay} ${fading ? styles.loadingOverlayFade : ''}`}
       role="status"
-      aria-label="Loading NOVORA 3D Showroom"
+      aria-label="Loading NEST Showroom"
     >
       <div className={styles.loadingCard}>
         <div className={styles.loadingWordmark}>{BRAND.wordmark}</div>
@@ -408,7 +408,7 @@ export default function NovoraShowroom() {
         instant={instantCamera}
       />
 
-      {/* Full-Bleed Obsidian Gold 3D Showroom Canvas */}
+      {/* Full-Bleed Product Archive 3D Showroom Canvas */}
       <div className={`${styles.canvasLayer} ${cartDrawerOpen ? styles.canvasDimmed : ''}`}>
         <ChampagneShowroomCanvas
           products={products}

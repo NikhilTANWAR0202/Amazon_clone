@@ -57,7 +57,7 @@ const matchModel3d = (title = '') => {
       side: entry.urls.renderSide,
       perspective: entry.urls.renderPerspective
     },
-    label: `NOVORA Verified 3D Model (${entry.dimensionStatus} · 1:1m)`,
+    label: `NEST Verified 3D Model (${entry.dimensionStatus} · 1:1m)`,
     modelNumber: entry.modelNumber,
     animationType: entry.animationType,
     dimensionsMm: entry.targetDimsMm,

@@ -10,7 +10,7 @@ import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 
 function AddProduct() {
-  useSeo({ title: 'Add Product | NOVORA 3D Admin', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Add Product | NEST Admin', robots: 'noindex, nofollow' })
 
   const navigate = useNavigate()
   const { reloadProducts } = useContext(ProductContext)

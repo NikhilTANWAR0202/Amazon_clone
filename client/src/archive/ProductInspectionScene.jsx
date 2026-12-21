@@ -583,7 +583,7 @@ export default function ProductInspectionScene({
             3D Model Unavailable For This Record
           </div>
           <p style={{ marginTop: 8, fontFamily: 'var(--serif)', color: 'var(--muted)' }}>
-            NOVORA enforces strict 1-to-1 product model mapping and never substitutes unrelated 3D assets.
+            NEST enforces strict 1-to-1 product model mapping and never substitutes unrelated 3D assets.
           </p>
         </div>
       </div>

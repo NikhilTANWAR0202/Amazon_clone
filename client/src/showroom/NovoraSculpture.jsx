@@ -7,7 +7,7 @@ import optimerFontData from 'three/examples/fonts/optimer_regular.typeface.json'
 import helvetikerFontData from 'three/examples/fonts/helvetiker_regular.typeface.json'
 
 /**
- * NOVORA 3D Architectural Sculpture — Obsidian Gold Edition
+ * NEST Architectural Sculpture — Product Archive Edition
  * - Individually tracked brushed Champagne Gold (#C5A572 -> #DFC496) 3D wordmark
  * - Animated grazing specular light gliding across beveled letter faces
  * - Snappy 150-250ms damped response to right-click drag, left-drag, touch, & pointer parallax
@@ -28,7 +28,7 @@ export default function NovoraSculpture({
     const displayFont = loader.parse(optimerFontData)
     const subFont = loader.parse(helvetikerFontData)
 
-    const letters = 'NOVORA'.split('')
+    const letters = 'NEST'.split('')
     const tracking = 0.24
     const built = []
     let cursorX = 0

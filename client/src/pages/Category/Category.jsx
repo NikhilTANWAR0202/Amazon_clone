@@ -7,8 +7,8 @@ import useSeo from '../../hooks/useSeo'
 export default function Category(){
   const { name } = useParams()
   useSeo({
-    title: `${name} | NOVORA 3D`,
-    description: `Browse ${name} products on NOVORA 3D with live stock, pricing, and interactive 3D previews where available.`,
+    title: `${name} | NEST`,
+    description: `Browse ${name} products on NEST with live stock, pricing, and interactive 3D previews where available.`,
     canonicalPath: `/category/${encodeURIComponent(name || '')}`
   })
   const { products } = useContext(ProductContext)

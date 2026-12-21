@@ -7,7 +7,7 @@ import PaperGrainOverlay from './archive/PaperGrainOverlay'
 import AdminRoute from './routes/AdminRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
 
-// Primary NOVORA — Curved 3D Product Archive experience
+// Primary NEST — Curved 3D Product Archive experience
 const NovoraArchiveApp = lazy(() => import('./archive/NovoraArchiveApp'))
 const Home = lazy(() => import('./pages/Home/Home'))
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 /**
- * Procedural Architectural Material & Studio Screen Library — NOVORA 3D (Obsidian Gold)
+ * Procedural Architectural Material & Studio Screen Library — NEST (Product Archive)
  * Zero external image/HDR downloads; crisp PBR stone, smoked walnut, dark architectural signage,
  * dark gallery frames, and live illuminated OLED display textures for laptops/phones/watches.
  */
@@ -349,7 +349,7 @@ export function createGalleryFrameTexture({ title, brand, priceText, category, i
 
     ctx.fillStyle = '#A7A19A'
     ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    ctx.fillText(brand || 'NOVORA 3D', 34, 598)
+    ctx.fillText(brand || 'NEST', 34, 598)
 
     ctx.fillStyle = '#C5A572'
     ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'

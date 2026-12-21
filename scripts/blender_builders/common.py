@@ -650,7 +650,7 @@ def _render_ortho_svg(prod, view_name, view_vec, size_mm, w_dim_mm, h_dim_mm):
   <line x1="28" y1="82" x2="932" y2="82" stroke="{COBALT_HEX}" stroke-width="1.1"/>
   <line x1="28" y1="538" x2="932" y2="538" stroke="{COBALT_HEX}" stroke-width="1.0"/>
   <line x1="28" y1="612" x2="932" y2="612" stroke="{COBALT_HEX}" stroke-width="1.1"/>
-  <text x="46" y="53" class="t-h">NOVORA BLUEPRINT — {title_u}</text>
+  <text x="46" y="53" class="t-h">NEST BLUEPRINT — {title_u}</text>
   <text x="46" y="70" class="t-s">{sub_u}</text>
   <text x="914" y="53" text-anchor="end" class="t-d">ID: {prod['id'][-8:].upper()}</text>
   <text x="914" y="70" text-anchor="end" class="t-note">UNIT: MM (1:1m GLB)</text>
@@ -681,7 +681,7 @@ def _render_ortho_svg(prod, view_name, view_vec, size_mm, w_dim_mm, h_dim_mm):
   <!-- Footer -->
   <text x="46" y="632" class="t-note">{note_u}</text>
   <text x="46" y="645" class="t-note">RECONSTRUCTED TECHNICAL REFERENCE · NOT AN OFFICIAL FACTORY CAD FILE</text>
-  <text x="914" y="638" text-anchor="end" class="t-d">NOVORA PRODUCT ARCHIVE</text>
+  <text x="914" y="638" text-anchor="end" class="t-d">NEST PRODUCT ARCHIVE</text>
 </svg>
 """
 
@@ -754,13 +754,13 @@ def generate_mesh_projected_blueprints(prod, bp_dir: Path, min_v: Vector, max_v:
   <rect x="24" y="24" width="912" height="632" fill="none" stroke="{COBALT_HEX}" stroke-width="1.5"/>
   <line x1="24" y1="80" x2="936" y2="80" stroke="{COBALT_HEX}" stroke-width="1.1"/>
   <line x1="24" y1="590" x2="936" y2="590" stroke="{COBALT_HEX}" stroke-width="1.1"/>
-  <text x="46" y="51" class="t-h">NOVORA TECHNICAL SHEET — {title_u}</text>
+  <text x="46" y="51" class="t-h">NEST TECHNICAL SHEET — {title_u}</text>
   <text x="46" y="68" class="t-s">{_xml_esc(prod['brand'])} · {_xml_esc(prod['modelNumber'])} · {w_mm} × {d_mm} × {h_mm} MM ({prod['dimStatus']})</text>
   <text x="914" y="58" text-anchor="end" class="t-d">KHRONOS 3DC · 1:1 METER</text>
   {"".join(panel_svg)}
   <text x="46" y="612" class="t-d">WEIGHT: {_xml_esc(prod['weight'])}  ·  CATEGORY: {_xml_esc(prod['category'].upper())}  ·  ANIMATION: {_xml_esc(prod['animationType'].upper())}</text>
   <text x="46" y="630" class="t-n">SOURCE: {_xml_esc(src_short)} · PROJECTED FROM VALIDATED BLENDER 3D MESH</text>
-  <text x="914" y="630" text-anchor="end" class="t-d">NOVORA ARCHIVE</text>
+  <text x="914" y="630" text-anchor="end" class="t-d">NEST ARCHIVE</text>
 </svg>
 """
     (bp_dir / "complete-blueprint.svg").write_text(comp_svg)

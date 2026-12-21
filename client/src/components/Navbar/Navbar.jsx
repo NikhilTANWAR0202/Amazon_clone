@@ -21,9 +21,9 @@ import { formatCurrency } from '../../utils/currency'
 import styles from './Navbar.module.css'
 
 const CATEGORY_LINKS = [
-  { to: '/', label: '3D Flagship Showroom', highlight: true },
-  { to: '/products', label: 'All Products' },
-  { to: '/products?has3d=true', label: '3D Objects' },
+  { to: '/', label: '3D Archive', highlight: true },
+  { to: '/products', label: 'All Objects' },
+  { to: '/products?has3d=true', label: '3D & Blueprints' },
   { to: '/category/Electronics', label: 'Electronics' },
   { to: '/category/Mobiles', label: 'Mobiles' },
   { to: '/category/Laptops', label: 'Laptops' },
@@ -140,8 +140,8 @@ export default function Navbar() {
             <Link to="/" className={styles.brand}>
               <span className={styles.brandMark} aria-hidden="true">N</span>
               <span className={styles.brandText}>
-                <strong>NOVORA 3D</strong>
-                <small>Obsidian Gold</small>
+                <strong>NEST</strong>
+                <small>Product Archive</small>
               </span>
             </Link>
           </div>
@@ -234,9 +234,9 @@ export default function Navbar() {
               {wishlistCount > 0 && <span className={`${styles.badge} tnum`}>{wishlistCount}</span>}
             </Link>
 
-            <Link to="/cart" className={`${styles.actionLink} ${styles.cartLink}`} aria-label={`Shopping cart (${cartCount} items)`}>
+            <Link to="/cart" className={`${styles.actionLink} ${styles.cartLink}`} aria-label={`Shopping bag (${cartCount} items)`}>
               <FaShoppingCart aria-hidden="true" />
-              <span>Cart</span>
+              <span>Bag</span>
               <span className={`${styles.cartBadge} tnum`}>{cartCount}</span>
             </Link>
 
@@ -269,7 +269,7 @@ export default function Navbar() {
         <div className={styles.drawerBackdrop} onClick={() => setDrawerOpen(false)}>
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Mobile navigation">
             <div className={styles.drawerHead}>
-              <strong>Browse NOVORA 3D</strong>
+              <strong>Browse NEST</strong>
               <button type="button" className={styles.drawerClose} onClick={() => setDrawerOpen(false)} aria-label="Close menu">
                 <FaTimes aria-hidden="true" />
               </button>

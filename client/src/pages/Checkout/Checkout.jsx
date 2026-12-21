@@ -16,7 +16,7 @@ const paymentMethods = [
 ]
 
 export default function Checkout() {
-  useSeo({ title: 'Checkout | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Checkout | NEST', robots: 'noindex, nofollow' })
 
   const { cart, clearCart, setShippingAddress, setPaymentMethod } = useCart()
   const { user } = useAuth()
@@ -215,7 +215,7 @@ export default function Checkout() {
             <h2>Order Placed Successfully</h2>
 
             <p>Your order has been verified and saved on the server.</p>
-            <p>Thank you for testing NOVORA 3D.</p>
+            <p>Thank you for testing NEST.</p>
 
             <div className={styles.successLoader}></div>
 

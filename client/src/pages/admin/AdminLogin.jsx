@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import BRAND from '../../config/brand'
 import { useAuth } from '../../context/AuthContext'
 import useSeo from '../../hooks/useSeo'
 import styles from './AdminLogin.module.css'
 
 export default function AdminLogin() {
-  useSeo({ title: 'Admin Sign In | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Sign In | NEST', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
   const { adminLogin } = useAuth()
   const [email, setEmail] = useState('')
@@ -31,20 +32,21 @@ export default function AdminLogin() {
   return (
     <section className={styles.adminLoginPage}>
       <div className={styles.adminLoginCard}>
-        <h1 className={styles.adminLoginHeadline}>Admin sign in</h1>
+        <span className={styles.adminKicker}>{BRAND.wordmark} — ADMIN CONSOLE</span>
+        <h1 className={styles.adminLoginHeadline}>Admin Sign In</h1>
         <p className={styles.adminLoginIntro}>
-          Use your admin credentials to access the seller dashboard and manage the store.
+          Sign in with role-verified administrator credentials to manage products, 3D GLB assets, technical blueprints, and orders.
         </p>
 
-        {error && <div className={styles.adminAlert}>{error}</div>}
+        {error && <div className={styles.adminAlert} role="alert">{error}</div>}
 
         <form onSubmit={handleSubmit}>
           <div className={styles.adminAuthField}>
-            <label htmlFor="adminEmail">Email</label>
+            <label htmlFor="adminEmail">Administrator Email</label>
             <input
               id="adminEmail"
               type="email"
-              placeholder="admin@example.com"
+              placeholder="admin@nest.store"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -56,7 +58,7 @@ export default function AdminLogin() {
             <input
               id="adminPassword"
               type="password"
-              placeholder="Enter your password"
+              placeholder="Enter administrator password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -65,15 +67,15 @@ export default function AdminLogin() {
 
           <div className={styles.adminAuthActions}>
             <button type="submit" className={styles.adminAuthButton} disabled={loading}>
-              {loading ? 'Signing in…' : 'Continue as admin'}
+              {loading ? 'Verifying…' : 'Continue to Admin Console'}
             </button>
           </div>
         </form>
 
         <div className={styles.adminAuthMeta}>
-          <span>Need a user account?</span>
+          <span>Customer account?</span>
           <Link className={styles.adminAuthLink} to="/login">
-            Sign in as customer
+            Customer Sign In →
           </Link>
         </div>
       </div>

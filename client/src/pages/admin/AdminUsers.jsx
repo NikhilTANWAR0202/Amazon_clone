@@ -10,7 +10,7 @@ import Sidebar from './Sidebar'
 const PAGE_SIZE = 10
 
 export default function AdminUsers() {
-  useSeo({ title: 'Admin Users | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Users | NEST', robots: 'noindex, nofollow' })
 
   const { user: currentUser } = useAuth()
   const [users, setUsers] = useState([])

@@ -8,10 +8,10 @@ export default function Footer() {
         <div className={styles.brandCol}>
           <div className={styles.brandRow}>
             <span className={styles.mark} aria-hidden="true">N</span>
-            <strong>NOVORA 3D</strong>
+            <strong>NEST</strong>
           </div>
           <p className={styles.disclaimer}>
-            Obsidian Gold — A New Dimension of Shopping. Independent full-stack MERN and interactive React Three Fiber spatial commerce portfolio demonstration.
+            NEST Product Archive — A New Dimension of Shopping. Full-stack MERN and interactive React Three Fiber 3D catalog with technical blueprints.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ const STATUSES = ['Pending', 'Processing', 'Packed', 'Shipped', 'Out for Deliver
 const PAGE_SIZE = 10
 
 export default function AdminOrders() {
-  useSeo({ title: 'Admin Orders | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Admin Orders | NEST', robots: 'noindex, nofollow' })
 
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)

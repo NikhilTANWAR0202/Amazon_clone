@@ -7,7 +7,7 @@ import {
 } from './ChampagneTextures'
 
 /**
- * Double-Height Dark Luxury Architectural Shell — NOVORA 3D Obsidian Gold Edition
+ * Double-Height Dark Luxury Architectural Shell — NEST Product Archive Edition
  * Retains every curved architectural structure, archways, colonnade & skylit nave,
  * rebuilt in matte obsidian (#141518), honed dark basalt (#0E1013), smoked glass,
  * brushed champagne-gold trim (#C5A572), and recessed warm golden architectural coves.

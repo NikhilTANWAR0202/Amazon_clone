@@ -25,7 +25,7 @@
   <line x1="28" y1="82" x2="932" y2="82" stroke="#1F3FB0" stroke-width="1.1"/>
   <line x1="28" y1="538" x2="932" y2="538" stroke="#1F3FB0" stroke-width="1.0"/>
   <line x1="28" y1="612" x2="932" y2="612" stroke="#1F3FB0" stroke-width="1.1"/>
-  <text x="46" y="53" class="t-h">NOVORA BLUEPRINT — SAMSUNG 55-INCH QLED SMART TV</text>
+  <text x="46" y="53" class="t-h">NEST BLUEPRINT — SAMSUNG 55-INCH QLED SMART TV</text>
   <text x="46" y="70" class="t-s">Samsung · SAMSUNG-Q60D-55 · RIGHT ELEVATION</text>
   <text x="914" y="53" text-anchor="end" class="t-d">ID: D0DB3B1D</text>
   <text x="914" y="70" text-anchor="end" class="t-note">UNIT: MM (1:1m GLB)</text>
@@ -56,5 +56,5 @@
   <!-- Footer -->
   <text x="46" y="632" class="t-note">EXACT MESH-PROJECTED ORTHOGRAPHIC BLUEPRINT · 15.5 kg w/ stand (verified) · STATUS: VERIFIED</text>
   <text x="46" y="645" class="t-note">RECONSTRUCTED TECHNICAL REFERENCE · NOT AN OFFICIAL FACTORY CAD FILE</text>
-  <text x="914" y="638" text-anchor="end" class="t-d">NOVORA PRODUCT ARCHIVE</text>
+  <text x="914" y="638" text-anchor="end" class="t-d">NEST PRODUCT ARCHIVE</text>
 </svg>

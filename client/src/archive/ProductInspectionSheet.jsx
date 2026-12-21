@@ -177,7 +177,7 @@ export default function ProductInspectionSheet({
     setAdding(true)
     try {
       await addToCart(product, qty)
-      toast.success(`Added ${product.title} to your NOVORA bag`)
+      toast.success(`Added ${product.title} to your NEST bag`)
       onOpenBag?.()
     } catch {
       toast.error('Unable to add item right now')
@@ -226,7 +226,7 @@ export default function ProductInspectionSheet({
           ← Back to {product?.category}
         </button>
         <div className="nv-sheet-topbar-right">
-          <span className="nv-lbl nv-hide-sm">NOVORA — 3D OBJECT &amp; BLUEPRINT STUDIO</span>
+          <span className="nv-lbl nv-hide-sm">NEST — 3D OBJECT &amp; BLUEPRINT STUDIO</span>
           <button type="button" className="nv-bag-trigger nv-lbl" onClick={onOpenBag}>
             <span>Bag</span>
             <span className="nv-bag-count">{bagCount}</span>
@@ -241,7 +241,7 @@ export default function ProductInspectionSheet({
             <span className="nv-inspect-kicker nv-lbl">
               <span>{product?.category}</span>
               <span>·</span>
-              <span>{product?.brand || 'NOVORA'}</span>
+              <span>{product?.brand || 'NEST'}</span>
               {has3d && <span>· 3D VERIFIED 1:1</span>}
             </span>
           </div>

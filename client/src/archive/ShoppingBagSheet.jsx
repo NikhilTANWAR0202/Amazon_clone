@@ -32,7 +32,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
       className="nv-bag-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="NOVORA Shopping Bag"
+      aria-label="NEST Shopping Bag"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.()
       }}
@@ -41,7 +41,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
         <div className="nv-bag-head">
           <div>
             <span className="nv-lbl" style={{ color: 'var(--muted)' }}>
-              NOVORA ARCHIVE
+              NEST ARCHIVE
             </span>
             <h3>Shopping Bag ({totalCount})</h3>
           </div>

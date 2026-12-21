@@ -34,7 +34,7 @@ function PedestalPlaque({ product, position = [0, 0.52, 0.66], scale = 1 }) {
 }
 
 /**
- * FeaturedProductAnimator — Central Obsidian Gold Animated Exhibition Island (X = 0, Z = +1.4)
+ * FeaturedProductAnimator — Central Product Archive Animated Exhibition Island (X = 0, Z = +1.4)
  * - Displays up to 4 featured/bestseller exhibits (1 center grand plinth + 3 sculptural satellite pedestals)
  * - Type-aware independent phase animations:
  *   * Headphones: float + 360° showcase rotation + gentle tilt

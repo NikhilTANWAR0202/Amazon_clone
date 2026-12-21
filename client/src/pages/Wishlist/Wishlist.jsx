@@ -6,7 +6,7 @@ import { formatCurrency } from '../../utils/currency'
 import styles from './Wishlist.module.css'
 
 export default function Wishlist(){
-  useSeo({ title: 'Wishlist | NOVORA 3D', robots: 'noindex, nofollow' })
+  useSeo({ title: 'Wishlist | NEST', robots: 'noindex, nofollow' })
   const { wishlist, remove } = useWishlist()
   const { addToCart, cart } = useCart()
 

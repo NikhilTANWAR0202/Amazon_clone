@@ -58,7 +58,7 @@ for (const entry of manifest) {
       side: entry.urls.renderSide,
       perspective: perspectiveUrl
     },
-    label: `NOVORA Verified 3D Model (${entry.dimensionStatus} · 1:1m)`,
+    label: `NEST Verified 3D Model (${entry.dimensionStatus} · 1:1m)`,
     modelNumber: entry.modelNumber,
     weight: specJson.weight,
     animationType: entry.animationType,

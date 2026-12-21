@@ -76,7 +76,7 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
         key,
         amount: order.amount,
         currency: order.currency,
-        name: 'NOVORA 3D (Sandbox)',
+        name: 'NEST (Sandbox)',
         description: 'Test-mode payment via Razorpay Sandbox',
         order_id: order.id,
 
