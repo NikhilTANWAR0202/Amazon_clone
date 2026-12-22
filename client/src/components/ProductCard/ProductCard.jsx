@@ -32,12 +32,12 @@ export default function ProductCard({ product }) {
   const wished = isIn(productId)
   const displayRating = Number(product.averageRating > 0 ? product.averageRating : product.rating || 0)
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!inStock) {
       toast.error('This item is currently out of stock')
       return
     }
-    addToCart(product, 1)
+    if (!await addToCart(product, 1)) return
     toast.success(`Added ${title} to bag`)
   }
 
@@ -152,8 +152,8 @@ export default function ProductCard({ product }) {
         <QuickView
           product={product}
           onClose={() => setQuickOpen(false)}
-          onAdd={(p, q) => {
-            addToCart(p, q)
+          onAdd={async (p, q) => {
+            if (!await addToCart(p, q)) return
             toast.success(`Added ${title} to bag`)
             setQuickOpen(false)
           }}

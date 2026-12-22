@@ -25,10 +25,7 @@ export const BRAND = {
     cobaltDark: '#162F8A',
     rule: 'rgba(20, 20, 20, 0.9)'
   },
-  currency: 'INR',
-  freeShippingThreshold: 999,
-  flatShippingFee: 49,
-  gstRate: 0.18
+  currency: 'INR'
 }
 
 export default BRAND

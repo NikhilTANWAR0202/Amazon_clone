@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import BRAND from '../config/brand'
+import { priceItems, gstPercent } from '../../../shared/pricing.mjs'
+import { formatCurrency } from '../utils/currency'
 import { useCart } from '../context/CartContext'
 
 /**
@@ -9,7 +10,7 @@ import { useCart } from '../context/CartContext'
  */
 export default function ShoppingBagSheet({ open, onClose }) {
   const navigate = useNavigate()
-  const { cart, updateQty, removeFromCart } = useCart()
+  const { cart, updateQty, removeFromCart, syncing, syncError, retrySync } = useCart()
   const items = cart?.items || []
 
   useEffect(() => {
@@ -23,8 +24,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
 
   if (!open) return null
 
-  const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0)
-  const shipping = subtotal === 0 || subtotal >= BRAND.freeShippingThreshold ? 0 : BRAND.flatShippingFee
+  const { subtotal, gst, shippingCost: shipping, total } = priceItems(items)
   const totalCount = items.reduce((sum, item) => sum + Number(item.qty || 1), 0)
 
   return (
@@ -51,7 +51,9 @@ export default function ShoppingBagSheet({ open, onClose }) {
         </div>
 
         <div className="nv-bag-list">
-          {items.length === 0 ? (
+          {syncing ? <p role="status">Syncing your bag…</p> : syncError ? (
+            <div role="alert">{syncError} <button onClick={retrySync}>Retry</button></div>
+          ) : items.length === 0 ? (
             <div style={{ padding: '44px 0', textAlign: 'center' }}>
               <p style={{ fontFamily: 'var(--serif)', fontSize: 18, color: 'var(--ink)', margin: 0 }}>
                 Your shopping bag is currently empty.
@@ -65,7 +67,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
               const id = item.id || item._id || item.product?._id
               const thumb = item.images?.[0] || item.image || item.product?.image || '/studio-assets/sony-wh-1000xm6-wireless-headphones.png'
               return (
-                <div key={id} className="nv-bag-item">
+                <div key={JSON.stringify([id, item.finish])} className="nv-bag-item">
                   <div className="nv-bag-thumb">
                     <img src={thumb} alt={item.title || item.name} />
                   </div>
@@ -83,7 +85,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
                           lineHeight: 1.25
                         }}
                       >
-                        {item.title || item.name}
+                        {item.title || item.name}{item.finish && ' · ' + item.finish}
                       </div>
                     </div>
 
@@ -95,8 +97,8 @@ export default function ShoppingBagSheet({ open, onClose }) {
                           aria-label="Decrease quantity"
                           onClick={() => {
                             const next = Number(item.qty || 1) - 1
-                            if (next <= 0) removeFromCart(id)
-                            else updateQty(id, next)
+                            if (next <= 0) removeFromCart(id, item.finish)
+                            else updateQty(id, next, item.finish)
                           }}
                         >
                           −
@@ -106,7 +108,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
                           type="button"
                           style={{ width: 26, fontSize: 14 }}
                           aria-label="Increase quantity"
-                          onClick={() => updateQty(id, Number(item.qty || 1) + 1)}
+                          onClick={() => updateQty(id, Number(item.qty || 1) + 1, item.finish)}
                         >
                           +
                         </button>
@@ -120,7 +122,7 @@ export default function ShoppingBagSheet({ open, onClose }) {
                           type="button"
                           className="nv-lbl"
                           style={{ color: 'var(--muted)', background: 'none', border: 0, padding: 0, marginTop: 3 }}
-                          onClick={() => removeFromCart(id)}
+                          onClick={() => removeFromCart(id, item.finish)}
                         >
                           Remove
                         </button>
@@ -136,7 +138,11 @@ export default function ShoppingBagSheet({ open, onClose }) {
         <div className="nv-bag-foot">
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)' }}>
             <span>Subtotal</span>
-            <span style={{ color: 'var(--ink)', fontWeight: 600 }}>₹{subtotal.toLocaleString('en-IN')}</span>
+            <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{formatCurrency(subtotal)}</span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)' }}>
+            <span>Estimated GST ({gstPercent}%)</span>
+            <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{formatCurrency(gst)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)' }}>
             <span>Estimated Shipping</span>
@@ -154,8 +160,8 @@ export default function ShoppingBagSheet({ open, onClose }) {
               fontWeight: 700
             }}
           >
-            <span>Total</span>
-            <span style={{ color: 'var(--cobalt)' }}>₹{(subtotal + shipping).toLocaleString('en-IN')}</span>
+            <span>Estimated Total</span>
+            <span style={{ color: 'var(--cobalt)' }}>{formatCurrency(total)}</span>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>

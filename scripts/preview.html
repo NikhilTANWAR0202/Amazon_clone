@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEST · Collection preview</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0 auto;padding:24px 4vw 60px;max-width:1450px;background:#ece8e0;color:#15171c;font:16px/1.4 system-ui,sans-serif}
+    header,section{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    header{border-bottom:1px solid #183ba8;padding-bottom:18px;color:#183ba8}
+    header b{font-size:24px;letter-spacing:.08em}
+    header a{background:#183ba8;color:white;padding:12px 20px;font-weight:600}
+    h1{font:normal clamp(38px,6vw,84px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:42px 0 12px}
+    p{margin:0 0 24px;max-width:68ch}
+    input{padding:12px;color:inherit;background:#faf9f5;font:inherit;border:1px solid #727785;width:min(100%,360px)}
+    #status{color:#183ba8;font-size:14px}
+    main{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px}
+    a{text-decoration:none}
+    .card{display:flex;flex-direction:column;gap:6px;background:#f7f5ef;color:inherit;padding:16px;border:1px solid #d4d0c7}
+    .card:hover,.card:focus-visible{border-color:#183ba8}
+    .card[hidden]{display:none}
+    img{height:195px;object-fit:contain;mix-blend-mode:multiply;width:100%}
+    small{color:#183ba8;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .card span{margin-top:auto;padding-top:18px;color:#183ba8;font-size:14px}
+  </style>
+</head>
+<body>
+  <header><b>NEST</b><a href="{{origin}}/">Open 3D store ↗</a></header>
+  <h1>Collection preview</h1>
+  <p>Browse the demo catalog here. Open a product in the store to see current stock, sample pricing and 3D views.</p>
+  <section>
+    <input type="search" aria-label="Search the preview" placeholder="Search products or collections">
+    <span id="status" role="status">The demo store may take a minute to start.</span>
+  </section>
+  <main>{{products}}</main>
+  <p id="empty" hidden>No matching products. Try a shorter search.</p>
+  <script>
+    const cards = [...document.querySelectorAll('.card')]
+    document.querySelector('input').oninput = event => {
+      const term = event.target.value.trim().toLowerCase()
+      for (const card of cards) card.hidden = !card.querySelector('small').textContent.concat(' ', card.querySelector('strong').textContent).toLowerCase().includes(term)
+      document.querySelector('#empty').hidden = cards.some(card => !card.hidden)
+    }
+    // Only check readiness during an actual visit, with a bounded time window.
+    async function checkStore() {
+      const status = document.querySelector('#status')
+      for (let tries = 0; tries < 7; tries++) {
+        try {
+          const response = await fetch('{{origin}}/store-ready', {
+            cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000)
+          })
+          if (response.ok && (await response.json()).ready) {
+            status.textContent = 'The 3D store is ready.'
+            return
+          }
+        } catch { /* The free service may still be starting. */ }
+        await new Promise(resolve => setTimeout(resolve, 5000))
+      }
+      status.textContent = 'Store unavailable right now. You can still browse this preview.'
+    }
+    if (location.protocol === 'https:') checkStore()
+  </script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import mongoose from 'mongoose'
 
 const orderItemSchema = new mongoose.Schema({
   productId: { type: String, required: true },
+  finish: { type: String, default: '' },
   title: { type: String, required: true },
   price: { type: Number, required: true },
   quantity: { type: Number, required: true },

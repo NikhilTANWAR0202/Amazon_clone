@@ -1,106 +1,66 @@
-import dotenv from 'dotenv'
 import Razorpay from 'razorpay'
-import crypto from 'crypto'
+import crypto from 'node:crypto'
+import PaymentIntent from '../models/PaymentIntent.js'
+import asyncHandler from '../utils/asyncHandler.js'
+import { startCheckout, reconcileCapture, releaseReservation } from '../utils/payment.js'
+import { requireValid } from '../utils/quote.js'
 
-// Load environment variables
-dotenv.config()
-
-// Lazily create Razorpay instance so server still boots without payment keys
-const getRazorpay = () => {
-  const keyId = process.env.RAZORPAY_KEY_ID
-  const keySecret = process.env.RAZORPAY_KEY_SECRET
-  if (!keyId || !keySecret || keyId.includes('placeholder') || keySecret.includes('placeholder')) {
-    return null
-  }
-  return new Razorpay({ key_id: keyId, key_secret: keySecret })
+function gatewayFor(req) {
+  if (process.env.NODE_ENV === 'test' && req.app.locals.testGateway) return req.app.locals.testGateway
+  const { RAZORPAY_KEY_ID: key_id, RAZORPAY_KEY_SECRET: key_secret } = process.env
+  requireValid(key_id?.startsWith('rzp_test_') && key_secret && process.env.RAZORPAY_WEBHOOK_SECRET,
+    'Razorpay test mode is unavailable. Please choose a demo payment method.', 503)
+  return new Razorpay({ key_id, key_secret })
 }
 
-// Create Razorpay Order
-export const createOrder = async (req, res) => {
-  try {
-    const razorpay = getRazorpay()
-    if (!razorpay) {
-      return res.status(503).json({
-        success: false,
-        message: 'Payment gateway is not configured in this demo environment'
-      })
-    }
-
-    const { amount } = req.body
-
-    // Validate amount
-    if (!amount || Number(amount) <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid amount'
-      })
-    }
-
-    const options = {
-      amount: Math.round(Number(amount) * 100), // Convert ₹ to paise
-      currency: 'INR',
-      receipt: `receipt_${Date.now()}`
-    }
-
-    const order = await razorpay.orders.create(options)
-
-    return res.status(200).json({
-      success: true,
-      order,
-      key: process.env.RAZORPAY_KEY_ID
-    })
-  } catch (error) {
-    console.error('Razorpay create order error:', error)
-
-    return res.status(500).json({
-      success: false,
-      message: 'Failed to create Razorpay order',
-      error: error.message
-    })
-  }
+function checkSignature(body, received, secret) {
+  requireValid(secret && typeof received === 'string' && /^[a-f0-9]{64}$/i.test(received), 'Invalid signature')
+  const expected = crypto.createHmac('sha256', secret).update(body).digest()
+  requireValid(crypto.timingSafeEqual(expected, Buffer.from(received, 'hex')), 'Invalid signature')
 }
 
-// Verify Razorpay Payment
-export const verifyPayment = async (req, res) => {
-  try {
-    if (!process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_SECRET.includes('placeholder')) {
-      return res.status(503).json({
-        success: false,
-        message: 'Payment gateway is not configured in this demo environment'
-      })
-    }
+export const createOrder = asyncHandler(async (req, res) => {
+  const intent = await startCheckout(req.user._id, req.body, gatewayFor(req))
+  res.json({
+    success: true, key: process.env.RAZORPAY_KEY_ID,
+    order: { id: intent.gatewayId, amount: intent.amount, currency: intent.currency }
+  })
+})
 
-    const {
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature
-    } = req.body
+async function ownedIntent(req) {
+  const gatewayId = req.body.razorpay_order_id
+  requireValid(typeof gatewayId === 'string' && gatewayId, 'Missing order ID')
+  const intent = await PaymentIntent.findOne({ user: req.user._id, gatewayId })
+  requireValid(intent, 'Checkout not found', 404)
+  return intent
+}
 
-    const body = `${razorpay_order_id}|${razorpay_payment_id}`
+export const cancelPayment = asyncHandler(async (req, res) => {
+  const intent = await ownedIntent(req)
+  await releaseReservation(intent._id)
+  res.json({ success: true })
+})
 
-    const expectedSignature = crypto
-      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
-      .update(body)
-      .digest('hex')
+export const verifyPayment = asyncHandler(async (req, res) => {
+  const intent = await ownedIntent(req)
+  const { razorpay_payment_id: id, razorpay_signature: signature } = req.body
+  requireValid(typeof id === 'string' && /^pay_[a-z0-9_]+$/i.test(id), 'Invalid payment ID')
+  checkSignature(intent.gatewayId + '|' + id, signature, process.env.RAZORPAY_KEY_SECRET)
+  const payment = await gatewayFor(req).payments.fetch(id)
+  requireValid(payment.id === id && payment.order_id === intent.gatewayId, 'Gateway payment mismatch', 409)
+  const orderId = await reconcileCapture(payment)
+  res.json({ success: true, orderId })
+})
 
-    if (expectedSignature === razorpay_signature) {
-      return res.status(200).json({
-        success: true,
-        message: 'Payment verified successfully'
-      })
-    }
-
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid payment signature'
-    })
-  } catch (error) {
-    console.error('Razorpay verify error:', error)
-
-    return res.status(500).json({
-      success: false,
-      message: 'Payment verification failed',
-      error: error.message
-    })
+// Register before express.json(). Razorpay signs the unmodified request bytes.
+export const paymentWebhook = asyncHandler(async (req, res) => {
+  requireValid(Buffer.isBuffer(req.body), 'Expected JSON')
+  checkSignature(req.body, req.get('x-razorpay-signature'), process.env.RAZORPAY_WEBHOOK_SECRET)
+  const event = JSON.parse(req.body.toString('utf8'))
+  if (event.event === 'payment.captured') {
+    const payment = event.payload?.payment?.entity
+    requireValid(typeof payment?.order_id === 'string', 'Missing order')
+    if (await PaymentIntent.exists({ gatewayId: payment.order_id })) await reconcileCapture(payment)
   }
-} 
+  res.sendStatus(200)
+})

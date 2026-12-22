@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import BRAND from '../../config/brand'
 import { useAuth } from '../../context/AuthContext'
 import useSeo from '../../hooks/useSeo'
@@ -8,6 +8,9 @@ import styles from './Auth.module.css'
 export default function Login() {
   useSeo({ title: 'Sign In | NEST', robots: 'noindex, nofollow' })
   const navigate = useNavigate()
+  const { state } = useLocation()
+  const from = state?.from
+  const destination = typeof from === 'string' && /^\/(checkout|orders|profile)([/?]|$)/.test(from) ? from : '/'
   const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -21,7 +24,7 @@ export default function Login() {
     setError('')
     try {
       await login({ email, password })
-      navigate('/')
+      navigate(destination, { replace: true })
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to sign in. Check your credentials.')
     } finally {
@@ -114,7 +117,7 @@ export default function Login() {
 
               <div className={styles.authLinksRow}>
                 <Link to="/forgot-password" className={styles.authLink}>Forgot password?</Link>
-                <Link to="/register" className={styles.authLink}>Create NEST account →</Link>
+                <Link to="/register" state={state} replace className={styles.authLink}>Create NEST account →</Link>
               </div>
             </div>
           </form>

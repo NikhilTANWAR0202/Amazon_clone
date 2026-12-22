@@ -26,6 +26,8 @@ services:
         sync: false
       - key: RAZORPAY_KEY_SECRET
         sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
       - key: EMAIL_USER
         sync: false
       - key: EMAIL_PASS
@@ -35,3 +37,13 @@ services:
     name: amazon-clone-showcase
     runtime: static
     staticPublishPath: ./showcase
+
+  # Optional static catalog for visitors arriving while the free web service wakes.
+  - type: web
+    name: nest-collection-preview
+    runtime: static
+    buildCommand: node scripts/build-preview.mjs
+    staticPublishPath: ./preview-dist
+    envVars:
+      - key: STOREFRONT_URL
+        value: https://nest-store-3hik.onrender.com

@@ -1,102 +1,64 @@
-import mongoose from 'mongoose'
 import Cart from '../models/Cart.js'
-import Product from '../models/Product.js'
 import asyncHandler from '../utils/asyncHandler.js'
+import { quote, requireValid } from '../utils/quote.js'
+
+const get = async user => (await Cart.findOne({ user })) || new Cart({ user, items: [] })
+const matches = (item, id, finish = '') =>
+  String(item.productId) === id && (item.finish || '') === finish
+
+async function save(cart, lines, res) {
+  if (lines.length) {
+    const { items, byId } = await quote(lines)
+    cart.items = items.map(({ quantity, ...line }) => ({
+      ...line, qty: quantity, stock: byId.get(line.productId).stock
+    }))
+  } else {
+    cart.items = []
+  }
+  cart.updatedAt = new Date()
+  await cart.save()
+  res.json({ cart })
+}
 
 export const getCart = asyncHandler(async (req, res) => {
-  const cart = await Cart.findOne({ user: req.user._id })
-  res.json({ cart: cart || { items: [] } })
+  res.json({ cart: await get(req.user._id) })
 })
 
 export const addToCart = asyncHandler(async (req, res) => {
-  const { productId, qty = 1 } = req.body
-  const parsedQty = Number(qty)
-  if (!productId || !mongoose.Types.ObjectId.isValid(String(productId))) {
-    return res.status(400).json({ message: 'Valid Product ID is required' })
-  }
-  if (!Number.isInteger(parsedQty) || parsedQty <= 0 || parsedQty > 50) {
-    return res.status(400).json({ message: 'Quantity must be a positive integer between 1 and 50' })
-  }
+  const cart = await get(req.user._id)
+  const { productId, qty = 1, finish } = req.body
+  await save(cart, [...cart.items, { productId, qty, finish }], res)
+})
 
-  const product = await Product.findById(productId)
-  if (!product) return res.status(404).json({ message: 'Product not found' })
-  if ((product.stock || 0) <= 0) return res.status(400).json({ message: 'Product is out of stock' })
-
-  let cart = await Cart.findOne({ user: req.user._id })
-  if (!cart) {
-    cart = new Cart({ user: req.user._id, items: [] })
-  }
-
-  const existing = cart.items.find((item) => item.productId.toString() === String(productId))
-  if (existing) {
-    existing.qty = Math.min(existing.qty + parsedQty, product.stock)
-    existing.price = product.price
-    existing.stock = product.stock
-  } else {
-    cart.items.push({
-      productId,
-      title: product.title || product.name,
-      price: product.price,
-      image: product.thumbnail || product.images?.[0] || product.image || '',
-      qty: Math.min(parsedQty, product.stock),
-      stock: product.stock
-    })
-  }
-
-  cart.updatedAt = Date.now()
-  await cart.save()
-  res.json({ cart })
+// One write for the whole guest bag. Retrying the same merge must not double quantities.
+export const mergeCart = asyncHandler(async (req, res) => {
+  const { items, mergeId } = req.body
+  requireValid(Array.isArray(items) && typeof mergeId === 'string' && /^[a-z0-9-]{16,64}$/i.test(mergeId), 'Invalid bag')
+  const cart = await get(req.user._id)
+  if (cart.lastMergeId === mergeId) return res.json({ cart })
+  cart.lastMergeId = mergeId
+  await save(cart, [...cart.items, ...items], res)
 })
 
 export const updateCartItem = asyncHandler(async (req, res) => {
-  const { productId } = req.params
-  const parsedQty = Number(req.body.qty)
-  if (!mongoose.Types.ObjectId.isValid(String(productId))) {
-    return res.status(400).json({ message: 'Invalid Product ID' })
-  }
-  if (!Number.isInteger(parsedQty) || parsedQty > 50) {
-    return res.status(400).json({ message: 'Valid integer quantity is required' })
-  }
-
-  const product = await Product.findById(productId)
-  if (!product) return res.status(404).json({ message: 'Product not found' })
-
-  const cart = await Cart.findOne({ user: req.user._id })
-  if (!cart) return res.status(404).json({ message: 'Cart not found' })
-
-  const item = cart.items.find((i) => i.productId.toString() === String(productId))
-  if (!item) return res.status(404).json({ message: 'Cart item not found' })
-
-  if (parsedQty <= 0) {
-    cart.items = cart.items.filter((i) => i.productId.toString() !== String(productId))
-  } else {
-    item.qty = Math.min(parsedQty, product.stock)
-    item.price = product.price
-    item.stock = product.stock
-  }
-
-  cart.updatedAt = Date.now()
-  await cart.save()
-  res.json({ cart })
+  const cart = await get(req.user._id)
+  const item = cart.items.find(i => matches(i, req.params.productId, req.body.finish))
+  requireValid(item, 'Item not found', 404)
+  const qty = Number(req.body.qty)
+  requireValid(Number.isInteger(qty) && qty >= 0, 'Invalid quantity')
+  if (qty) item.qty = qty
+  await save(cart, qty ? cart.items : cart.items.filter(i => i !== item), res)
 })
 
 export const removeCartItem = asyncHandler(async (req, res) => {
-  const { productId } = req.params
-  const cart = await Cart.findOne({ user: req.user._id })
-  if (!cart) return res.status(404).json({ message: 'Cart not found' })
-
-  cart.items = cart.items.filter((item) => item.productId.toString() !== String(productId))
-  cart.updatedAt = Date.now()
+  const cart = await get(req.user._id)
+  cart.items = cart.items.filter(i => !matches(i, req.params.productId, req.query.finish))
+  cart.updatedAt = new Date()
   await cart.save()
   res.json({ cart })
 })
 
 export const clearCart = asyncHandler(async (req, res) => {
-  const cart = await Cart.findOne({ user: req.user._id })
-  if (cart) {
-    cart.items = []
-    cart.updatedAt = Date.now()
-    await cart.save()
-  }
+  await Cart.updateOne({ user: req.user._id }, { items: [], updatedAt: new Date() })
   res.json({ cart: { items: [] } })
 })

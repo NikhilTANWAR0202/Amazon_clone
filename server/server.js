@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import mongoose from 'mongoose'
+import { expireReservations } from './utils/payment.js'
 import app from './app.js'
 import { sync3dLibraryOnBoot } from './utils/sync3dLibraryOnBoot.js'
 
@@ -8,15 +9,14 @@ const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/amazon_clon
 
 mongoose
   .connect(mongoUri)
-  .then(async () => {
+  .then(() => {
     console.log('MongoDB Connected')
-    try {
-      await sync3dLibraryOnBoot()
-    } catch (syncErr) {
-      console.warn('[3D Library] Startup sync warning:', syncErr.message)
-    }
     app.listen(port, () => {
       console.log(`Server listening on port ${port}`)
+      sync3dLibraryOnBoot().catch(err => console.warn('[3D Library] Startup sync warning:', err.message))
+      const releaseExpired = () => expireReservations().catch(err => console.error('Reservation cleanup failed', err.message))
+      releaseExpired()
+      setInterval(releaseExpired, 60000).unref()
     })
   })
   .catch((err) => {

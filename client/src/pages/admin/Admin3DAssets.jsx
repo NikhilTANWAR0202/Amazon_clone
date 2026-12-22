@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { FaCube, FaCheckCircle, FaExclamationTriangle, FaSearch, FaUpload } from 'react-icons/fa'
+import WebGLErrorBoundary from '../../components/three/WebGLErrorBoundary'
 import ProductInspectionScene from '../../archive/ProductInspectionScene'
 import api from '../../services/api'
 import styles from './Admin.module.css'
@@ -368,12 +369,14 @@ export default function Admin3DAssets() {
 
                 {/* Live Interactive R3F Stage inside Admin Console */}
                 <div style={{ height: 290, background: '#ECE8E0', borderBottom: '1px solid var(--admin-border)' }}>
-                  <ProductInspectionScene
-                    product={selected}
-                    blueprintMode={previewBlueprint}
-                    showGrid={previewBlueprint}
-                    autoRotate
-                  />
+                  <WebGLErrorBoundary key={selected._id} fallback={<p>3D preview unavailable.</p>}>
+                    <ProductInspectionScene
+                      product={selected}
+                      blueprintMode={previewBlueprint}
+                      showGrid={previewBlueprint}
+                      autoRotate
+                    />
+                  </WebGLErrorBoundary>
                 </div>
 
                 <div style={{ padding: 18, display: 'grid', gap: 16 }}>

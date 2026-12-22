@@ -61,8 +61,8 @@ export default function ProfileOrders() {
                   </div>
                   <div className={styles.orderItems}>
                     {order.items?.map((item) => (
-                      <div key={item.productId || item.id} className={styles.orderItemRow}>
-                        <span>{item.title} x {item.quantity}</span>
+                      <div key={item._id || JSON.stringify([item.productId, item.finish])} className={styles.orderItemRow}>
+                        <span>{item.title}{item.finish && ' · ' + item.finish} x {item.quantity}</span>
                         <span>{formatCurrency(item.price * item.quantity)}</span>
                       </div>
                     ))}

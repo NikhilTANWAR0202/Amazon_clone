@@ -20,6 +20,7 @@ import { getProductBlueprint } from '../../archive/archiveConfig'
 import '../../archive/archive.css'
 import ProductGrid from '../../components/ProductGrid/ProductGrid'
 import { useAuth } from '../../context/AuthContext'
+import WebGLErrorBoundary, { detectWebGLSupport } from '../../components/three/WebGLErrorBoundary'
 import { useCart } from '../../context/CartContext'
 import { normalizeProductItem, ProductContext } from '../../context/ProductContext'
 import { useWishlist } from '../../context/WishlistContext'
@@ -98,7 +99,8 @@ export default function ProductDetails() {
   }, [id])
 
   const product = fetchedProduct || contextProduct
-  const has3d = Boolean(product?.model3d?.modelUrl)
+  const [graphicsReady, setGraphicsReady] = useState(detectWebGLSupport)
+  const has3d = graphicsReady && Boolean(product?.model3d?.modelUrl)
   const blueprint = useMemo(() => (product ? getProductBlueprint(product) : null), [product])
   const variants = product?.model3d?.variants || []
   const activeVariant = variants[variantIdx] || null
@@ -240,15 +242,15 @@ export default function ProductDetails() {
       : product.rating || 0
   )
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     if (!inStock) return
-    addToCart(product, qty)
+    if (!await addToCart(product, qty, activeVariant?.name)) return
     toast.success(`Added ${qty} × ${product.title} to bag`)
   }
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
     if (!inStock) return
-    addToCart(product, qty)
+    if (!await addToCart(product, qty, activeVariant?.name)) return
     navigate('/cart')
   }
 
@@ -428,20 +430,22 @@ export default function ProductDetails() {
                 )}
 
                 <div className={styles.stageCanvas}>
-                  <Suspense fallback={<div className="skeleton" style={{ width: '100%', height: '100%' }} />}>
-                    <ProductInspectionScene
-                      product={product}
-                      variant={activeVariant}
-                      blueprintMode={activeTab === 'live-blueprint'}
-                      wireframe={showWireframe}
-                      showGrid={showGrid}
-                      projection={projection}
-                      cameraPreset={cameraPreset}
-                      autoRotate={autoRotate}
-                      resetSignal={resetSignal}
-                      zoomCommand={zoomCmd}
-                    />
-                  </Suspense>
+                  <WebGLErrorBoundary onError={() => setGraphicsReady(false)}>
+                    <Suspense fallback={<div className="skeleton" style={{ width: '100%', height: '100%' }} />}>
+                      <ProductInspectionScene
+                        product={product}
+                        variant={activeVariant}
+                        blueprintMode={activeTab === 'live-blueprint'}
+                        wireframe={showWireframe}
+                        showGrid={showGrid}
+                        projection={projection}
+                        cameraPreset={cameraPreset}
+                        autoRotate={autoRotate}
+                        resetSignal={resetSignal}
+                        zoomCommand={zoomCmd}
+                      />
+                    </Suspense>
+                  </WebGLErrorBoundary>
                 </div>
 
                 {/* 8 Camera Presets + Colorway Swatches Footer */}

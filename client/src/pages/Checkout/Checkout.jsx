@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { priceItems, gstPercent } from '../../../../shared/pricing.mjs'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
@@ -18,7 +19,7 @@ const paymentMethods = [
 export default function Checkout() {
   useSeo({ title: 'Checkout | NEST', robots: 'noindex, nofollow' })
 
-  const { cart, clearCart, setShippingAddress, setPaymentMethod } = useCart()
+  const { cart, syncing, syncError, retrySync, clearCart, setShippingAddress, setPaymentMethod } = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
 
@@ -54,16 +55,7 @@ export default function Checkout() {
     }
   }, [])
 
-  const subtotal = useMemo(() => {
-    return cart.items.reduce(
-      (sum, item) => sum + item.price * (item.qty ?? item.quantity ?? 1),
-      0
-    )
-  }, [cart.items])
-
-  const gst = Number((subtotal * 0.18).toFixed(2))
-  const shipping = subtotal >= 999 ? 0 : subtotal > 0 ? 49 : 0
-  const total = Number((subtotal + gst + shipping).toFixed(2))
+  const { subtotal, gst, shippingCost: shipping, total } = priceItems(cart.items)
 
   const handleAddressChange = (e) => {
     const { name, value } = e.target
@@ -72,7 +64,7 @@ export default function Checkout() {
 
   const saveAddress = () => {
     setShippingAddress(address)
-    setSuccess('Delivery address saved successfully.')
+    setSuccess('Address saved for this checkout.')
     setError('')
   }
 
@@ -84,6 +76,7 @@ export default function Checkout() {
 
   const orderItems = cart.items.map((item) => ({
     productId: item.id,
+    finish: item.finish,
     title: item.title,
     price: item.price,
     quantity: item.qty || item.quantity || 1,
@@ -94,52 +87,11 @@ export default function Checkout() {
     paymentMethods.find((pm) => pm.type === selectedPayment)?.label ||
     'Cash on Delivery'
 
-  // Razorpay payment success
-  const scheduleSuccessRedirect = () => {
-    redirectTimerRef.current = window.setTimeout(() => {
-      setShowSuccess(false)
-      navigate('/orders')
-    }, 3000)
-  }
-
-  const handlePaymentSuccess = async (paymentInfo) => {
-    setLoading(true)
-
-    try {
-      // verify stock for each item before creating order
-      for (const item of orderItems) {
-        const res = await api.get(`/products/${item.productId}`)
-        const prod = res.data.product
-        if (!prod) throw new Error('Product not found: ' + item.title)
-        if ((prod.stock || 0) < item.quantity) {
-          throw new Error(`Not enough stock for ${prod.title || prod.name}: requested ${item.quantity}, available ${prod.stock || 0}`)
-        }
-      }
-      await api.post('/orders', {
-        items: orderItems,
-        address,
-        paymentMethod: 'Razorpay',
-        paymentStatus: 'Paid',
-        paymentInfo,
-        payment: paymentInfo,
-        shippingCost: shipping,
-        gst,
-        discount: 0,
-        total
-      })
-
-      clearCart()
-      setLoading(false)
-      setShowSuccess(true)
-      scheduleSuccessRedirect()
-    } catch (err) {
-      console.error(err)
-      setError(
-        err.response?.data?.message ||
-          'Unable to save order after payment.'
-      )
-      setLoading(false)
-    }
+  // Both payment paths return only after the server records the order.
+  const handlePaymentSuccess = () => {
+    clearCart()
+    setShowSuccess(true)
+    redirectTimerRef.current = window.setTimeout(() => navigate('/orders', { replace: true }), 3000)
   }
 
   // Cash on Delivery / normal order
@@ -165,35 +117,21 @@ export default function Checkout() {
     setLoading(true)
 
     try {
-      // verify stock for each item before creating order
-      for (const item of orderItems) {
-        const res = await api.get(`/products/${item.productId}`)
-        const prod = res.data.product
-        if (!prod) throw new Error('Product not found: ' + item.title)
-        if ((prod.stock || 0) < item.quantity) {
-          throw new Error(`Not enough stock for ${prod.title || prod.name}: requested ${item.quantity}, available ${prod.stock || 0}`)
-        }
-      }
-      await api.post('/orders', {
-        items: orderItems,
-        address,
-        paymentMethod: paymentMethodLabel,
-        shippingCost: shipping,
-        gst,
-        discount: 0,
-        total
-      })
+      await api.post('/orders', { items: orderItems, address, paymentMethod: paymentMethodLabel })
 
-      clearCart()
-      setLoading(false)
-      setShowSuccess(true)
-      scheduleSuccessRedirect()
+      handlePaymentSuccess()
     } catch (err) {
-      console.error(err)
       setError(err.response?.data?.message || 'Unable to place order')
       setLoading(false)
     }
   }
+
+  if (syncing) return <div className="container" role="status">Syncing your bag…</div>
+  if (syncError) return (
+    <div className="container" role="alert">
+      {syncError} <button type="button" onClick={retrySync}>Retry</button>
+    </div>
+  )
 
   if (cart.items.length === 0 && !showSuccess) {
     return (
@@ -224,7 +162,7 @@ export default function Checkout() {
         </div>
       )}
 
-      <div className={styles.checkoutPage}>
+      {!showSuccess && <div className={styles.checkoutPage}>
         {/* Delivery Address */}
         <div className={styles.checkoutSection}>
           <h2 className={styles.checkoutTitle}>Delivery address</h2>
@@ -324,7 +262,7 @@ export default function Checkout() {
         <div className={styles.checkoutSection}>
           <h3 className={styles.checkoutStepTitle}>Payment method</h3>
           <p className={styles.checkoutSubtitle}>
-            Portfolio sandbox checkout: no real money is charged. Order pricing, 18% GST, shipping, and inventory are verified server-side.
+            Portfolio sandbox checkout: no real money is charged. Order pricing, {gstPercent}% GST, shipping, and inventory are verified server-side.
           </p>
 
           <div className={styles.paymentOptions}>
@@ -343,6 +281,7 @@ export default function Checkout() {
           {selectedPayment === 'razorpay' && (
             <RazorpayCheckout
               amount={total}
+              items={orderItems}
               user={user}
               address={address}
               onSuccess={handlePaymentSuccess}
@@ -355,8 +294,13 @@ export default function Checkout() {
           <h3 className={styles.checkoutStepTitle}>Order summary</h3>
 
           <div className={styles.summaryCard}>
+            {orderItems.map(item => (
+              <div className={styles.summaryLine} key={JSON.stringify([item.productId, item.finish])}>
+                <span>{item.title}{item.finish && ' · ' + item.finish} × {item.quantity}</span>
+              </div>
+            ))}
             <div className={styles.summaryLine}>
-              <span>Subtotal ({cart.items.length} items)</span>
+              <span>Subtotal ({cart.items.reduce((n, item) => n + item.qty, 0)} units)</span>
               <span>{formatCurrency(subtotal)}</span>
             </div>
 
@@ -392,7 +336,7 @@ export default function Checkout() {
             )}
           </div>
         </div>
-      </div>
+      </div>}
     </>
   )
 }

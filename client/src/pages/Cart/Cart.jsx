@@ -1,3 +1,4 @@
+import { priceItems, gstPercent, freeShippingThreshold, flatShippingFee } from '../../../../shared/pricing.mjs'
 import { Link, useNavigate } from 'react-router-dom'
 import { FaCube, FaShieldAlt, FaTruck } from 'react-icons/fa'
 import { useCart } from '../../context/CartContext'
@@ -10,24 +11,24 @@ export default function Cart() {
   useSeo({ title: 'Shopping Bag | NEST', robots: 'noindex, nofollow' })
 
   const navigate = useNavigate()
-  const { cart, removeFromCart, updateQty } = useCart()
+  const { cart, syncing, syncError, retrySync, removeFromCart, updateQty } = useCart()
   const { add, isIn } = useWishlist()
 
   const totalUnits = cart.items.reduce((sum, i) => sum + Number(i.qty || 1), 0)
-  const subtotal = cart.items.reduce((sum, i) => sum + Number(i.price || 0) * (i.qty || 1), 0)
-  const gst = +(subtotal * 0.18).toFixed(2)
-  const shipping = subtotal >= 999 ? 0 : subtotal > 0 ? 49 : 0
-  const total = +(subtotal + gst + shipping).toFixed(2)
+  const { subtotal, gst, shippingCost: shipping, total } = priceItems(cart.items)
 
-  const handleSaveForLater = (item) => {
+  const handleSaveForLater = async (item) => {
     if (isIn(item.id)) {
       navigate('/wishlist')
       return
     }
+    if (!await removeFromCart(item.id, item.finish)) return
     add(item)
-    removeFromCart(item.id)
     navigate('/wishlist')
   }
+
+  if (syncing) return <div className="container" role="status">Syncing your bag…</div>
+  if (syncError) return <div className="container" role="alert">{syncError} <button onClick={retrySync}>Retry</button></div>
 
   return (
     <div className={styles.cartWrap}>
@@ -71,7 +72,7 @@ export default function Cart() {
                     item.model3d?.posterUrl || item.images?.[0] || item.image || item.thumbnail || ''
                   const brandLabel = item.brand || item.category || 'NEST'
                   return (
-                    <article key={item.id} className={styles.cartItem}>
+                    <article key={JSON.stringify([item.id, item.finish])} className={styles.cartItem}>
                       <Link to={`/product/${item.id}`} className={styles.itemImage} aria-label={`Inspect ${item.title}`}>
                         <span className={styles.itemIndex}>{String(idx + 1).padStart(2, '0')}</span>
                         <img src={imgSrc} alt={item.title || 'Product'} loading="lazy" />
@@ -86,13 +87,13 @@ export default function Cart() {
                         </div>
 
                         <h2 className={styles.itemTitle}>
-                          <Link to={`/product/${item.id}`}>{item.title}</Link>
+                          <Link to={`/product/${item.id}`}>{item.title}{item.finish && ' · ' + item.finish}</Link>
                         </h2>
 
                         <div className={styles.itemMessage}>
-                          {subtotal >= 999
+                          {subtotal >= freeShippingThreshold
                             ? 'Qualifies for complimentary standard delivery.'
-                            : `Add ${formatCurrency(999 - subtotal)} more for complimentary delivery (₹49 flat below ₹999).`}
+                            : `Add ${formatCurrency(freeShippingThreshold - subtotal)} more for complimentary delivery (₹${flatShippingFee} flat below ₹${freeShippingThreshold}).`}
                         </div>
 
                         <div className={styles.itemActions}>
@@ -101,7 +102,7 @@ export default function Cart() {
                               type="button"
                               className={styles.qtyButton}
                               aria-label={`Decrease quantity for ${item.title}`}
-                              onClick={() => updateQty(item.id, Math.max(1, (item.qty || 1) - 1))}
+                              onClick={() => updateQty(item.id, Math.max(1, (item.qty || 1) - 1), item.finish)}
                             >
                               −
                             </button>
@@ -110,7 +111,7 @@ export default function Cart() {
                               type="button"
                               className={styles.qtyButton}
                               aria-label={`Increase quantity for ${item.title}`}
-                              onClick={() => updateQty(item.id, Math.min(50, (item.qty || 1) + 1))}
+                              onClick={() => updateQty(item.id, Math.min(50, (item.qty || 1) + 1), item.finish)}
                             >
                               +
                             </button>
@@ -132,7 +133,7 @@ export default function Cart() {
                           <button
                             type="button"
                             className={`${styles.actionButton} ${styles.removeBtn}`}
-                            onClick={() => removeFromCart(item.id)}
+                            onClick={() => removeFromCart(item.id, item.finish)}
                           >
                             Remove
                           </button>
@@ -166,7 +167,7 @@ export default function Cart() {
                     <strong className="tnum">{formatCurrency(subtotal)}</strong>
                   </div>
                   <div className={styles.summaryRow}>
-                    <span>Estimated GST (18%)</span>
+                    <span>Estimated GST ({gstPercent}%)</span>
                     <span className="tnum">{formatCurrency(gst)}</span>
                   </div>
                   <div className={styles.summaryRow}>
@@ -195,7 +196,7 @@ export default function Cart() {
                   </li>
                   <li>
                     <FaTruck aria-hidden="true" />
-                    <span>Complimentary delivery on orders over ₹999.</span>
+                    <span>Complimentary delivery on orders of ₹{freeShippingThreshold} or more.</span>
                   </li>
                 </ul>
               </div>

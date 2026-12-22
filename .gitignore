@@ -17,3 +17,4 @@ authcookie.txt
 *.blend1
 __pycache__/
 *.pyc
+/preview-dist/

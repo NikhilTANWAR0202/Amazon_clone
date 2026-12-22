@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import WebGLErrorBoundary, { detectWebGLSupport } from '../components/three/WebGLErrorBoundary'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
@@ -6,15 +7,6 @@ import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
 import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json'
 import BRAND from '../config/brand'
-
-function hasWebGLSupport() {
-  try {
-    const c = document.createElement('canvas')
-    return Boolean(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))
-  } catch {
-    return false
-  }
-}
 
 /**
  * Interactive 3D Cobalt-Blue "NEST" Extruded Architectural Wordmark Sculpture
@@ -112,7 +104,7 @@ export default function NovoraBrandHero({
   onCursorChange,
   paused = false
 }) {
-  const [webglOk] = useState(() => hasWebGLSupport())
+  const [webglOk] = useState(detectWebGLSupport)
   const [reducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   )
@@ -228,41 +220,43 @@ export default function NovoraBrandHero({
         aria-label="Interactive 3D cobalt NEST wordmark sculpture. Drag or right-drag to rotate."
       >
         {webglOk ? (
-          <Canvas
-            dpr={[1, 1.5]}
-            camera={{ position: [0, 0.08, 7.2], fov: 31 }}
-            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-            style={{ width: '100%', height: '100%', background: 'transparent' }}
-          >
-            <ambientLight intensity={0.82} color="#F3F0EA" />
-            <directionalLight position={[4.5, 6.2, 6.8]} intensity={1.85} color="#FFFBF4" />
-            <directionalLight position={[-5.2, 2.4, 3.8]} intensity={0.78} color="#DCE4FF" />
-            <directionalLight position={[0, -3.2, 4.2]} intensity={0.35} color="#ECE8E0" />
-            <Environment resolution={64}>
-              <Lightformer form="rect" intensity={1.8} position={[0, 4, 4]} scale={[10, 3, 1]} color="#FFFFFF" />
-              <Lightformer form="rect" intensity={0.9} position={[-6, 1, 2]} scale={[4, 6, 1]} color="#E8EEFF" />
-              <Lightformer form="rect" intensity={0.7} position={[6, -1, 2]} scale={[4, 5, 1]} color="#F3ECE0" />
-            </Environment>
-            <Suspense fallback={null}>
-              <NestSculptureMesh
-                dragStateRef={dragStateRef}
-                scrollRef={scrollRef}
-                reducedMotion={reducedMotion}
-                paused={paused}
+          <WebGLErrorBoundary fallback={<div className="nv-hero-fallback">{BRAND.wordmark}</div>}>
+            <Canvas
+              dpr={[1, 1.5]}
+              camera={{ position: [0, 0.08, 7.2], fov: 31 }}
+              gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+              style={{ width: '100%', height: '100%', background: 'transparent' }}
+            >
+              <ambientLight intensity={0.82} color="#F3F0EA" />
+              <directionalLight position={[4.5, 6.2, 6.8]} intensity={1.85} color="#FFFBF4" />
+              <directionalLight position={[-5.2, 2.4, 3.8]} intensity={0.78} color="#DCE4FF" />
+              <directionalLight position={[0, -3.2, 4.2]} intensity={0.35} color="#ECE8E0" />
+              <Environment resolution={64}>
+                <Lightformer form="rect" intensity={1.8} position={[0, 4, 4]} scale={[10, 3, 1]} color="#FFFFFF" />
+                <Lightformer form="rect" intensity={0.9} position={[-6, 1, 2]} scale={[4, 6, 1]} color="#E8EEFF" />
+                <Lightformer form="rect" intensity={0.7} position={[6, -1, 2]} scale={[4, 5, 1]} color="#F3ECE0" />
+              </Environment>
+              <Suspense fallback={null}>
+                <NestSculptureMesh
+                  dragStateRef={dragStateRef}
+                  scrollRef={scrollRef}
+                  reducedMotion={reducedMotion}
+                  paused={paused}
+                />
+              </Suspense>
+              {/* frames={1} bakes soft shadow ONCE on mount — zero GPU lag during scroll! */}
+              <ContactShadows
+                frames={1}
+                resolution={256}
+                position={[0, -1.32, 0]}
+                opacity={0.3}
+                scale={12}
+                blur={2.4}
+                far={3.8}
+                color="#141824"
               />
-            </Suspense>
-            {/* frames={1} bakes soft shadow ONCE on mount — zero GPU lag during scroll! */}
-            <ContactShadows
-              frames={1}
-              resolution={256}
-              position={[0, -1.32, 0]}
-              opacity={0.3}
-              scale={12}
-              blur={2.4}
-              far={3.8}
-              color="#141824"
-            />
-          </Canvas>
+            </Canvas>
+          </WebGLErrorBoundary>
         ) : (
           <div className="nv-hero-fallback">{BRAND.wordmark}</div>
         )}
@@ -272,7 +266,7 @@ export default function NovoraBrandHero({
         <span className="nv-hero-subtitle">{BRAND.descriptor}</span>
         <span className="nv-hero-rule" aria-hidden="true" />
         <p className="nv-hero-tagline">{BRAND.tagline}</p>
-        <span className="nv-hero-hint">Right-drag or drag wordmark to inspect · 9 Collections · 36 Real Objects</span>
+        <span className="nv-hero-hint">Drag to rotate · 9 Collections · 36 Real Objects</span>
       </div>
 
       <button

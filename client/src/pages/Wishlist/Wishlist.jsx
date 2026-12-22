@@ -10,8 +10,8 @@ export default function Wishlist(){
   const { wishlist, remove } = useWishlist()
   const { addToCart, cart } = useCart()
 
-  const moveToCart = (item) => {
-    addToCart({ ...item, id: item.id, images: item.images || [item.image] }, 1)
+  const moveToCart = async (item) => {
+    if (!await addToCart({ ...item, id: item.id, images: item.images || [item.image] }, 1, item.finish)) return
     remove(item.id)
   }
 

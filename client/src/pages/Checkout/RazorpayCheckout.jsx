@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import api from '../../services/api'
 import styles from './RazorpayCheckout.module.css'
 
-function RazorpayCheckout({ amount, user, address, onSuccess }) {
+function RazorpayCheckout({ amount, items, user, address, onSuccess }) {
+  const attempt = useRef(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -63,7 +64,13 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
       }
 
       // Create order on backend
-      const response = await api.post('/payment/create-order', { amount })
+      const lines = items.map(({ productId, finish, quantity }) => ({ productId, finish, quantity }))
+      const payload = { items: lines, address, expectedPaise: Math.round(amount * 100) }
+      const keyForBag = JSON.stringify(payload)
+      if (attempt.current?.keyForBag !== keyForBag) {
+        attempt.current = { keyForBag, id: crypto.randomUUID() }
+      }
+      const response = await api.post('/payment/create-order', { ...payload, checkoutId: attempt.current.id })
       const { order, key } = response.data
 
       if (!order || !order.id || !key) {
@@ -86,10 +93,6 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
           contact: address?.phone || ''
         },
 
-        notes: {
-          address: `${address?.addressLine1 || ''}, ${address?.city || ''}`
-        },
-
         theme: {
           color: '#0b6e4f'
         },
@@ -103,22 +106,15 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
             })
 
             if (verifyRes.data.success) {
-              await onSuccess({
-                paymentId: paymentResponse.razorpay_payment_id,
-                orderId: paymentResponse.razorpay_order_id,
-                signature: paymentResponse.razorpay_signature,
-                method: 'Razorpay',
-                status: 'Paid'
-              })
+              onSuccess()
             } else {
               setError('Payment verification failed.')
               setLoading(false)
             }
           } catch (err) {
-            console.error(err)
             setError(
               err.response?.data?.message ||
-                'Payment verification failed. Please try again.'
+                'Confirmation pending. Check Orders before paying again.'
             )
             setLoading(false)
           }
@@ -126,6 +122,10 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
 
         modal: {
           ondismiss: () => {
+            attempt.current = null
+            api.post('/payment/cancel', { razorpay_order_id: order.id }).catch(() => {
+              setError('Stock will be released automatically when this reservation expires.')
+            })
             setLoading(false)
           }
         }
@@ -134,7 +134,6 @@ function RazorpayCheckout({ amount, user, address, onSuccess }) {
       const razorpayWindow = new window.Razorpay(options)
       razorpayWindow.open()
     } catch (err) {
-      console.error(err)
       setError(
         err.response?.data?.message ||
           'Unable to start Razorpay payment.'

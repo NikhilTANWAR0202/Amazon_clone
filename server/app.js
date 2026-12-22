@@ -13,6 +13,7 @@ import adminRoutes from './routes/adminRoutes.js'
 import authRoutes from './routes/authRoutes.js'
 import cartRoutes from './routes/cartRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
+import { paymentWebhook } from './controllers/paymentController.js'
 import paymentRoutes from './routes/paymentRoutes.js'
 import productRoutes from './routes/productRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
@@ -50,6 +51,9 @@ app.use(
   })
 )
 
+app.post('/api/payment/webhook', express.raw({ type: 'application/json', limit: '256kb' }), paymentWebhook)
+// Public, credential-free readiness signal for the separate static preview.
+app.get('/store-ready', cors(), (req, res) => res.set('Cache-Control', 'no-store').json({ ready: true }))
 app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 app.use(cookieParser())

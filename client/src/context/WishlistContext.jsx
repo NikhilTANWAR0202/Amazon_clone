@@ -1,7 +1,8 @@
+import { useAuth } from './AuthContext'
 import { createContext, useContext, useEffect, useReducer } from 'react'
 
 const WishlistContext = createContext()
-const LOCAL_KEY = 'Amazon_wishlist'
+
 
 const initialState = { items: [] }
 
@@ -23,15 +24,17 @@ function reducer(state, action){
 }
 
 export const WishlistProvider = ({ children }) =>{
+  const { user } = useAuth()
+  const key = 'nest_wishlist_' + (user?.id || user?._id || 'guest')
   const init = ()=>{
-    try{ const raw = localStorage.getItem(LOCAL_KEY); return raw ? { items: JSON.parse(raw) } : initialState }catch(e){ return initialState }
+    try{ const raw = localStorage.getItem(key); return raw ? { items: JSON.parse(raw) } : initialState }catch(e){ return initialState }
   }
 
   const [state, dispatch] = useReducer(reducer, initialState, init)
 
-  useEffect(()=>{ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(state.items)) }catch(e){} },[state.items])
+  useEffect(()=>{ try{ localStorage.setItem(key, JSON.stringify(state.items)) }catch(e){} },[key, state.items])
 
-  const add = (product) => dispatch({ type: 'ADD', payload: { id: product.id, title: product.title, price: product.price, images: product.images } })
+  const add = (product) => dispatch({ type: 'ADD', payload: { id: product.id, finish: product.finish, title: product.title, price: product.price, images: product.images } })
   const remove = (id) => dispatch({ type: 'REMOVE', payload: id })
   const toggle = (product) => {
     const exists = state.items.find(i=>i.id===product.id)

@@ -100,7 +100,7 @@ function getPresetVector(presetId, animationType) {
 }
 
 function ProductGLBMesh({
-  modelUrl,
+  scene,
   animationType = 'turntable',
   category = '',
   variant,
@@ -114,7 +114,6 @@ function ProductGLBMesh({
   customRotation = [0, 0, 0],
   onReady
 }) {
-  const { scene } = useGLTF(modelUrl)
   const rootRef = useRef(null)
   const bpProgressRef = useRef(blueprintMode ? 1 : 0)
   const gridMatRef = useRef(null)
@@ -541,7 +540,26 @@ function SmoothCameraDirector({
   return null
 }
 
-export default function ProductInspectionScene({
+// Load outside the Three renderer so rejected model requests reach the
+// storefront error boundary without taking down the canvas render loop.
+export default function ProductInspectionScene(props) {
+  if (!props.product?.model3d?.modelUrl) return <p>3D model unavailable for this product.</p>
+  return (
+    <Suspense fallback={null}>
+      <LoadedModel {...props} />
+    </Suspense>
+  )
+}
+
+function LoadedModel({ product, ...props }) {
+  const [mobile] = useState(() => window.innerWidth < 768)
+  const modelUrl = (mobile && product.model3d.mobileModelUrl) || product.model3d.modelUrl
+  const { scene } = useGLTF(modelUrl)
+  return <InspectionCanvas key={modelUrl} product={product} scene={scene} {...props} />
+}
+
+function InspectionCanvas({
+  scene,
   product,
   variant,
   blueprintMode = false,
@@ -559,36 +577,7 @@ export default function ProductInspectionScene({
   const [reducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   )
-  const [isMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
-
   const animationType = product?.model3d?.animationType || 'turntable'
-  // Adaptive mobile LOD: serve lightweight mobile GLB on mobile viewports, strictly for THIS product ID (zero fallback!)
-  const modelUrl =
-    (isMobile && product?.model3d?.mobileModelUrl) || product?.model3d?.modelUrl || ''
-
-  if (!modelUrl) {
-    return (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          placeItems: 'center',
-          padding: 32,
-          textAlign: 'center'
-        }}
-      >
-        <div>
-          <div className="nv-lbl" style={{ color: 'var(--cobalt)' }}>
-            3D Model Unavailable For This Record
-          </div>
-          <p style={{ marginTop: 8, fontFamily: 'var(--serif)', color: 'var(--muted)' }}>
-            NEST enforces strict 1-to-1 product model mapping and never substitutes unrelated 3D assets.
-          </p>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div
@@ -624,8 +613,7 @@ export default function ProductInspectionScene({
 
         <Suspense fallback={null}>
           <ProductGLBMesh
-            key={modelUrl}
-            modelUrl={modelUrl}
+            scene={scene}
             animationType={animationType}
             category={product?.category || ''}
             variant={variant}

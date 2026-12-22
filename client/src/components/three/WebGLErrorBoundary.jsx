@@ -4,10 +4,7 @@ export function detectWebGLSupport() {
   if (typeof window === 'undefined') return false
   try {
     const canvas = document.createElement('canvas')
-    const ctx =
-      canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ||
-      canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) ||
-      canvas.getContext('experimental-webgl')
+    const ctx = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false })
     if (!ctx) return false
     const loseExt = ctx.getExtension?.('WEBGL_lose_context')
     loseExt?.loseContext?.()

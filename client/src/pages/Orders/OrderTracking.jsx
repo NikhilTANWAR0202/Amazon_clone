@@ -102,9 +102,9 @@ export default function OrderTracking() {
           <h4>Order items</h4>
           <div style={{ display: 'grid', gap: 12 }}>
             {order.items.map((item) => (
-              <div key={item.productId} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: 12, border: '1px solid #e5e7eb', borderRadius: 10 }}>
+              <div key={item._id || JSON.stringify([item.productId, item.finish])} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: 12, border: '1px solid #e5e7eb', borderRadius: 10 }}>
                 <div>
-                  <div style={{ fontWeight: 700 }}>{item.title}</div>
+                  <div style={{ fontWeight: 700 }}>{item.title}{item.finish && ' · ' + item.finish}</div>
                   <div>{item.quantity} × {formatCurrency(item.price)}</div>
                 </div>
                 <div>{formatCurrency(item.price * item.quantity)}</div>

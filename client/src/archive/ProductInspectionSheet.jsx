@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useCart } from '../context/CartContext'
+import WebGLErrorBoundary, { detectWebGLSupport } from '../components/three/WebGLErrorBoundary'
 import api from '../services/api'
 import ProductBlueprintViewer from './ProductBlueprintViewer'
 import ProductInspectionScene, { CAMERA_PRESETS } from './ProductInspectionScene'
@@ -32,6 +33,7 @@ export default function ProductInspectionSheet({
   sourceRect,
   onClose,
   onOpenBag,
+  bagOpen,
   bagCount = 0
 }) {
   const navigate = useNavigate()
@@ -65,7 +67,8 @@ export default function ProductInspectionSheet({
   const activeVariant = variants[variantIdx] || null
   const stockCount = Number(product?.stock ?? product?.countInStock ?? 0)
   const inStock = stockCount > 0
-  const has3d = Boolean(product?.model3d?.modelUrl)
+  const [graphicsReady, setGraphicsReady] = useState(detectWebGLSupport)
+  const has3d = graphicsReady && Boolean(product?.model3d?.modelUrl)
   const originalPrice = Number(product?.originalPrice || product?.oldPrice || product?.price || 0)
   const discountPct =
     originalPrice > product?.price ? Math.round(((originalPrice - product.price) / originalPrice) * 100) : 0
@@ -165,18 +168,19 @@ export default function ProductInspectionSheet({
   }, [onClose, sourceRect, reduceMotion])
 
   useEffect(() => {
+    if (bagOpen) return
     const onKey = (e) => {
       if (e.key === 'Escape') handleClose()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [handleClose])
+  }, [handleClose, bagOpen])
 
   const handleAddToBag = async () => {
     if (!inStock || adding) return
     setAdding(true)
     try {
-      await addToCart(product, qty)
+      if (!await addToCart(product, qty, activeVariant?.name)) return
       toast.success(`Added ${product.title} to your NEST bag`)
       onOpenBag?.()
     } catch {
@@ -190,7 +194,7 @@ export default function ProductInspectionSheet({
     if (!inStock || adding) return
     setAdding(true)
     try {
-      await addToCart(product, qty)
+      if (!await addToCart(product, qty, activeVariant?.name)) return
       navigate('/checkout')
     } finally {
       setAdding(false)
@@ -242,7 +246,7 @@ export default function ProductInspectionSheet({
               <span>{product?.category}</span>
               <span>·</span>
               <span>{product?.brand || 'NEST'}</span>
-              {has3d && <span>· 3D VERIFIED 1:1</span>}
+              {has3d && <span>· Interactive 3D</span>}
             </span>
           </div>
 
@@ -346,6 +350,7 @@ export default function ProductInspectionSheet({
                   <button
                     type="button"
                     className={`nv-mini-ctrl${isLiveBlueprint ? ' is-active' : ''}`}
+                    hidden={!has3d}
                     onClick={() => selectMode(isLiveBlueprint ? 'product' : 'live-blueprint')}
                   >
                     {isLiveBlueprint ? 'Exit Live Blueprint' : 'Live 3D Blueprint'}
@@ -406,7 +411,7 @@ export default function ProductInspectionSheet({
                 { id: 'blueprint', label: 'Blueprint Sheets' },
                 { id: 'material', label: 'Material View' },
                 { id: 'specs', label: 'Specifications' }
-              ].map((tab) => (
+              ].filter(tab => has3d || ['product', 'blueprint', 'specs'].includes(tab.id)).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
@@ -508,47 +513,56 @@ export default function ProductInspectionSheet({
 
               {/* Dedicated 3D Canvas Container (unobstructed on mobile!) */}
               <div className="nv-stage-canvas-area">
-                {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
-                <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
-                  <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
-                    <defs>
-                      <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
-                        <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
-                        <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
-                      </filter>
-                      <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
-                        <g filter="url(#nvInspectInkF)" ref={blobsRef}>
-                          {INK_BLOBS.map(([x, y], i) => (
-                            <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
-                          ))}
-                        </g>
-                      </mask>
-                    </defs>
-                    <image
-                      href={posterSrc}
-                      x="30"
-                      y="30"
-                      width="540"
-                      height="620"
-                      preserveAspectRatio="xMidYMid meet"
-                      mask="url(#nvInspectInkM)"
-                    />
-                  </svg>
-                </div>
+                {!has3d ? (
+                  <div className="nv-stage-poster">
+                    <img src={posterSrc} alt={product.title} />
+                    <p>3D unavailable. Showing a product photo.</p>
+                  </div>
+                ) : (
+                  <WebGLErrorBoundary onError={() => { setGraphicsReady(false); setViewMode('product') }}>
+                  {/* Ink-Bleed SVG Poster Reveal transitioning seamlessly into live R3F model */}
+                  <div className={`nv-ink-veil${modelReady ? ' is-ready' : ''}`} aria-hidden={modelReady}>
+                    <svg viewBox="0 0 600 680" style={{ width: 'min(74%, 440px)', height: 'auto' }}>
+                      <defs>
+                        <filter id="nvInspectInkF" x="-30%" y="-30%" width="160%" height="160%">
+                          <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" />
+                          <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G" />
+                        </filter>
+                        <mask id="nvInspectInkM" maskUnits="userSpaceOnUse" x="-160" y="-160" width="920" height="1000">
+                          <g filter="url(#nvInspectInkF)" ref={blobsRef}>
+                            {INK_BLOBS.map(([x, y], i) => (
+                              <circle key={i} cx={x} cy={y} r="0" fill="#fff" />
+                            ))}
+                          </g>
+                        </mask>
+                      </defs>
+                      <image
+                        href={posterSrc}
+                        x="30"
+                        y="30"
+                        width="540"
+                        height="620"
+                        preserveAspectRatio="xMidYMid meet"
+                        mask="url(#nvInspectInkM)"
+                      />
+                    </svg>
+                  </div>
 
-                <ProductInspectionScene
-                  product={product}
-                  variant={activeVariant}
-                  blueprintMode={isLiveBlueprint}
-                  wireframe={isLiveBlueprint && showWireframe}
-                  showGrid={isLiveBlueprint && showGrid}
-                  projection={isLiveBlueprint ? projection : 'perspective'}
-                  cameraPreset={cameraPreset}
-                  autoRotate={animateParts && (viewMode === '360' || viewMode === 'product' || isLiveBlueprint)}
-                  resetSignal={resetSignal}
-                  zoomCommand={zoomCmd}
-                  onReady={() => setModelReady(true)}
-                />
+                  <ProductInspectionScene
+                    product={product}
+                    variant={activeVariant}
+                    blueprintMode={isLiveBlueprint}
+                    wireframe={isLiveBlueprint && showWireframe}
+                    showGrid={isLiveBlueprint && showGrid}
+                    projection={isLiveBlueprint ? projection : 'perspective'}
+                    cameraPreset={cameraPreset}
+                    autoRotate={animateParts && (viewMode === '360' || viewMode === 'product' || isLiveBlueprint)}
+                    resetSignal={resetSignal}
+                    zoomCommand={zoomCmd}
+                    onReady={() => setModelReady(true)}
+                  />
+                  </WebGLErrorBoundary>
+                )}
               </div>
 
               {/* Bottom Studio Controls */}
@@ -607,7 +621,7 @@ export default function ProductInspectionSheet({
               <ProductBlueprintViewer
                 product={product}
                 blueprint={blueprint}
-                onOpenLive3d={() => selectMode('live-blueprint')}
+                onOpenLive3d={has3d ? () => selectMode('live-blueprint') : undefined}
               />
             )}
 

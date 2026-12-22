@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom'
 import BRAND from '../config/brand'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
@@ -29,11 +29,11 @@ export default function NovoraArchiveApp() {
   const scrollRef = useRef({ target: 0, smooth: 0 })
   const [cursorState, setCursorState] = useState({ mode: 'normal', label: 'EXPLORE' })
 
-  const [openCategory, setOpenCategory] = useState(null)
+  const navigate = useNavigate()
+  const { state } = useLocation()
   const [categorySourceRect, setCategorySourceRect] = useState(null)
   const [savedProductIndex, setSavedProductIndex] = useState(0)
 
-  const [inspectProduct, setInspectProduct] = useState(null)
   const [productSourceRect, setProductSourceRect] = useState(null)
   const [bagOpen, setBagOpen] = useState(false)
 
@@ -58,26 +58,11 @@ export default function NovoraArchiveApp() {
     }
   }, [])
 
-  // Sync URL query params (?category=...&product=...)
-  useEffect(() => {
-    if (!categories.length) return
-    const catParam = searchParams.get('category')
-    const prodParam = searchParams.get('product')
-
-    if (catParam) {
-      const foundCat = categories.find((c) => c.name.toLowerCase() === catParam.toLowerCase())
-      if (foundCat) {
-        setOpenCategory(foundCat)
-        if (prodParam) {
-          const idx = foundCat.products.findIndex((p) => String(p._id) === String(prodParam))
-          if (idx >= 0) {
-            setSavedProductIndex(idx)
-            setInspectProduct(foundCat.products[idx])
-          }
-        }
-      }
-    }
-  }, [categories, searchParams])
+  // History is authoritative, including Back to a URL with no sheet selected.
+  const categoryName = searchParams.get('category')?.toLowerCase()
+  const openCategory = categories.find(c => c.name.toLowerCase() === categoryName)
+  const productIndex = openCategory?.products.findIndex(p => String(p._id) === searchParams.get('product')) ?? -1
+  const inspectProduct = openCategory?.products[productIndex]
 
   // Silky frame-rate-independent scroll damper (writes ONLY to scrollRef, zero setState on scroll!)
   useEffect(() => {
@@ -145,39 +130,34 @@ export default function NovoraArchiveApp() {
     (category, rect) => {
       setCategorySourceRect(rect || null)
       setSavedProductIndex(0)
-      setOpenCategory(category)
       setCursorState({ mode: 'normal', label: 'VIEW' })
-      setSearchParams({ category: category.name }, { replace: false })
+      setSearchParams({ category: category.name }, { state: { archiveLayer: 'category' } })
     },
     [setSearchParams]
   )
 
   const handleCloseCategory = useCallback(() => {
-    setOpenCategory(null)
-    setInspectProduct(null)
     setCursorState({ mode: 'normal', label: 'EXPLORE' })
-    setSearchParams({}, { replace: false })
-  }, [setSearchParams])
+    if (state?.archiveLayer === 'category') navigate(-1)
+    else setSearchParams({}, { replace: true })
+  }, [navigate, state, setSearchParams])
 
   const handleSelectProduct = useCallback(
     (product, rect, index) => {
       setProductSourceRect(rect || null)
       setSavedProductIndex(index)
-      setInspectProduct(product)
       setCursorState({ mode: 'normal', label: 'VIEW' })
       if (openCategory) {
-        setSearchParams({ category: openCategory.name, product: String(product._id) }, { replace: false })
+        setSearchParams({ category: openCategory.name, product: String(product._id) }, { state: { archiveLayer: 'product' } })
       }
     },
     [openCategory, setSearchParams]
   )
 
   const handleCloseInspection = useCallback(() => {
-    setInspectProduct(null)
-    if (openCategory) {
-      setSearchParams({ category: openCategory.name }, { replace: false })
-    }
-  }, [openCategory, setSearchParams])
+    if (state?.archiveLayer === 'product') navigate(-1)
+    else if (openCategory) setSearchParams({ category: openCategory.name }, { replace: true })
+  }, [navigate, state, openCategory, setSearchParams])
 
   useEffect(() => {
     window.__NOVORA_ARCHIVE__ = {
@@ -192,9 +172,8 @@ export default function NovoraArchiveApp() {
         for (const c of categories) {
           const idx = c.products.findIndex((p) => p.title.toLowerCase().includes(String(substr).toLowerCase()))
           if (idx >= 0) {
-            setOpenCategory(c)
             setSavedProductIndex(idx)
-            setInspectProduct(c.products[idx])
+            setSearchParams({ category: c.name, product: String(c.products[idx]._id) })
             return true
           }
         }
@@ -204,7 +183,7 @@ export default function NovoraArchiveApp() {
     return () => {
       delete window.__NOVORA_ARCHIVE__
     }
-  }, [categories, scrollToArchive, scrollToTop, handleOpenCategory])
+  }, [categories, scrollToArchive, scrollToTop, handleOpenCategory, setSearchParams])
 
   const modalActive = Boolean(openCategory || inspectProduct || bagOpen)
 
@@ -222,10 +201,10 @@ export default function NovoraArchiveApp() {
           <button type="button" className="nv-nav-link" onClick={scrollToArchive}>
             Collections
           </button>
-          <Link to="/products" className="nv-hide-sm">
+          <Link to="/products">
             Catalog
           </Link>
-          <Link to={user ? (user.role === 'admin' ? '/admin' : '/profile') : '/login'} className="nv-hide-sm">
+          <Link to={user ? (user.role === 'admin' ? '/admin' : '/profile') : '/login'} className="nv-account-link">
             {user ? (user.role === 'admin' ? 'Admin' : user.firstName || 'Account') : 'Account'}
           </Link>
           <button
@@ -268,20 +247,23 @@ export default function NovoraArchiveApp() {
         <CategoryDetailSheet
           category={openCategory}
           sourceRect={categorySourceRect}
-          initialProductIndex={savedProductIndex}
+          key={openCategory.name}
+          initialProductIndex={productIndex >= 0 ? productIndex : savedProductIndex}
           onProductIndexChange={setSavedProductIndex}
           onSelectProduct={handleSelectProduct}
           onClose={handleCloseCategory}
           onOpenBag={() => setBagOpen(true)}
           onCursorChange={handleCursorChange}
           bagCount={bagCount}
-          inspectingProduct={Boolean(inspectProduct)}
+          inspectingProduct={Boolean(inspectProduct || bagOpen)}
         />
       )}
 
       {/* Full-Screen Paper Product Inspection Studio & Technical Blueprint Viewer */}
       {inspectProduct && (
         <ProductInspectionSheet
+          key={inspectProduct._id}
+          bagOpen={bagOpen}
           product={inspectProduct}
           sourceRect={productSourceRect}
           onClose={handleCloseInspection}

@@ -418,7 +418,7 @@ describe('NOVORA 3D Backend API, Security & SEO Integration Tests', () => {
       assert.equal(checkProd.stock, 3)
     })
 
-    it('marks paymentStatus Paid ONLY when Razorpay HMAC-SHA256 signature verifies', async () => {
+    it('rejects even signed gateway details at the offline order endpoint', async () => {
       const orderId = 'order_test_999'
       const paymentId = 'pay_test_999'
       const validSig = crypto
@@ -443,8 +443,113 @@ describe('NOVORA 3D Backend API, Security & SEO Integration Tests', () => {
           paymentInfo: { orderId, paymentId, signature: validSig }
         }
       })
-      assert.equal(res.status, 201)
-      assert.equal(res.data.order.paymentStatus, 'Paid')
+      assert.equal(res.status, 400)
+      assert.equal((await Product.findById(seededProduct._id)).stock, 3)
+    })
+
+    it('merges guest finishes once and preserves them independently', async () => {
+      const productId = String(seededProduct._id)
+      await Product.updateOne({ _id: productId }, { $push: { 'model3d.variants': { name: 'Silver', color: '#aaa' } } })
+      const post = (path, body) => request('/api/cart/' + path, { method: 'POST', cookie: customerCookie, body })
+      assert.equal((await post('add', { productId, finish: 'Blue' })).status, 400)
+      assert.equal((await post('add', { productId, finish: 'Silver' })).status, 200)
+      const guest = { mergeId: crypto.randomUUID(), items: [{ productId, qty: 1, finish: 'Midnight Navy' }] }
+      await post('merge', guest)
+      const merged = await post('merge', guest)
+      assert.deepEqual(merged.data.cart.items.map(i => [i.finish, i.qty]), [['Silver', 1], ['Midnight Navy', 1]])
+      assert.equal((await post('add', { productId, finish: 'Silver', qty: 2 })).status, 400)
+      const removed = await request('/api/cart/' + productId + '?finish=Silver', { method: 'DELETE', cookie: customerCookie })
+      assert.deepEqual(removed.data.cart.items.map(i => i.finish), ['Midnight Navy'])
+    })
+
+    it('reserves server-priced stock, verifies capture and reconciles one order on retries', async t => {
+      const info = await mongoose.connection.db.admin().command({ hello: 1 })
+      if (!info.setName && info.msg !== 'isdbgrid') return t.skip('Payment integration requires a replica set')
+      const { default: Intent } = await import('../models/PaymentIntent.js')
+      const { expireReservations } = await import('../utils/payment.js')
+      await Intent.init()
+      const productId = String(seededProduct._id)
+      const stock = async () => (await Product.findById(productId)).stock
+      const payload = {
+        checkoutId: crypto.randomUUID(), expectedPaise: 294882,
+        address: { fullName: 'Test Shopper', addressLine1: 'Test Road', city: 'Delhi', state: 'Delhi', zip: '110001', phone: '0000000000' },
+        items: [{ productId, finish: 'Midnight Navy', quantity: 1, price: 1 }]
+      }
+      const post = (path, body, cookie = customerCookie) => request('/api/payment/' + path, { method: 'POST', body, cookie })
+      const payment = { id: 'pay_test_123', captured: true, status: 'captured', currency: 'INR', amount: 294882 }
+      let created = 0
+      app.locals.testGateway = {
+        orders: { create: async options => ({ ...options, id: 'order_' + ++created }) },
+        payments: { fetch: async () => payment }
+      }
+      t.after(() => { delete app.locals.testGateway })
+      const start = () => post('create-order', payload)
+      assert.equal((await post('create-order', { ...payload, expectedPaise: 100 })).status, 409)
+      assert.equal(await stock(), 3)
+      const first = await start()
+      assert.equal(first.status, 200, first.data.message)
+      assert.equal(first.data.order.amount, 294882)
+      assert.equal((await post('create-order', { ...payload,
+        address: { ...payload.address, city: 'Other' }
+      })).status, 409)
+      assert.equal((await start()).data.order.id, first.data.order.id)
+      assert.equal(await stock(), 2)
+      const cancel = () => post('cancel', { razorpay_order_id: first.data.order.id })
+      await cancel()
+      await cancel()
+      assert.equal(await stock(), 3)
+      payload.checkoutId = crypto.randomUUID()
+      const expired = await start()
+      await Intent.updateOne({ gatewayId: expired.data.order.id }, { expiresAt: new Date(0) })
+      await expireReservations()
+      assert.equal(await stock(), 3)
+      payload.checkoutId = crypto.randomUUID()
+      payment.order_id = (await start()).data.order.id
+      const signed = {
+        razorpay_order_id: payment.order_id, razorpay_payment_id: payment.id,
+        razorpay_signature: crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+          .update(payment.order_id + '|' + payment.id).digest('hex')
+      }
+      const verify = () => post('verify', signed)
+      assert.equal((await post('verify', signed, customer2Cookie)).status, 404)
+      assert.equal((await post('verify', { ...signed, razorpay_signature: 'invalid' })).status, 400)
+      payment.amount = 5
+      assert.equal((await verify()).status, 409)
+      payment.amount = 294882
+      payment.currency = 'USD'
+      assert.equal((await verify()).status, 409)
+      payment.currency = 'INR'
+      payment.status = 'authorized'
+      assert.equal((await verify()).status, 409)
+      payment.status = 'captured'
+      process.env.RAZORPAY_WEBHOOK_SECRET = 'test-local-only'
+      const event = { event: 'payment.captured', payload: { payment: { entity: payment } } }
+      const webhook = () => request('/api/payment/webhook', {
+        method: 'POST', body: event, headers: {
+          'x-razorpay-signature': crypto.createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET)
+            .update(JSON.stringify(event)).digest('hex')
+        }
+      })
+      assert.equal((await post('webhook', event)).status, 400)
+      const [callback, push] = await Promise.all([verify(), webhook()])
+      assert.equal(callback.status, 200, callback.data.message)
+      assert.equal(push.status, 200)
+      assert.equal((await webhook()).status, 200)
+      assert.equal((await verify()).data.orderId, callback.data.orderId)
+      const orders = await Order.find({ razorpayOrderId: payment.order_id })
+      assert.equal(orders.length, 1)
+      assert.equal(orders[0].items[0].finish, 'Midnight Navy')
+      assert.equal(orders[0].paymentStatus, 'Paid')
+      assert.equal(orders[0].total, 2948.82)
+      assert.equal(await stock(), 2)
+      assert.equal((await Cart.findOne({ user: orders[0].user })).items.length, 0)
+      // A payment arriving after cancellation rechecks and reacquires stock once.
+      payment.id = 'pay_delayed_123'
+      payment.order_id = first.data.order.id
+      assert.equal((await webhook()).status, 200)
+      assert.equal((await webhook()).status, 200)
+      assert.equal(await stock(), 1)
+      assert.equal(await Order.countDocuments({ razorpayPaymentId: payment.id }), 1)
     })
 
     it('prevents IDOR: Customer 2 cannot read Customer 1 order (403)', async () => {

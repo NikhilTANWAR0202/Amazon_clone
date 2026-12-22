@@ -64,8 +64,8 @@ export default function Orders(){
             </div>
             <div style={{marginTop:16,display:'grid',gap:8}}>
               {order.items.map(item => (
-                <div key={item.productId} style={{display:'flex',justifyContent:'space-between'}}>
-                  <span>{item.title} x {item.quantity}</span>
+                <div key={item._id || JSON.stringify([item.productId, item.finish])} style={{display:'flex',justifyContent:'space-between'}}>
+                  <span>{item.title}{item.finish && ' · ' + item.finish} x {item.quantity}</span>
                   <span>{formatCurrency(item.price * item.quantity)}</span>
                 </div>
               ))}

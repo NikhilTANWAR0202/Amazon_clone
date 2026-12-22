@@ -1,198 +1,141 @@
-import { createContext, useContext, useEffect, useReducer } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import toast from 'react-hot-toast'
 import api from '../services/api'
 import { useAuth } from './AuthContext'
 
 const CartContext = createContext()
-const LOCAL_KEY = 'aurelia_cart_v2'
+const guestKey = 'nest_guest_items_v3'
 
-const initialState = {
-  items: [],
-  shippingAddress: null,
-  paymentMethod: null
+function readGuest() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(guestKey))
+    if (Array.isArray(saved?.items)) return saved
+  } catch {
+    // Storage may be unavailable in private browsing.
+  }
+  return { items: [] }
 }
 
-function reducer(state, action) {
-  switch (action.type) {
-    case 'ADD': {
-      const existing = state.items.find((i) => String(i.id) === String(action.payload.id))
-      if (existing) {
-        return {
-          ...state,
-          items: state.items.map((i) =>
-            String(i.id) === String(action.payload.id)
-              ? { ...i, qty: Math.min(50, i.qty + action.payload.qty) }
-              : i
-          )
-        }
-      }
-      return { ...state, items: [...state.items, action.payload] }
-    }
-    case 'REMOVE':
-      return { ...state, items: state.items.filter((i) => String(i.id) !== String(action.payload)) }
-    case 'UPDATE_QTY':
-      return {
-        ...state,
-        items: state.items
-          .map((i) => (String(i.id) === String(action.payload.id) ? { ...i, qty: action.payload.qty } : i))
-          .filter((i) => i.qty > 0)
-      }
-    case 'SET_ADDRESS':
-      return { ...state, shippingAddress: action.payload }
-    case 'SET_PAYMENT_METHOD':
-      return { ...state, paymentMethod: action.payload }
-    case 'CLEAR':
-      return { ...state, items: [] }
-    case 'REPLACE':
-      return action.payload
-    default:
-      return state
+function saveGuest(items) {
+  try {
+    if (items.length) localStorage.setItem(guestKey, JSON.stringify({ items, mergeId: crypto.randomUUID() }))
+    else localStorage.removeItem(guestKey)
+  } catch {
+    // Keep the current bag usable even when storage is unavailable.
   }
+}
+
+function fromServer(cart) {
+  return cart.items.map(item => ({
+    id: String(item.productId), title: item.title, finish: item.finish || '',
+    price: item.price, qty: item.qty, stock: item.stock, images: [item.image]
+  }))
 }
 
 export function CartProvider({ children }) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+  const account = user?.id || user?._id
+  // Older versions persisted contact details and unscoped account lines. Never import them.
+  useEffect(() => {
+    try { localStorage.removeItem('aurelia_cart_v2') } catch { /* storage disabled */ }
+  }, [])
+  if (loading) return null
+  return <SessionCart key={account || 'guest'} account={account}>{children}</SessionCart>
+}
 
-  const [state, dispatch] = useReducer(reducer, initialState, (init) => {
-    try {
-      const raw = localStorage.getItem(LOCAL_KEY)
-      return raw ? JSON.parse(raw) : init
-    } catch {
-      return init
-    }
-  })
-
-  const transformBackendCart = (backendCart) => ({
-    items: (backendCart?.items || []).map((item) => ({
-      id: String(item.productId),
-      title: item.title,
-      brand: item.brand || '',
-      category: item.category || '',
-      price: Number(item.price || 0),
-      images: item.image ? [item.image] : [],
-      qty: Number(item.qty || 1),
-      stock: Number(item.stock ?? 99),
-      product: { _id: String(item.productId), id: String(item.productId), title: item.title, price: item.price }
-    }))
-  })
+function SessionCart({ account, children }) {
+  const [items, setItems] = useState(() => account ? [] : readGuest().items)
+  const [shippingAddress, setShippingAddress] = useState(null)
+  const [paymentMethod, setPaymentMethod] = useState(null)
+  const [syncing, setSyncing] = useState(Boolean(account))
+  const [syncError, setSyncError] = useState('')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!user) return
-    let cancelled = false
-
-    const syncCart = async () => {
+    if (!account) return
+    let active = true
+    async function sync() {
+      const guest = readGuest()
       try {
-        const res = await api.get('/cart')
-        if (cancelled) return
-        const backendCart = res.data.cart || { items: [] }
-        if (backendCart.items.length === 0 && state.items.length > 0) {
-          for (const item of state.items) {
-            await api.post('/cart/add', { productId: item.id, qty: item.qty }).catch(() => null)
-          }
-          const saved = await api.get('/cart')
-          if (!cancelled) {
-            dispatch({ type: 'REPLACE', payload: { ...state, ...transformBackendCart(saved.data.cart) } })
-          }
-        } else {
-          dispatch({ type: 'REPLACE', payload: { ...state, ...transformBackendCart(backendCart) } })
-        }
-      } catch {
-        // fallback to local cart when offline
-      }
-    }
-
-    syncCart()
-    return () => {
-      cancelled = true
-    }
-  }, [user?.id])
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(state))
-    } catch {
-      // ignore storage errors
-    }
-  }, [state])
-
-  const addToCart = async (product, qty = 1) => {
-    const id = String(product.id || product._id)
-    const imgs = Array.isArray(product.images) && product.images.length
-      ? product.images
-      : product.image
-      ? [product.image]
-      : []
-    dispatch({
-      type: 'ADD',
-      payload: {
-        id,
-        product,
-        title: product.title || product.name,
-        brand: product.brand || '',
-        category: product.category || '',
-        price: Number(product.price || 0),
-        images: imgs,
-        model3d: product.model3d || null,
-        stock: Number(product.stock ?? 99),
-        qty
-      }
-    })
-    if (user) {
-      try {
-        await api.post('/cart/add', { productId: id, qty })
+        const response = guest.items.length
+          ? await api.post('/cart/merge', {
+            mergeId: guest.mergeId,
+            items: guest.items.map(({ id, finish, qty }) => ({ productId: id, finish, qty }))
+          })
+          : await api.get('/cart')
+        if (!active) return
+        if (guest.items.length && readGuest().mergeId === guest.mergeId) saveGuest([])
+        setItems(fromServer(response.data.cart))
+        setSyncError('')
       } catch (error) {
-        console.error('Backend cart add failed', error)
+        if (active) setSyncError(error.response?.data?.message || 'Could not sync your bag.')
+      } finally {
+        if (active) setSyncing(false)
       }
     }
+    // React StrictMode replays setup before the first microtask.
+    queueMicrotask(() => { if (active) sync() })
+    return () => { active = false }
+  }, [account, attempt])
+
+  async function change(id, finish, qty, product) {
+    if (syncing || syncError) {
+      toast.error(syncError || 'Please wait for your bag to sync.')
+      return false
+    }
+    const same = i => i.id === id && i.finish === finish
+    const current = items.find(same)
+    const nextQty = product ? (current?.qty || 0) + qty : qty
+    const otherQty = items.filter(i => i.id === id && !same(i)).reduce((n, i) => n + i.qty, 0)
+    if (nextQty && otherQty + nextQty > Math.min(50, product?.stock ?? current?.stock ?? 50)) {
+      toast.error('Quantity exceeds available stock or the 50-unit limit.')
+      return false
+    }
+    if (account) {
+      try {
+        const response = product
+          ? await api.post('/cart/add', { productId: id, finish, qty })
+          : nextQty ? await api.put('/cart/' + id, { qty, finish })
+            : await api.delete('/cart/' + id, { params: { finish } })
+        setItems(fromServer(response.data.cart))
+        return true
+      } catch (error) {
+        toast.error(error.response?.data?.message || 'Bag update failed. Please try again.')
+        return false
+      }
+    }
+    const next = current
+      ? items.map(i => same(i) ? { ...i, qty: nextQty } : i).filter(i => i.qty > 0)
+      : [...items, {
+        id, finish, qty, title: product.title || product.name, price: Number(product.price),
+        stock: product.stock, brand: product.brand, category: product.category,
+        images: product.images?.length ? product.images : [product.image]
+      }]
+    setItems(next)
+    saveGuest(next)
+    return true
   }
 
-  const removeFromCart = async (id) => {
-    dispatch({ type: 'REMOVE', payload: id })
-    if (user) {
-      try {
-        await api.delete(`/cart/${id}`)
-      } catch (error) {
-        console.error('Backend cart remove failed', error)
-      }
-    }
+  const addToCart = (product, qty = 1, finish = product.model3d?.variants?.[0]?.name || '') =>
+    change(String(product.id || product._id), finish, Number(qty), product)
+  const updateQty = (id, qty, finish = '') => change(id, finish, qty)
+  const removeFromCart = (id, finish = '') => change(id, finish, 0)
+  // The order endpoint already clears the server bag.
+  const clearCart = () => {
+    setItems([])
+    setShippingAddress(null)
+    setPaymentMethod(null)
+    if (!account) saveGuest([])
   }
-
-  const updateQty = async (id, qty) => {
-    dispatch({ type: 'UPDATE_QTY', payload: { id, qty } })
-    if (user) {
-      try {
-        await api.put(`/cart/${id}`, { qty })
-      } catch (error) {
-        console.error('Backend cart update failed', error)
-      }
-    }
+  const retrySync = () => {
+    setSyncing(true)
+    setAttempt(n => n + 1)
   }
-
-  const setShippingAddress = (address) => dispatch({ type: 'SET_ADDRESS', payload: address })
-  const setPaymentMethod = (paymentMethod) => dispatch({ type: 'SET_PAYMENT_METHOD', payload: paymentMethod })
-
-  const clearCart = async () => {
-    dispatch({ type: 'CLEAR' })
-    if (user) {
-      try {
-        await api.delete('/cart')
-      } catch (error) {
-        console.error('Backend cart clear failed', error)
-      }
-    }
-  }
-
   return (
-    <CartContext.Provider
-      value={{
-        cart: state,
-        addToCart,
-        removeFromCart,
-        updateQty,
-        setShippingAddress,
-        setPaymentMethod,
-        clearCart
-      }}
-    >
+    <CartContext.Provider value={{
+      cart: { items, shippingAddress, paymentMethod }, syncing, syncError, retrySync,
+      addToCart, updateQty, removeFromCart, setShippingAddress, setPaymentMethod, clearCart
+    }}>
       {children}
     </CartContext.Provider>
   )
