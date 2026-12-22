@@ -924,7 +924,7 @@
   flex: 1 1 auto;
   perspective: 1400px;
   perspective-origin: 50% 48%;
-  touch-action: pan-y;
+  touch-action: none;
   overflow: hidden;
 }
 
@@ -934,6 +934,7 @@
   top: 0;
   transform-style: preserve-3d;
   will-change: transform;
+  touch-action: manipulation;
 }
 
 .nv-prod-face {

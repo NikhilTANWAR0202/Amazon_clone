@@ -53,7 +53,14 @@ export default function CurvedProductArchive({
   const shelfRef = useRef(null)
   const stageRef = useRef(null)
   const cardRefs = useRef([])
-  const lastClickRef = useRef({ idx: -1, time: 0, x: 0, y: 0 })
+  const mountedAtRef = useRef(typeof performance !== 'undefined' ? performance.now() : 0)
+  const lastTapRef = useRef({ idx: -1, time: 0, x: 0, y: 0 })
+  const lastPointerTapHandledRef = useRef(0)
+
+  useEffect(() => {
+    mountedAtRef.current = performance.now()
+    lastTapRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+  }, [N])
 
   const [activeIdx, setActiveIdx] = useState(Math.min(initialIndex, Math.max(0, N - 1)))
   const [stageDims, setStageDims] = useState({ H: 340, W: 1000 })
@@ -76,6 +83,9 @@ export default function CurvedProductArchive({
     dragging: false,
     dragMoved: false,
     dx0: 0,
+    dy0: 0,
+    downType: 'mouse',
+    downCardIdx: -1,
     T0: 0,
     geom: { H: 340, ws: 58, d: 230, gap: 18, W: 1000, cy: 360, U: 460, XS: [] },
     lastCursor: 'normal'
@@ -128,6 +138,7 @@ export default function CurvedProductArchive({
   const openProductAt = useCallback(
     (idx) => {
       if (!N || disabledRef.current) return
+      if (performance.now() - mountedAtRef.current < 480) return
       const clamped = Math.round(clampTarget(idx))
       animRef.current.T = clamped
       const prod = productsRef.current[clamped]
@@ -144,18 +155,56 @@ export default function CurvedProductArchive({
     openProductAt(Math.round(clampTarget(animRef.current.T)))
   }, [clampTarget, openProductAt])
 
-  // Pointer drag + horizontal wheel + keyboard controls
+  const resolveCardIdxAtPoint = useCallback((clientX, clientY, target) => {
+    const cardEl = target?.closest?.('.nv-prod-card-3d')
+    if (cardEl) {
+      const raw = cardEl.getAttribute('data-card-index')
+      if (raw !== null) return Number(raw)
+    }
+    if (typeof clientX !== 'number' || typeof clientY !== 'number') return -1
+    // Geometric z-ordered fallback (bypasses Blink/WebKit preserve-3d raycast misses on rotateY(90deg) faces!)
+    const candidates = []
+    for (let i = 0; i < cardRefs.current.length; i++) {
+      const el = cardRefs.current[i]
+      if (!el || el.style.visibility === 'hidden') continue
+      const z = Number(el.style.zIndex || 0)
+      candidates.push({ i, el, z })
+    }
+    candidates.sort((a, b) => b.z - a.z)
+    for (const { i, el } of candidates) {
+      const front = el.querySelector('.nv-prod-front')
+      if (front) {
+        const r = front.getBoundingClientRect()
+        if (r.width > 30 && clientX >= r.left - 8 && clientX <= r.right + 8 && clientY >= r.top - 8 && clientY <= r.bottom + 8) {
+          return i
+        }
+      }
+      const spine = el.querySelector('.nv-prod-spine')
+      if (spine) {
+        const r = spine.getBoundingClientRect()
+        if (r.width > 6 && clientX >= r.left - 6 && clientX <= r.right + 6 && clientY >= r.top - 6 && clientY <= r.bottom + 6) {
+          return i
+        }
+      }
+    }
+    return -1
+  }, [])
+
+  // Unified Pointer drag + native touch double-tap + horizontal wheel + keyboard controls
   useEffect(() => {
     if (!N) return
     const shelf = shelfRef.current
 
     const onDown = (e) => {
-      if (disabledRef.current) return
+      if (disabledRef.current || performance.now() - mountedAtRef.current < 420) return
       if (e.button !== 0 && e.pointerType === 'mouse') return
       const st = animRef.current
       st.dragging = true
       st.dragMoved = false
       st.dx0 = e.clientX
+      st.dy0 = e.clientY
+      st.downType = e.pointerType || 'mouse'
+      st.downCardIdx = resolveCardIdxAtPoint(e.clientX, e.clientY, e.target)
       st.T0 = st.T
     }
 
@@ -165,24 +214,71 @@ export default function CurvedProductArchive({
       st.my = e.clientY
       if (st.dragging) {
         const dx = e.clientX - st.dx0
-        if (Math.abs(dx) > 6) st.dragMoved = true
+        const dragThreshold = st.downType === 'touch' ? 16 : 6
+        if (Math.abs(dx) > dragThreshold) st.dragMoved = true
         if (st.dragMoved) {
           st.T = clampTarget(st.T0 - dx / (st.geom.ws + st.geom.gap + 28))
         }
       }
     }
 
-    const onUp = () => {
+    const onUp = (e) => {
       const st = animRef.current
-      if (st.dragging) {
-        const wasDragged = st.dragMoved
-        st.dragging = false
-        if (wasDragged) {
-          st.T = Math.round(clampTarget(st.T))
-        }
+      if (!st.dragging) return
+      const wasDragged = st.dragMoved
+      const downIdx = st.downCardIdx
+      const pointerType = e.pointerType || st.downType || 'mouse'
+      st.dragging = false
+      st.downCardIdx = -1
+
+      if (wasDragged) {
+        st.T = Math.round(clampTarget(st.T))
         setTimeout(() => {
           st.dragMoved = false
-        }, 20)
+        }, 30)
+        return
+      }
+
+      // Handle touch & pen taps + double-taps natively on pointerup
+      // (mobile browsers do NOT fire dblclick reliably on touch screens!)
+      if (pointerType === 'touch' || pointerType === 'pen') {
+        const now = performance.now()
+        lastPointerTapHandledRef.current = now
+        const upX = e.clientX || st.dx0
+        const upY = e.clientY || st.dy0
+        const tappedIdx = downIdx >= 0 ? downIdx : resolveCardIdxAtPoint(upX, upY, e.target)
+        const prev = lastTapRef.current
+        const dist = Math.hypot(upX - prev.x, upY - prev.y)
+        const isDoubleTap =
+          prev.idx >= 0 &&
+          now - prev.time < 520 &&
+          ((tappedIdx >= 0 && prev.idx === tappedIdx) || dist < 96)
+
+        if (isDoubleTap) {
+          lastTapRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+          openProductAt(prev.idx)
+          return
+        }
+
+        if (tappedIdx >= 0) {
+          lastTapRef.current = { idx: tappedIdx, time: now, x: upX, y: upY }
+          const r = tappedIdx - st.s
+          if (Math.abs(r) < 0.45) {
+            openProductAt(tappedIdx)
+          } else {
+            st.T = tappedIdx
+          }
+        }
+      }
+    }
+
+    const onCancel = () => {
+      const st = animRef.current
+      if (st.dragging) {
+        st.dragging = false
+        st.downCardIdx = -1
+        if (st.dragMoved) st.T = Math.round(clampTarget(st.T))
+        st.dragMoved = false
       }
     }
 
@@ -215,6 +311,7 @@ export default function CurvedProductArchive({
     shelf?.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
     window.addEventListener('keydown', onKey)
 
     return () => {
@@ -223,9 +320,10 @@ export default function CurvedProductArchive({
       shelf?.removeEventListener('wheel', onWheel)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
       window.removeEventListener('keydown', onKey)
     }
-  }, [N, clampTarget, openCenteredProduct])
+  }, [N, clampTarget, openCenteredProduct, openProductAt, resolveCardIdxAtPoint])
 
   // Shared 60fps curved arc frame loop
   useEffect(() => {
@@ -310,19 +408,21 @@ export default function CurvedProductArchive({
 
   const handleCardClick = useCallback(
     (idx, e) => {
-      if (animRef.current.dragMoved || disabledRef.current) return
       const now = performance.now()
-      const prev = lastClickRef.current
+      // Ignore ghost click from category opening or synthetic click immediately after touch pointerup
+      if (now - mountedAtRef.current < 420 || now - lastPointerTapHandledRef.current < 380) return
+      if (animRef.current.dragMoved || disabledRef.current) return
+      const prev = lastTapRef.current
       const dist = Math.hypot((e?.clientX || 0) - prev.x, (e?.clientY || 0) - prev.y)
-      const isDoubleTap = prev.idx >= 0 && now - prev.time < 460 && (prev.idx === idx || dist < 56)
+      const isDoubleTap = prev.idx >= 0 && now - prev.time < 500 && (prev.idx === idx || dist < 72)
 
       if (isDoubleTap) {
-        lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+        lastTapRef.current = { idx: -1, time: 0, x: 0, y: 0 }
         openProductAt(prev.idx)
         return
       }
 
-      lastClickRef.current = { idx, time: now, x: e?.clientX || 0, y: e?.clientY || 0 }
+      lastTapRef.current = { idx, time: now, x: e?.clientX || 0, y: e?.clientY || 0 }
       const r = idx - animRef.current.s
       if (Math.abs(r) < 0.45) {
         openProductAt(idx)
@@ -333,20 +433,36 @@ export default function CurvedProductArchive({
     [openProductAt]
   )
 
+  const handleShelfClick = useCallback(
+    (e) => {
+      const idx = resolveCardIdxAtPoint(e.clientX, e.clientY, e.target)
+      if (idx >= 0) {
+        handleCardClick(idx, e)
+      }
+    },
+    [handleCardClick, resolveCardIdxAtPoint]
+  )
+
   const handleShelfDoubleClick = useCallback(
     (e) => {
       if (disabledRef.current) return
       const now = performance.now()
-      const prev = lastClickRef.current
+      if (now - lastPointerTapHandledRef.current < 380) return
+      const prev = lastTapRef.current
       const dist = Math.hypot((e?.clientX || 0) - prev.x, (e?.clientY || 0) - prev.y)
-      if (prev.idx >= 0 && now - prev.time < 550 && dist < 72) {
-        lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+      if (prev.idx >= 0 && now - prev.time < 550 && dist < 84) {
+        lastTapRef.current = { idx: -1, time: 0, x: 0, y: 0 }
         openProductAt(prev.idx)
+        return
+      }
+      const hitIdx = resolveCardIdxAtPoint(e.clientX, e.clientY, e.target)
+      if (hitIdx >= 0) {
+        openProductAt(hitIdx)
         return
       }
       openCenteredProduct()
     },
-    [openProductAt, openCenteredProduct]
+    [openProductAt, openCenteredProduct, resolveCardIdxAtPoint]
   )
 
   const activeProduct = products[activeIdx] || products[0]
@@ -362,6 +478,7 @@ export default function CurvedProductArchive({
         className="nv-prod-shelf"
         role="region"
         aria-label="Curved product archive"
+        onClick={handleShelfClick}
         onDoubleClick={handleShelfDoubleClick}
       >
         <div
@@ -384,6 +501,7 @@ export default function CurvedProductArchive({
                 }}
                 className="nv-prod-card-3d"
                 data-product-id={prod._id}
+                data-card-index={idx}
                 onPointerEnter={() => {
                   animRef.current.hover = idx
                 }}
@@ -396,10 +514,11 @@ export default function CurvedProductArchive({
                 }}
                 onDoubleClick={(e) => {
                   e.stopPropagation()
-                  const prev = lastClickRef.current
+                  if (performance.now() - lastPointerTapHandledRef.current < 380) return
+                  const prev = lastTapRef.current
                   const targetIdx =
                     prev.idx >= 0 && performance.now() - prev.time < 550 ? prev.idx : idx
-                  lastClickRef.current = { idx: -1, time: 0, x: 0, y: 0 }
+                  lastTapRef.current = { idx: -1, time: 0, x: 0, y: 0 }
                   openProductAt(targetIdx)
                 }}
               >
@@ -459,7 +578,20 @@ export default function CurvedProductArchive({
       {/* Minimal Editorial Product Caption Strip (Prev / Next / Inspect buttons removed per user request) */}
       {activeProduct && (
         <div className="nv-prod-caption-bar">
-          <div className="nv-prod-cap-info">
+          <div
+            className="nv-prod-cap-info"
+            role="button"
+            tabIndex={0}
+            style={{ cursor: 'pointer' }}
+            onClick={openCenteredProduct}
+            onDoubleClick={openCenteredProduct}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                openCenteredProduct()
+              }
+            }}
+          >
             <div className="nv-prod-cap-title">{activeProduct.title}</div>
             <div className="nv-prod-cap-sub">
               {String(activeIdx + 1).padStart(2, '0')} / {String(N).padStart(2, '0')} · {activeProduct.brand} · ₹

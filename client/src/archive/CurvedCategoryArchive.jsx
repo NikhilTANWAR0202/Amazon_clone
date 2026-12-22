@@ -62,6 +62,8 @@ export default function CurvedCategoryArchive({
   const stageRef = useRef(null)
   const openBtnRef = useRef(null)
   const caseRefs = useRef([])
+  const lastCatTapRef = useRef({ v: -1, time: 0, x: 0, y: 0 })
+  const lastCatPointerTapRef = useRef(0)
   const capTitleRef = useRef(null)
   const capSubRef = useRef(null)
   const capMetaRef = useRef(null)
@@ -88,6 +90,8 @@ export default function CurvedCategoryArchive({
     dragging: false,
     dragMoved: false,
     dx0: 0,
+    downType: 'mouse',
+    downVirtualIdx: -1,
     T0: N,
     wheelTimer: null,
     geom: { H: 400, ws: 68, d: 210, gap: 14, W: 1440, cy: 420, U: 520, XS: [] },
@@ -188,10 +192,43 @@ export default function CurvedCategoryArchive({
     onOpenCategory?.(cat, bestRect)
   }, [N, TOT, onOpenCategory])
 
-  // Keyboard & pointer-drag & non-trapping horizontal wheel listeners
+  // Keyboard & pointer-drag & native touch tap/double-tap & non-trapping horizontal wheel listeners
   useEffect(() => {
     if (!N) return
     const shelf = shelfRef.current
+
+    const resolveVirtualIdx = (clientX, clientY, target) => {
+      const caseEl = target?.closest?.('.nv-case')
+      if (caseEl) {
+        const raw = caseEl.getAttribute('data-v-index')
+        if (raw !== null) return Number(raw)
+      }
+      if (typeof clientX !== 'number' || typeof clientY !== 'number') return -1
+      const candidates = []
+      for (let v = 0; v < caseRefs.current.length; v++) {
+        const el = caseRefs.current[v]
+        if (!el || el.style.visibility === 'hidden') continue
+        candidates.push({ v, el, z: Number(el.style.zIndex || 0) })
+      }
+      candidates.sort((a, b) => b.z - a.z)
+      for (const { v, el } of candidates) {
+        const cv = el.querySelector('.cv')
+        if (cv) {
+          const r = cv.getBoundingClientRect()
+          if (r.width > 30 && clientX >= r.left - 8 && clientX <= r.right + 8 && clientY >= r.top - 8 && clientY <= r.bottom + 8) {
+            return v
+          }
+        }
+        const sp = el.querySelector('.sp')
+        if (sp) {
+          const r = sp.getBoundingClientRect()
+          if (r.width > 6 && clientX >= r.left - 6 && clientX <= r.right + 6 && clientY >= r.top - 6 && clientY <= r.bottom + 6) {
+            return v
+          }
+        }
+      }
+      return -1
+    }
 
     const onPointerDown = (e) => {
       if (disabledRef.current || getScrollP() < 0.45) return
@@ -200,6 +237,8 @@ export default function CurvedCategoryArchive({
       st.dragging = true
       st.dragMoved = false
       st.dx0 = e.clientX
+      st.downType = e.pointerType || 'mouse'
+      st.downVirtualIdx = resolveVirtualIdx(e.clientX, e.clientY, e.target)
       st.T0 = st.T
     }
 
@@ -209,21 +248,65 @@ export default function CurvedCategoryArchive({
       st.my = e.clientY
       if (st.dragging) {
         const dx = e.clientX - st.dx0
-        if (Math.abs(dx) > 6) st.dragMoved = true
+        const dragThreshold = st.downType === 'touch' ? 16 : 6
+        if (Math.abs(dx) > dragThreshold) st.dragMoved = true
         if (st.dragMoved) {
           st.T = st.T0 - dx / (st.geom.ws + st.geom.gap)
         }
       }
     }
 
-    const onPointerUp = () => {
+    const onPointerUp = (e) => {
       const st = animRef.current
-      if (st.dragging) {
-        st.dragging = false
+      if (!st.dragging) return
+      const wasDragged = st.dragMoved
+      const downV = st.downVirtualIdx
+      const pointerType = e.pointerType || st.downType || 'mouse'
+      st.dragging = false
+      st.downVirtualIdx = -1
+
+      if (wasDragged) {
         st.T = Math.round(st.T)
         setTimeout(() => {
           st.dragMoved = false
-        }, 20)
+        }, 30)
+        return
+      }
+
+      if (pointerType === 'touch' || pointerType === 'pen') {
+        const now = performance.now()
+        lastCatPointerTapRef.current = now
+        const upX = e.clientX || st.dx0
+        const upY = e.clientY || 0
+        const tappedV = downV >= 0 ? downV : resolveVirtualIdx(upX, upY, e.target)
+        const prev = lastCatTapRef.current
+        const dist = Math.hypot(upX - prev.x, upY - prev.y)
+        const isDoubleTap =
+          prev.v >= 0 &&
+          now - prev.time < 520 &&
+          ((tappedV >= 0 && prev.v === tappedV) || dist < 96)
+
+        if (isDoubleTap) {
+          const targetV = prev.v
+          lastCatTapRef.current = { v: -1, time: 0, x: 0, y: 0 }
+          const r = wrapRel(targetV, st.s, TOT)
+          st.T = Math.round(st.T + r)
+          st.s = st.T
+          const cat = categoriesRef.current[((targetV % N) + N) % N]
+          const cv = caseRefs.current[targetV]?.querySelector('.cv')
+          if (cat) onOpenCategory?.(cat, cv ? cv.getBoundingClientRect() : null)
+          return
+        }
+
+        if (tappedV >= 0) {
+          lastCatTapRef.current = { v: tappedV, time: now, x: upX, y: upY }
+          const r = wrapRel(tappedV, st.s, TOT)
+          if (Math.abs(r) < 0.45) {
+            triggerOpenActive()
+          } else {
+            goTarget(Math.round(st.T + r))
+          }
+        }
       }
     }
 
@@ -268,7 +351,7 @@ export default function CurvedCategoryArchive({
       window.removeEventListener('keydown', onKeyDown)
       clearTimeout(animRef.current.wheelTimer)
     }
-  }, [N, goTarget, triggerOpenActive])
+  }, [N, TOT, goTarget, triggerOpenActive, getScrollP, onOpenCategory])
 
   // Single shared 60fps requestAnimationFrame spring loop (exact reference equations!)
   useEffect(() => {
@@ -469,6 +552,7 @@ export default function CurvedCategoryArchive({
               }}
               className="nv-case"
               data-category={cat.name}
+              data-v-index={v}
               onPointerEnter={() => {
                 animRef.current.hover = v
               }}
@@ -476,6 +560,7 @@ export default function CurvedCategoryArchive({
                 if (animRef.current.hover === v) animRef.current.hover = -1
               }}
               onClick={() => {
+                if (performance.now() - lastCatPointerTapRef.current < 380) return
                 const st = animRef.current
                 if (st.dragMoved) return
                 const r = wrapRel(v, st.s, TOT)
@@ -486,7 +571,7 @@ export default function CurvedCategoryArchive({
                 }
               }}
               onDoubleClick={() => {
-                if (disabledRef.current) return
+                if (disabledRef.current || performance.now() - lastCatPointerTapRef.current < 380) return
                 const st = animRef.current
                 const r = wrapRel(v, st.s, TOT)
                 st.T = Math.round(st.T + r)
