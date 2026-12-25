@@ -110,8 +110,7 @@ export default function Products() {
                 onClick={() => {
                   const next = !only3d
                   setOnly3d(next)
-                  if (next) setSearchParams({ has3d: 'true' })
-                  else setSearchParams({})
+                  setSearchParams(next ? { has3d: 'true' } : {}, { state: { preserveScroll: true } })
                 }}
                 className={`${styles.btn3d} ${only3d ? styles.btn3dActive : ''}`}
               >

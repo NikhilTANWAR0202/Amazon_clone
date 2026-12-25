@@ -16,6 +16,12 @@ Build the client and restart the API together. Old open tabs should refresh beca
 3. Select Platinum Silver and add one ₹349 item. Expect ₹62.82 GST and ₹49 shipping, for ₹460.82 in the drawer, full bag and checkout. At a ₹999 subtotal, delivery should be free.
 4. Proceed from the guest bag through registration or sign-in. Confirm that checkout resumes with the chosen finish. Use dummy data for a demo order and check the order history. Sign out, then check a second account for a blank delivery form.
 
+### Scroll position on mobile and desktop
+
+- As a guest, scroll down the full bag and select Proceed to Checkout. Repeat from the bag drawer while the archive is scrolled to Collections. Sign-in should start at the top with the Welcome back heading in view. After sign-in or registration, checkout should also start at the top.
+- Open a product near the end of the catalog. Its page should start at the top. Back should restore the catalog position and Forward should return to the product. Repeat with a footer link to a short page such as Shipping Rates.
+- A new search or a catalog link in the footer should open at the top. Toggling the inline 3D Only filter or opening and closing collection and product sheets should keep your place.
+
 ## Razorpay sandbox
 
 Use **test keys only**. Cash on delivery and other demo choices work without Razorpay. The gateway flow needs transactions on a MongoDB replica set or sharded cluster, with unique indexes enabled on PaymentIntent.

@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 
 import Footer from './components/Footer/Footer'
 import Navbar from './components/Navbar/Navbar'
@@ -62,9 +62,23 @@ function RouteSkeleton() {
 
 export default function App() {
   const location = useLocation()
+  const navigationType = useNavigationType()
+  const previousPath = useRef(null)
   const isShowroomHome = location.pathname === '/'
   const isAdminRoute = location.pathname.startsWith('/admin') && location.pathname !== '/admin/login'
   const hideChrome = isShowroomHome || isAdminRoute
+
+  useLayoutEffect(() => {
+    const from = previousPath.current
+    previousPath.current = location.pathname
+
+    // Leave anchors and Back/Forward to the browser. A fresh router can also
+    // mount after login, so its initial POP is not a history traversal.
+    if (location.hash || (from && navigationType === 'POP')) return
+    // Archive sheets and inline filters change the URL within the same page.
+    if (from === location.pathname && (isShowroomHome || location.state?.preserveScroll)) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location, navigationType, isShowroomHome])
 
   // Remove pre-boot paper splash immediately on non-archive routes
   useEffect(() => {
